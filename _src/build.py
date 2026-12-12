@@ -36,7 +36,7 @@ def page(title, depth, body, desc):
 <body>
 <header><div class="wrap">
 <a href="{up}index.html"><img class="logo" src="{up}assets/logo.png" alt="Uptalk"></a>
-<nav><a href="{up}index.html">Visão geral</a>{''.join(f'<a href="{up}faixas/faixa-{f["n"]}.html">Faixa {f["n"]}</a>' for f in FAIXAS)}</nav>
+<nav><a href="{up}index.html">Visão geral</a><a href="{up}apresentacao.html">Apresentação</a>{''.join(f'<a href="{up}faixas/faixa-{f["n"]}.html">Faixa {f["n"]}</a>' for f in FAIXAS)}</nav>
 </div></header>
 {body}
 <footer><div class="wrap"><img src="{up}assets/logo.png" alt="Uptalk"><span>Uptalk · Escola do Imigrante · proposta de currículo em construção</span></div></footer>
