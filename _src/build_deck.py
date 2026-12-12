@@ -23,12 +23,13 @@ def scope(css):
         else:
             out.append("}")
     return "\n".join(out)
-css = ".stage .tag{display:flex;background:none;border-radius:0;padding:0;margin:0;font-size:inherit;color:inherit}\n.stage th,.stage td{font-size:inherit;border-top:0}\n.stage table{background:none;border-radius:0}\n" + scope(css)
+css = ".stage .tag{display:flex;background:none;border-radius:0;padding:0;margin:0;font-size:inherit;color:inherit}\n.stage th,.stage td{font-size:inherit;border-top:0}\n.stage table{background:none;border-radius:0}\n.stage .pill{border:0;margin:0}\n.stage .card{padding:0;border-radius:0;background:none}\n.stage .note{font-size:inherit;margin:0;color:inherit}\n" + scope(css)
 fonts = "".join(f'<link href="{f["href"]}" rel="stylesheet">' for f in deck["faces"].values())
 slides = []
 for i, sid in enumerate(deck["order"]):
     s = open(os.path.join(D, "slides", sid + ".html")).read()
     s = re.sub(r"<aside>.*?</aside>", "", s, flags=re.S)
+    s = re.sub(r'src="/_blob/[0-9a-f]+"', 'src="assets/logo.png"', s)
     slides.append(f'<div class="frame" id="s{i+1}"><div class="stage">{s}</div></div>')
 html = f"""<!DOCTYPE html>
 <html lang="pt-BR">
