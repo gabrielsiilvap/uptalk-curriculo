@@ -23,7 +23,7 @@ def scope(css):
         else:
             out.append("}")
     return "\n".join(out)
-css = scope(css)
+css = ".stage .tag{display:flex;background:none;border-radius:0;padding:0;margin:0;font-size:inherit;color:inherit}\n.stage th,.stage td{font-size:inherit;border-top:0}\n.stage table{background:none;border-radius:0}\n" + scope(css)
 fonts = "".join(f'<link href="{f["href"]}" rel="stylesheet">' for f in deck["faces"].values())
 slides = []
 for i, sid in enumerate(deck["order"]):
@@ -49,7 +49,7 @@ html = f"""<!DOCTYPE html>
 .stage section{{width:1920px;height:1080px;box-sizing:border-box;margin:0}}
 .stage *{{box-sizing:border-box}}
 .stage h1,.stage h2,.stage h3{{line-height:1.1}}
-x-shape{{display:inline-flex;align-items:center;justify-content:center;color:#4B3BE8;font-size:48px;font-weight:700;line-height:1}}
+.stage x-shape{{background:none!important;display:inline-flex;align-items:center;justify-content:center;color:#4B3BE8;font-size:48px;font-weight:700;line-height:1}}
 x-shape[kind=arrow-right]::before{{content:"→"}}
 x-shape[kind=arrow-down]::before{{content:"↓"}}
 .dtools{{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}}
