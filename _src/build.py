@@ -49,6 +49,7 @@ def write(rel, s):
     open(p, "w").write(s)
 
 def mid(m, a): return f"f1-m{m+1}-a{a+1}"
+REF = {(4,0):['At Chick-fil-A','Ordering Coffee at a Coffee Shop'],(2,1):['At the Airport (parte das direções no aeroporto)']}
 RASCUNHO = '<p class="note">Rascunho para a equipe pedagógica validar. Os vídeos de input partem do acervo do curso online IDE e ainda precisam ser mapeados.</p>'
 
 # ---------- Faixas ----------
@@ -147,6 +148,16 @@ for mi, m in enumerate(F1):
 <p class="note">Clima da aula: sem pressão e sem exposição. Na Faixa 1, o relato pode começar em português, e a fala em inglês cresce à medida que a compreensão cresce.</p>
 <div>
 </div>
+</div></section>
+<section><div class="wrap">
+<h2>Telas da aula</h2><p class="sub">No formato visual que a Uptalk já usa: uma foto real por tela, a frase que o aluno vai ouvir e a resposta, montando a situação passo a passo.</p>
+<div class="grid g4">
+<div class="card yel"><span class="tag">Tela 1</span><h3>A situação</h3><p class="m">Foto do lugar e o objetivo: “hoje eu consigo {E(obj)}”.</p></div>
+{''.join(f'<div class="card"><span class="tag">Tela {k+2}</span><h3>{E(x)}</h3><p class="m">Foto da cena, a fala de quem está do outro lado e opções de resposta com imagem.</p></div>' for k,x in enumerate(fr))}
+<div class="card"><span class="tag">Tela {len(fr)+2}</span><h3>Monte a sua frase</h3><p class="m">Quadro de troca: o aluno escolhe as peças e monta a frase com a própria informação.</p></div>
+<div class="card navy"><span class="tag">Tela {len(fr)+3}</span><h3>Sua vez</h3><p class="m">A situação inteira, do começo ao fim, para a simulação.</p></div>
+</div>
+{('<p class="note"><b>Aulas existentes para adaptar:</b> ' + E('; '.join(REF[(mi,ai)])) + '. Já seguem esse formato: aproveitar as telas e encaixar no roteiro de Learn It, Link It e Live It.</p>') if (mi,ai) in REF else ''}
 </div></section>
 <section><div class="wrap"><div class="grid g2">
 <div class="card navy"><span class="tag">Live It · depois da aula</span><h3>{E(live)}</h3><p class="m" style="margin-top:8px"><b>Se ainda não se sente pronto para falar:</b> observe essa situação acontecendo em inglês (numa loja, no trabalho, num vídeo) e anote 3 frases que ouviu.</p><p class="m" style="margin-top:8px">Relato de 1 minuto no começo da aula seguinte. O que não deu certo vira prática na clínica semanal.</p></div>
