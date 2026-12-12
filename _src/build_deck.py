@@ -39,8 +39,8 @@ html = f"""<!DOCTYPE html>
 <meta name="description" content="Apresentação do novo currículo da Escola do Imigrante para a diretoria da Uptalk.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {fonts}
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <style>
 .deck{{--w:1920px}}
 .deckwrap{{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw) 40px;display:grid;gap:18px}}

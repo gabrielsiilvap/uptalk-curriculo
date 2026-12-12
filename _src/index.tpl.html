@@ -6,24 +6,21 @@
 <title>Currículo Escola do Imigrante</title>
 <meta name="claude:search" content="Página interativa do currículo da Escola do Imigrante, da escola de inglês Uptalk. Mostra 4 faixas de nível, 6 módulos por faixa e 8 aulas-missão por módulo, com o ciclo Learn It, Link It, Live It, vocabulário da semana e plano individual por horas de estudo; clicar numa faixa ou módulo abre o detalhe. Visual claro com cards arredondados, amarelo de destaque e azul-marinho, no estilo de uma landing page de curso.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef0f3,#11141b);--card:light-dark(#ffffff,#1b2029);--ink:light-dark(#151a26,#eef0f4);--mute:light-dark(#566074,#a4acbb);--line:light-dark(#dde1e8,#2c3340);--navy:light-dark(#1d2338,#0b0e16);--yel:#ffd43b;--yel2:light-dark(#fff4c2,#3a3313);--soft:light-dark(#e7eaf0,#232936)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fbf1e1;--card:#ffffff;--ink:#11243a;--mute:#5a6270;--line:#eadcc4;--navy:#003049;--yel:#FFC72C;--yel2:#fff0c4;--soft:#f6e6cc;--red:#C1121F;--sky:#8fb8d3;--sky2:#dbe9f2}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0;font-weight:600}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0;font-weight:600}
 h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:19px}
 p{margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
 header{background:var(--card);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:16px;min-height:72px;flex-wrap:wrap}
 .logo{height:46px;width:auto}
-:root[data-theme=dark] .logo{filter:invert(1)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo{filter:invert(1)}}
 header nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-header nav a{color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;font-size:15px}
+header nav a{color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:999px;font-size:14px}
 header nav a:hover{background:var(--soft)}
 .hero{padding-block:clamp(28px,5vw,56px) 24px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
@@ -31,7 +28,7 @@ header nav a:hover{background:var(--soft)}
 .pill{display:inline-block;background:var(--yel);color:#1b1b1b;font-weight:600;font-size:14px;padding:5px 12px;border-radius:999px;margin-bottom:14px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .stat{background:var(--navy);color:#fff;border-radius:20px;padding:16px 18px}
-.stat b{display:block;font:700 34px/1 Outfit,sans-serif}
+.stat b{display:block;font:700 34px/1 Archivo,sans-serif}
 .stat span{font-size:14px;color:#c9cfdc}
 .stat.y{background:var(--yel);color:#1b1b1b}.stat.y span{color:#3d3a2a}
 /* explorer */
@@ -46,8 +43,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid #3b6cff;outline-offset:2px}
 .tb{width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;min-height:120px;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,background .15s}
 .tb:hover{border-color:var(--mute)}
-.tb .n{font:600 14px Outfit,sans-serif;color:var(--mute)}
-.tb strong{font:600 20px/1.15 Outfit,sans-serif}
+.tb .n{font:600 14px Archivo,sans-serif;color:var(--mute)}
+.tb strong{font:600 20px/1.15 Archivo,sans-serif}
 .tb em{font-style:normal;font-size:14px;color:var(--mute)}
 .tb .tag{margin-top:auto;align-self:flex-start;font-size:13px;background:var(--soft);border-radius:999px;padding:2px 10px;color:var(--mute)}
 .tb[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -60,18 +57,18 @@ button:focus-visible{outline:3px solid #3b6cff;outline-offset:2px}
 .mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .mb{text-align:left;background:var(--bg);border:1.5px solid transparent;border-radius:16px;padding:14px 16px;min-height:88px}
 .mb:hover{border-color:var(--line)}
-.mb strong{display:block;font:600 17px/1.2 Outfit,sans-serif}
+.mb strong{display:block;font:600 17px/1.2 Archivo,sans-serif}
 .mb span{font-size:14px;color:var(--mute)}
 .mb[aria-pressed=true]{background:var(--yel2);border-color:var(--yel)}
 .miss{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
 .ms{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.35}
-.ms b{display:block;font:600 13px Outfit,sans-serif;color:var(--mute);margin-bottom:4px}
+.ms b{display:block;font:600 13px Archivo,sans-serif;color:var(--mute);margin-bottom:4px}
 .ms.ck{background:var(--navy);color:#fff}.ms.ck b{color:var(--yel)}
 .core{margin-top:12px;background:var(--soft);border-radius:14px;padding:12px 16px;font-size:15px}
 .core b{font-weight:600}
 .wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
 .wk>div{background:var(--bg);border-radius:14px;padding:12px 14px}
-.wk h4{margin:0 0 8px;font:600 14px Outfit,sans-serif;color:var(--mute)}
+.wk h4{margin:0 0 8px;font:600 14px Archivo,sans-serif;color:var(--mute)}
 .wk p{font-size:15px;line-height:1.35;padding:6px 0;border-top:1px solid var(--line)}
 .wk p:first-of-type{border-top:0}
 .wk p.ck{font-weight:600}
@@ -80,14 +77,14 @@ button:focus-visible{outline:3px solid #3b6cff;outline-offset:2px}
 .lll>div{border-radius:14px;padding:12px 16px;font-size:15px;background:var(--soft)}
 .lll>div:nth-child(2){background:var(--navy);color:#fff}
 .lll>div:first-child{background:var(--yel2)}
-.lll b{display:block;font:600 16px Outfit,sans-serif;margin-bottom:6px}
+.lll b{display:block;font:600 16px Archivo,sans-serif;margin-bottom:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .chips span{background:var(--card);color:var(--ink);border-radius:999px;padding:2px 10px;font-size:14px}
 .lll ul{margin:4px 0 0;padding-left:18px}
 .cyc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .cy{border-radius:22px;padding:22px;background:var(--card)}
 .cy.a{background:var(--yel);color:#1b1b1b}.cy.b{background:var(--navy);color:#fff}
-.cy small{font:600 14px Outfit,sans-serif;opacity:.75}
+.cy small{font:600 14px Archivo,sans-serif;opacity:.75}
 .cy h3{font-size:26px;margin:4px 0 8px}
 .cy p{font-size:15px}
 .cy ul{margin:10px 0 0;padding-left:18px;font-size:15px}
@@ -95,7 +92,7 @@ button:focus-visible{outline:3px solid #3b6cff;outline-offset:2px}
 .pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
 .pk>div{background:var(--card);border-radius:22px;padding:20px;border:1.5px solid transparent}
 .pk>div.mid{border-color:var(--yel)}
-.pk b{font:700 40px/1 Outfit,sans-serif;display:block}
+.pk b{font:700 40px/1 Archivo,sans-serif;display:block}
 .pk h3{margin:6px 0}
 .pk ul{margin:8px 0 0;padding-left:18px;font-size:15px;color:var(--mute)}
 .form{background:var(--navy);color:#fff;border-radius:22px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:start}
@@ -114,32 +111,60 @@ section.s .head p{color:var(--mute);margin-top:8px}
 .lesson{display:flex;border-radius:18px;overflow:hidden;background:var(--card)}
 .seg{padding:14px;border-right:2px solid var(--bg);min-height:150px}
 .seg:last-child{border-right:0}
-.seg b{display:block;font:600 16px/1.2 Outfit,sans-serif}
+.seg b{display:block;font:600 16px/1.2 Archivo,sans-serif}
 .seg i{font-style:normal;font-size:13px;font-weight:600;background:var(--soft);padding:1px 8px;border-radius:999px;display:inline-block;margin:6px 0}
 .seg p{font-size:14px;color:var(--mute);line-height:1.4}
 .seg.hot{background:var(--yel)}.seg.hot p{color:#3d3a2a}.seg.hot i{background:#fff6}.seg.hot b{color:#1b1b1b}
 .kit{margin-top:12px;color:var(--mute);font-size:15px}
 .steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:s}
 .st{background:var(--card);border-radius:18px;padding:16px;font-size:15px;line-height:1.35}
-.st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font:600 15px Outfit,sans-serif;margin-bottom:10px}
+.st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font:600 15px Archivo,sans-serif;margin-bottom:10px}
 .st:last-child::before{background:var(--yel);color:#1b1b1b}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .panel{background:var(--card);border-radius:22px;padding:20px}
 .panel h3{margin-bottom:12px}
 .row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
 .row:first-of-type{border-top:0}
-.row b{font-family:Outfit,sans-serif;font-weight:600}
+.row b{font-family:Archivo,sans-serif;font-weight:600}
 .dark{background:var(--navy);color:#fff}
 .dark .row{border-color:#ffffff22}.dark .row span{color:#d4d9e4}
 .layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .layer{background:var(--card);border-radius:20px;padding:20px}
-.layer b{font:700 40px/1 Outfit,sans-serif;display:block}
+.layer b{font:700 40px/1 Archivo,sans-serif;display:block}
 .layer h3{margin:6px 0}
 .layer p{font-size:15px;color:var(--mute)}
 .layer.y{background:var(--yel);color:#1b1b1b}.layer.y p{color:#3d3a2a}
 footer{background:var(--navy);color:#c9cfdc;font-size:14px}
 footer .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:24px}
 footer img{height:36px;filter:invert(1)}
+
+/* americana */
+h1,h2{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;letter-spacing:.2px;color:var(--navy)}
+h3,h4{font-family:Archivo,Inter,sans-serif;font-weight:800}
+header{background:var(--bg);border-bottom:0;position:relative}
+header::after{content:"";display:block;height:10px;background:repeating-linear-gradient(90deg,var(--red) 0 28px,#fff 28px 56px);border-top:4px solid var(--navy)}
+header nav a{font-weight:600;color:var(--navy)}
+header nav a:hover,header nav a[aria-current]{background:var(--yel);color:var(--navy)}
+.pill{background:var(--red);color:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,48,73,.25);font-family:Archivo,sans-serif;letter-spacing:.3px}
+.stk{display:inline-block;padding:4px 16px;border-radius:999px;font:400 22px/1.2 Yellowtail,cursive;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,48,73,.25);background:var(--yel);color:var(--navy);transform:rotate(-3deg)}
+.stk.r{background:var(--red);color:#fff;transform:rotate(2deg)}.stk.b{background:var(--sky);color:var(--navy);transform:rotate(-1deg)}
+.card.navy,.stat,.cy.b,.dark,.form{background:var(--navy)}
+.card.yel,.stat.y,.cy.a,.layer.y{background:var(--yel)}
+footer{background:var(--navy);border-top:10px solid var(--red);box-shadow:inset 0 4px 0 #fff}
+.sign{display:inline-block;background:#1f6b45;color:#fff;padding:10px 20px 8px;border-radius:10px;box-shadow:inset 0 0 0 3px #1f6b45,inset 0 0 0 5px #fff}
+.bunting{display:block;width:100%;height:26px}
+.lockers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.lk{position:relative;border-radius:10px;padding:56px 18px 22px;color:#fff;background:var(--navy);box-shadow:inset 0 0 0 5px rgba(0,0,0,.12);min-height:340px;display:flex;flex-direction:column;gap:8px}
+.lk::before{content:"";position:absolute;left:18px;right:18px;top:14px;height:26px;background:repeating-linear-gradient(180deg,rgba(0,0,0,.28) 0 4px,transparent 4px 8px);border-radius:3px}
+.lk::after{content:"";position:absolute;right:14px;top:50%;width:6px;height:38px;border-radius:3px;background:rgba(255,255,255,.55)}
+.lk b{font:400 64px/1 'Alfa Slab One',serif}
+.lk h3{font-size:22px;color:inherit}
+.lk p{font-size:15px;line-height:1.45;padding-right:14px}
+.lk small{margin-top:auto;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.16);margin-right:14px}
+.lk.r{background:var(--red)}.lk.y{background:var(--yel);color:var(--navy)}.lk.y::after{background:rgba(0,48,73,.4)}.lk.y small{background:rgba(255,255,255,.5)}
+.lk.s{background:var(--sky);color:var(--navy)}.lk.s::after{background:rgba(0,48,73,.4)}.lk.s small{background:rgba(255,255,255,.5)}
+@media(max-width:900px){.lockers{grid-template-columns:repeat(2,minmax(0,1fr))}.lk{min-height:0}}
+@media(max-width:600px){.lockers{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.tr::after{display:none}.miss{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.lesson{flex-direction:column}.seg{flex:auto!important;min-height:0;border-right:0;border-bottom:2px solid var(--bg)}.two,.layers,.cyc,.pk,.lll,.form{grid-template-columns:minmax(0,1fr)}.wk{grid-template-columns:repeat(2,minmax(0,1fr))}header nav{display:none}}
 @media(max-width:600px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.wk{grid-template-columns:minmax(0,1fr)}.tb{min-height:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -148,20 +173,32 @@ footer img{height:36px;filter:invert(1)}
 <body>
 <header><div class="wrap">
 <img class="logo" alt="Uptalk" src="data:image/png;base64,LOGO">
-<nav><a href="#mapa">Mapa do currículo</a><a href="apresentacao.html">Apresentação</a><a href="faixas/faixa-1.html">Faixa 1 detalhada</a><a href="#filosofia">Filosofia</a><a href="#semana">Learn · Link · Live</a><a href="#aula">A aula</a><a href="#jornada">Jornada</a><a href="#plano">Plano individual</a></nav>
+<nav><a href="#mapa">Mapa do currículo</a><a href="apresentacao.html">Apresentação</a><a href="faixas/faixa-1.html">Faixa 1 detalhada</a><a href="#filosofia">Filosofia</a><a href="#cincops">5 Ps</a><a href="#semana">Learn · Link · Live</a><a href="#aula">A aula</a><a href="#jornada">Jornada</a><a href="#plano">Plano individual</a></nav>
 </div></header>
 
+<svg class="bunting" aria-hidden="true" viewBox="0 0 1200 26" preserveAspectRatio="none"><path d="M0 2 Q600 14 1200 2" fill="none" stroke="#003049" stroke-width="2"/><polygon points="10,5.0 50,3 30,24" fill="#C1121F"/><polygon points="70,5.0 110,3 90,24" fill="#ffffff"/><polygon points="130,5.0 170,3 150,24" fill="#003049"/><polygon points="190,5.0 230,3 210,24" fill="#FFC72C"/><polygon points="250,5.0 290,3 270,24" fill="#8fb8d3"/><polygon points="310,5.0 350,3 330,24" fill="#C1121F"/><polygon points="370,5.0 410,3 390,24" fill="#ffffff"/><polygon points="430,5.0 470,3 450,24" fill="#003049"/><polygon points="490,5.0 530,3 510,24" fill="#FFC72C"/><polygon points="550,5.0 590,3 570,24" fill="#8fb8d3"/><polygon points="610,5.0 650,3 630,24" fill="#C1121F"/><polygon points="670,5.0 710,3 690,24" fill="#ffffff"/><polygon points="730,5.0 770,3 750,24" fill="#003049"/><polygon points="790,5.0 830,3 810,24" fill="#FFC72C"/><polygon points="850,5.0 890,3 870,24" fill="#8fb8d3"/><polygon points="910,5.0 950,3 930,24" fill="#C1121F"/><polygon points="970,5.0 1010,3 990,24" fill="#ffffff"/><polygon points="1030,5.0 1070,3 1050,24" fill="#003049"/><polygon points="1090,5.0 1130,3 1110,24" fill="#FFC72C"/><polygon points="1150,5.0 1190,3 1170,24" fill="#8fb8d3"/></svg>
 <div class="hero"><div class="wrap">
 <div>
-<span class="pill">Escola do Imigrante</span>
-<h1>Inglês para resolver a vida nos EUA, uma missão por aula</h1>
+<span class="stk">Escola do Imigrante</span>
+<h1 style="margin-top:14px">Inglês para resolver a vida nos EUA, uma missão por aula</h1>
 <p class="lead">Quatro faixas de nível, seis módulos por faixa, cada um sobre uma situação real. Toda aula é uma missão completa, então quem falta perde uma situação, não a base. Cada semana segue o ciclo Learn It, Link It, Live It: o aluno estuda em casa, pratica com a turma e usa o inglês na vida real. Clique numa faixa e num módulo para ver o que ele aprende.</p>
 </div>
+<div><svg role="img" aria-label="Ônibus escolar amarelo da Escola do Imigrante" viewBox="0 0 300 150" style="width:100%;max-width:360px;height:auto;display:block;margin:0 auto 6px">
+<rect x="58" y="12" width="140" height="20" rx="4" fill="#003049"/><text x="128" y="27" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="12" fill="#FFC72C">NEXT STOP: B1</text>
+<path d="M12 40 Q12 32 22 32 H244 Q252 32 252 42 V62 H284 Q292 62 292 72 V112 Q292 118 286 118 H12 Z" fill="#FFC72C" stroke="#003049" stroke-width="3"/>
+<rect x="24" y="42" width="30" height="26" rx="3" fill="#cfe2ee" stroke="#003049" stroke-width="2"/><rect x="62" y="42" width="30" height="26" rx="3" fill="#cfe2ee" stroke="#003049" stroke-width="2"/><rect x="100" y="42" width="30" height="26" rx="3" fill="#cfe2ee" stroke="#003049" stroke-width="2"/><rect x="138" y="42" width="30" height="26" rx="3" fill="#cfe2ee" stroke="#003049" stroke-width="2"/><rect x="176" y="42" width="30" height="26" rx="3" fill="#cfe2ee" stroke="#003049" stroke-width="2"/><rect x="214" y="42" width="30" height="58" rx="3" fill="#cfe2ee" stroke="#003049" stroke-width="2"/>
+<path d="M14 80 H210 M14 94 H210 M252 82 H290" stroke="#003049" stroke-width="4"/>
+<text x="112" y="112" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="12" fill="#003049">ESCOLA DO IMIGRANTE</text>
+<polygon points="2,60 8,54 16,54 22,60 22,68 16,74 8,74 2,68" fill="#C1121F" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="20" cy="36" r="4" fill="#C1121F"/><circle cx="244" cy="36" r="4" fill="#C1121F"/><circle cx="288" cy="76" r="4" fill="#ffffff" stroke="#003049"/>
+<circle cx="62" cy="120" r="17" fill="#003049"/><circle cx="62" cy="120" r="7" fill="#e6d8c2"/><circle cx="240" cy="120" r="17" fill="#003049"/><circle cx="240" cy="120" r="7" fill="#e6d8c2"/>
+</svg>
 <div class="stats">
 <div class="stat"><b>4</b><span>faixas, do zero ao B1</span></div>
 <div class="stat"><b>24</b><span>módulos de 4 semanas</span></div>
-<div class="stat"><b>192</b><span>aulas ao vivo de 60 min</span></div>
+<div class="stat" style="background:var(--red)"><b>192</b><span>aulas ao vivo de 60 min</span></div>
 <div class="stat y"><b>384 h+</b><span>na jornada completa, já no pacote de 2 h</span></div>
+</div>
 </div>
 </div></div>
 
@@ -202,6 +239,17 @@ footer img{height:36px;filter:invert(1)}
 <div class="layer"><h3>Gramática que se ouve, não que se decora</h3><p>As formas aparecem muitas vezes nas histórias e o aluno adquire no seu tempo. A regra explícita é apoio, não o centro da aula.</p></div>
 <div class="layer"><h3>Histórias que interessam</h3><p>Situações reais da vida nos EUA, contadas como histórias, com imagens e gestos. O aluno não precisa entender cada palavra.</p></div>
 <div class="layer"><h3>Ler e ouvir para ficar independente</h3><p>Do áudio com transcrição aos livros graduados que o aluno escolhe: o objetivo é que ele continue aprendendo sem a gente.</p></div>
+</div>
+</div></section>
+
+<section class="s" id="cincops"><div class="wrap">
+<div class="head"><span class="stk r">o nosso método</span><h2 style="margin-top:14px">Os 5 Ps do aprendizado de inglês</h2><p>A filosofia da Giulia explica como o inglês é adquirido. Os 5 Ps explicam o que faz alguém de fato chegar lá. Cada P tem um lugar concreto no currículo.</p></div>
+<div class="lockers">
+<div class="lk"><b>P</b><h3>Propósito</h3><p>Saber por que está aprendendo: o emprego, a consulta, a reunião da escola dos filhos. Com um motivo claro, o aluno volta mesmo na semana difícil.</p><small>No currículo: formulário de entrada e missões tiradas da vida real nos EUA</small></div>
+<div class="lk r"><b>P</b><h3>Planning</h3><p>Ter um plano que cabe na rotina: quantas horas por semana, em que dias, o que estudar em cada uma.</p><small>No currículo: pacotes de 2, 4 ou 6 h e o plano individual da semana</small></div>
+<div class="lk y"><b>P</b><h3>Periodicidade</h3><p>Pouco e sempre vence muito de vez em quando. A língua precisa voltar todo dia, nem que seja por dez minutos.</p><small>No currículo: 2 aulas fixas, flashcards diários e o núcleo que se repete no módulo</small></div>
+<div class="lk s"><b>P</b><h3>Practice</h3><p>Usar o inglês para resolver coisas: primeiro com a turma, depois na rua, no telefone, no trabalho.</p><small>No currículo: Link It na aula e a missão Live It na vida real</small></div>
+<div class="lk"><b>P</b><h3>Pleasure</h3><p>Gostar do processo. Histórias que interessam, uma turma acolhedora e nada de medo de errar mantêm o aluno estudando por meses.</p><small>No currículo: aula que abre com história, correção sem interromper e leitura que o aluno escolhe</small></div>
 </div>
 </div></section>
 
