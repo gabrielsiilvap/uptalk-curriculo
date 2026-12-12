@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Currículo Escola do Imigrante</title>
+<meta name="claude:search" content="Página interativa do currículo da Escola do Imigrante, da escola de inglês Uptalk. Mostra 4 faixas de nível, 6 módulos por faixa e 8 aulas-missão por módulo, com o ciclo Learn It, Link It, Live It, vocabulário da semana e plano individual por horas de estudo; clicar numa faixa ou módulo abre o detalhe. Visual claro com cards arredondados, amarelo de destaque e azul-marinho, no estilo de uma landing page de curso.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef0f3,#11141b);--card:light-dark(#ffffff,#1b2029);--ink:light-dark(#151a26,#eef0f4);--mute:light-dark(#566074,#a4acbb);--line:light-dark(#dde1e8,#2c3340);--navy:light-dark(#1d2338,#0b0e16);--yel:#ffd43b;--yel2:light-dark(#fff4c2,#3a3313);--soft:light-dark(#e7eaf0,#232936)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0;font-weight:600}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:19px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:72px;flex-wrap:wrap}
+.logo{height:46px;width:auto}
+:root[data-theme=dark] .logo{filter:invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo{filter:invert(1)}}
+header nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+header nav a{color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;font-size:15px}
+header nav a:hover{background:var(--soft)}
+.hero{padding-block:clamp(28px,5vw,56px) 24px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero p.lead{color:var(--mute);font-size:17px;margin-top:14px;max-width:60ch}
+.pill{display:inline-block;background:var(--yel);color:#1b1b1b;font-weight:600;font-size:14px;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:var(--navy);color:#fff;border-radius:20px;padding:16px 18px}
+.stat b{display:block;font:700 34px/1 Outfit,sans-serif}
+.stat span{font-size:14px;color:#c9cfdc}
+.stat.y{background:var(--yel);color:#1b1b1b}.stat.y span{color:#3d3a2a}
+/* explorer */
+.ex{background:var(--card);border-radius:28px;padding:clamp(16px,3vw,32px);box-shadow:0 1px 0 var(--line),0 12px 40px -24px #0003;margin-bottom:48px}
+.lvl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lvl h3 span{color:var(--mute);font-weight:500}
+.lvl small{color:var(--mute);font-size:14px}
+.tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative}
+.tr{position:relative}
+.tr:not(:last-child)::after{content:"";position:absolute;right:-18px;top:50%;width:14px;height:2px;background:var(--line)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #3b6cff;outline-offset:2px}
+.tb{width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;min-height:120px;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,background .15s}
+.tb:hover{border-color:var(--mute)}
+.tb .n{font:600 14px Outfit,sans-serif;color:var(--mute)}
+.tb strong{font:600 20px/1.15 Outfit,sans-serif}
+.tb em{font-style:normal;font-size:14px;color:var(--mute)}
+.tb .tag{margin-top:auto;align-self:flex-start;font-size:13px;background:var(--soft);border-radius:999px;padding:2px 10px;color:var(--mute)}
+.tb[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tb[aria-pressed=true] .n,.tb[aria-pressed=true] em{color:#c9cfdc}
+.tb[aria-pressed=true] .tag{background:var(--yel);color:#1b1b1b}
+.box{margin-top:22px;border:1.5px solid var(--line);border-radius:22px;padding:clamp(14px,2.4vw,24px);position:relative}
+.box::before{content:"";position:absolute;left:50%;top:-23px;width:2px;height:21px;background:var(--line)}
+.fsum{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 16px}
+.fsum span{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:14px}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mb{text-align:left;background:var(--bg);border:1.5px solid transparent;border-radius:16px;padding:14px 16px;min-height:88px}
+.mb:hover{border-color:var(--line)}
+.mb strong{display:block;font:600 17px/1.2 Outfit,sans-serif}
+.mb span{font-size:14px;color:var(--mute)}
+.mb[aria-pressed=true]{background:var(--yel2);border-color:var(--yel)}
+.miss{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.ms{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.35}
+.ms b{display:block;font:600 13px Outfit,sans-serif;color:var(--mute);margin-bottom:4px}
+.ms.ck{background:var(--navy);color:#fff}.ms.ck b{color:var(--yel)}
+.core{margin-top:12px;background:var(--soft);border-radius:14px;padding:12px 16px;font-size:15px}
+.core b{font-weight:600}
+.wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.wk>div{background:var(--bg);border-radius:14px;padding:12px 14px}
+.wk h4{margin:0 0 8px;font:600 14px Outfit,sans-serif;color:var(--mute)}
+.wk p{font-size:15px;line-height:1.35;padding:6px 0;border-top:1px solid var(--line)}
+.wk p:first-of-type{border-top:0}
+.wk p.ck{font-weight:600}
+.wk p small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.lll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.lll>div{border-radius:14px;padding:12px 16px;font-size:15px;background:var(--soft)}
+.lll>div:nth-child(2){background:var(--navy);color:#fff}
+.lll>div:first-child{background:var(--yel2)}
+.lll b{display:block;font:600 16px Outfit,sans-serif;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips span{background:var(--card);color:var(--ink);border-radius:999px;padding:2px 10px;font-size:14px}
+.lll ul{margin:4px 0 0;padding-left:18px}
+.cyc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cy{border-radius:22px;padding:22px;background:var(--card)}
+.cy.a{background:var(--yel);color:#1b1b1b}.cy.b{background:var(--navy);color:#fff}
+.cy small{font:600 14px Outfit,sans-serif;opacity:.75}
+.cy h3{font-size:26px;margin:4px 0 8px}
+.cy p{font-size:15px}
+.cy ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.cy li{margin:4px 0}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.pk>div{background:var(--card);border-radius:22px;padding:20px;border:1.5px solid transparent}
+.pk>div.mid{border-color:var(--yel)}
+.pk b{font:700 40px/1 Outfit,sans-serif;display:block}
+.pk h3{margin:6px 0}
+.pk ul{margin:8px 0 0;padding-left:18px;font-size:15px;color:var(--mute)}
+.form{background:var(--navy);color:#fff;border-radius:22px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:start}
+.form p{color:#d4d9e4;font-size:15px;margin-top:8px}
+.form ol{margin:0;padding-left:20px;font-size:15px}.form li{margin:6px 0}
+.go{font-weight:600;font-size:15px;color:var(--ink);background:var(--yel);padding:6px 14px;border-radius:999px;text-decoration:none}
+.go:hover{filter:brightness(.95)}
+.m2{color:var(--mute);font-size:14px;margin-top:-6px}
+.wk a{color:inherit;text-decoration:none;display:block}.wk a:hover{text-decoration:underline}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.rule{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:var(--mute)}
+/* sections */
+section.s{padding-block:clamp(28px,4vw,56px)}
+section.s .head{margin-bottom:22px;max-width:70ch}
+section.s .head p{color:var(--mute);margin-top:8px}
+.lesson{display:flex;border-radius:18px;overflow:hidden;background:var(--card)}
+.seg{padding:14px;border-right:2px solid var(--bg);min-height:150px}
+.seg:last-child{border-right:0}
+.seg b{display:block;font:600 16px/1.2 Outfit,sans-serif}
+.seg i{font-style:normal;font-size:13px;font-weight:600;background:var(--soft);padding:1px 8px;border-radius:999px;display:inline-block;margin:6px 0}
+.seg p{font-size:14px;color:var(--mute);line-height:1.4}
+.seg.hot{background:var(--yel)}.seg.hot p{color:#3d3a2a}.seg.hot i{background:#fff6}.seg.hot b{color:#1b1b1b}
+.kit{margin-top:12px;color:var(--mute);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:s}
+.st{background:var(--card);border-radius:18px;padding:16px;font-size:15px;line-height:1.35}
+.st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font:600 15px Outfit,sans-serif;margin-bottom:10px}
+.st:last-child::before{background:var(--yel);color:#1b1b1b}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.panel{background:var(--card);border-radius:22px;padding:20px}
+.panel h3{margin-bottom:12px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.row:first-of-type{border-top:0}
+.row b{font-family:Outfit,sans-serif;font-weight:600}
+.dark{background:var(--navy);color:#fff}
+.dark .row{border-color:#ffffff22}.dark .row span{color:#d4d9e4}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.layer{background:var(--card);border-radius:20px;padding:20px}
+.layer b{font:700 40px/1 Outfit,sans-serif;display:block}
+.layer h3{margin:6px 0}
+.layer p{font-size:15px;color:var(--mute)}
+.layer.y{background:var(--yel);color:#1b1b1b}.layer.y p{color:#3d3a2a}
+footer{background:var(--navy);color:#c9cfdc;font-size:14px}
+footer .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:24px}
+footer img{height:36px;filter:invert(1)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.tr::after{display:none}.miss{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.lesson{flex-direction:column}.seg{flex:auto!important;min-height:0;border-right:0;border-bottom:2px solid var(--bg)}.two,.layers,.cyc,.pk,.lll,.form{grid-template-columns:minmax(0,1fr)}.wk{grid-template-columns:repeat(2,minmax(0,1fr))}header nav{display:none}}
+@media(max-width:600px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.wk{grid-template-columns:minmax(0,1fr)}.tb{min-height:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<img class="logo" alt="Uptalk" src="data:image/png;base64,LOGO">
+<nav><a href="#mapa">Mapa do currículo</a><a href="faixas/faixa-1.html">Faixa 1 detalhada</a><a href="#semana">Learn · Link · Live</a><a href="#aula">A aula</a><a href="#jornada">Jornada</a><a href="#plano">Plano individual</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<div>
+<span class="pill">Escola do Imigrante</span>
+<h1>Inglês para resolver a vida nos EUA, uma missão por aula</h1>
+<p class="lead">Quatro faixas de nível, seis módulos por faixa, cada um sobre uma situação real. Toda aula é uma missão completa, então quem falta perde uma situação, não a base. Cada semana segue o ciclo Learn It, Link It, Live It: o aluno estuda em casa, pratica com a turma e usa o inglês na vida real. Clique numa faixa e num módulo para ver o que ele aprende.</p>
+</div>
+<div class="stats">
+<div class="stat"><b>4</b><span>faixas, do zero ao B1</span></div>
+<div class="stat"><b>24</b><span>módulos de 4 semanas</span></div>
+<div class="stat"><b>192</b><span>aulas ao vivo de 60 min</span></div>
+<div class="stat y"><b>384 h+</b><span>na jornada completa, já no pacote de 2 h</span></div>
+</div>
+</div></div>
+
+<div class="wrap" id="mapa">
+<div class="ex">
+<div class="lvl"><h3>Faixas <span>· ordem obrigatória</span></h3><small>Para mudar de faixa: checkpoint de faixa</small></div>
+<div class="tracks" id="tracks"></div>
+<div class="box">
+<div class="lvl"><h3 id="ftitle"></h3><a class="go" id="flink" href="faixas/faixa-1.html"></a></div><p class="m2">As turmas giram pelos módulos; aluno novo entra no início de qualquer um.</p>
+<div class="fsum" id="fsum"></div>
+<div class="mods" id="mods"></div>
+<div class="box">
+<div class="lvl"><h3 id="mtitle"></h3><a class="go" id="mlink" href="modulos/f1-m1.html"></a></div><p class="m2">4 semanas, 2 aulas por semana; cada aula se sustenta sozinha.</p>
+<div class="wk" id="miss"></div>
+<div class="lll" id="lll"></div>
+<div class="core" id="core"></div>
+<p class="note" id="mnote"></p>
+</div>
+</div>
+</div>
+</div>
+
+<section class="s"><div class="wrap">
+<div class="head"><h2>Três camadas, e só a primeira tem ordem</h2><p>A faixa é o salto de nível. Dentro dela, os módulos podem vir em qualquer ordem, e as aulas de um módulo se apoiam no mesmo núcleo.</p></div>
+<div class="layers">
+<div class="layer y"><b>4</b><h3>Faixas</h3><p>Cerca de 6 a 7 meses e 96 a 192 h cada, conforme o pacote. Muda de faixa quem passa no checkpoint de faixa.</p></div>
+<div class="layer"><b>6</b><h3>Módulos por faixa</h3><p>4 semanas sobre um tema da vida nos EUA, com um núcleo de gramática e vocabulário. Ordem livre.</p></div>
+<div class="layer"><b>8</b><h3>Aulas por módulo</h3><p>7 missões autocontidas e 1 checkpoint. O núcleo se repete em todas as aulas, em situações diferentes.</p></div>
+</div>
+</div></section>
+
+<section class="s" id="semana"><div class="wrap">
+<div class="head"><h2>Cada semana: Learn It, Link It, Live It</h2><p>O conteúdo novo chega antes da aula, o tempo do grupo vai para praticar, e a semana termina com o inglês usado de verdade.</p></div>
+<div class="cyc">
+<div class="cy a"><small>Antes da aula · em casa</small><h3>Learn It</h3><p>O aluno conhece as palavras e frases da missão sozinho, em casa. Quem não conseguiu não fica para trás: toda aula abre com 10 minutos de Learn It relâmpago.</p><ul><li>Vídeos de input compreensível, partindo dos vídeos que a Giulia já gravou para o curso online IDE</li><li>Lista de vocabulário da semana para memorizar, com áudio</li><li>Flashcards com repetição espaçada</li><li>Uma tarefa curta de preparação</li></ul></div>
+<div class="cy b"><small>Aula ao vivo · 2 por semana</small><h3>Link It</h3><p>Em turmas de até 6, o grupo liga o vocabulário à situação real. O tempo do professor vai para fazer o aluno falar.</p><ul><li>Prática guiada em duplas</li><li>Simulação da missão com três saídas: básico, esperado e desafio</li><li>O professor registra quem cumpriu a missão</li></ul></div>
+<div class="cy"><small>Depois da aula · na vida real</small><h3>Live It</h3><p>O aluno leva a missão para fora da sala: liga para marcar a consulta, pede o reparo ao landlord, conversa com o vizinho.</p><ul><li>Uma missão real por semana, ou mais conforme o pacote</li><li>Relato de 1 minuto na aula seguinte</li><li>O que não deu certo vira prática na clínica semanal</li></ul></div>
+</div>
+</div></section>
+
+<section class="s" id="aula"><div class="wrap">
+<div class="head"><h2>Na aula, o Learn It é curto e o Link It ocupa o tempo</h2><p>35 dos 60 minutos são o grupo praticando. O professor conduz um plano pronto, e a coordenação passa a enxergar o que acontece em cada turma.</p></div>
+<div class="lesson" id="lesson"></div>
+<p class="kit">Antes da aula vem o Learn It em casa; depois, a missão Live It na vida real. Quem faltou faz o Learn It da aula e não perde a base do módulo.</p>
+</div></section>
+
+<section class="s" id="jornada"><div class="wrap">
+<div class="head"><h2>O aluno sempre sabe onde está e o que falta</h2><p>Kit zero: cerca de 2 horas para quem começa do zero (alfabeto, números, verbo to be, frases de sobrevivência). Com ele, qualquer módulo da Faixa 1 fica acessível.</p></div>
+<div class="steps">
+<div class="st">Nivelamento e formulário de compromisso</div>
+<div class="st">Kit zero e espera de até 4 semanas</div>
+<div class="st">Entrada na virada do módulo</div>
+<div class="st">Seis módulos com Learn It e checkpoints</div>
+<div class="st">Checkpoint de faixa</div>
+<div class="st">Certificado e próxima faixa</div>
+</div>
+</div></section>
+
+<section class="s" id="plano"><div class="wrap">
+<div class="head"><h2>A aula é em grupo; a atenção é individual</h2><p>Na entrada, o aluno preenche um formulário com objetivos, horários e quantas horas por semana se compromete a estudar em casa. Isso o encaixa num pacote e gera o plano da semana dele.</p></div>
+<div class="form">
+<div><h3>Formulário de entrada</h3><p>Preenchido junto com o nivelamento oral. O plano sai pronto antes da primeira aula.</p></div>
+<ol><li>Quantas horas por semana você consegue estudar fora da aula?</li><li>Para que você mais precisa do inglês hoje: trabalho, saúde, escola dos filhos, documentos?</li><li>Quais dias e horários você tem livres?</li><li>Como prefere estudar: celular, computador, áudio no carro?</li><li>Compromisso: “eu me comprometo com __ horas por semana”</li></ol>
+</div>
+<div class="pk">
+<div><b>2 h</b><h3>Essencial</h3><p>Learn It mínimo.</p><ul><li>O vídeo da semana</li><li>10 minutos de flashcards por dia</li></ul></div>
+<div class="mid"><b>4 h</b><h3>Padrão</h3><p>O ritmo recomendado.</p><ul><li>Learn It completo</li><li>Exercícios</li><li>A missão Live It toda semana</li></ul></div>
+<div><b>6 h</b><h3>Intensivo</h3><p>Para quem quer acelerar.</p><ul><li>Tudo do Padrão</li><li>Escuta extra</li><li>Áudios com retorno do professor</li><li>Pode acelerar pelos checkpoints</li></ul></div>
+</div>
+<p class="note">Horas em casa, além das 2 aulas ao vivo. O professor vê no registro da aula quem fez o Learn It, e a coordenação revê o pacote de cada aluno a cada virada de módulo. Pacotes em proposta, para decisão da diretoria.</p>
+</div></section>
+
+<section class="s" id="ritmos"><div class="wrap">
+<div class="head"><h2>Cada aluno no seu ritmo, na mesma turma</h2><p>Dentro da aula, a simulação tem três saídas. Entre módulos, o checkpoint decide o próximo passo.</p></div>
+<div class="two">
+<div class="panel"><h3>Na simulação</h3>
+<div class="row"><b>Básico</b><span>Usa as frases prontas da missão para cumpri-la</span></div>
+<div class="row"><b>Esperado</b><span>Adapta as frases à própria situação</span></div>
+<div class="row"><b>Desafio</b><span>Lida com um imprevisto que o professor introduz</span></div>
+</div>
+<div class="panel dark"><h3>Depois do checkpoint</h3>
+<div class="row"><b>Avança</b><span>Cumpriu as missões do módulo e segue o ciclo normalmente</span></div>
+<div class="row"><b>Consolida</b><span>Não passou no checkpoint de faixa: faz mais um módulo na mesma faixa, com tema novo, mais Learn It e clínica</span></div>
+<div class="row"><b>Acelera</b><span>Nota máxima em 2 checkpoints seguidos: pode fazer o checkpoint de faixa antes e pular um módulo</span></div>
+</div>
+</div>
+</div></section>
+
+<footer><div class="wrap"><img alt="Uptalk" src="data:image/png;base64,LOGO"><span>Uptalk · Escola do Imigrante · proposta de currículo, dezembro de 2026</span></div></footer>
+
+<script>
+{
+const F=[
+{n:"Faixa 1",t:"Primeiros passos",c:"do zero ao A1",dur:"6 a 7 meses",tag:"Abre já",lead:"Primeiro o aluno se vira na cidade",m:[
+["Quem sou eu","Apresentar-se, família, soletrar, formulários","verbo to be, pronomes, alfabeto, números de 0 a 100, países e profissões",["Apresentar-se a um vizinho","Soletrar o nome ao telefone","Passar telefone e e-mail","Preencher um formulário simples","Falar da família","Dizer de onde veio e o que faz","Cumprimentar e se despedir no trabalho"],"Apresentar-se numa recepção e preencher a ficha"],
+["Casa e rotina","Rotina, horários, endereço, falar com o landlord","presente simples, horas, dias da semana, advérbios de frequência, cômodos da casa",["Dizer o endereço","Contar a rotina do dia","Combinar um horário","Descrever a casa","Avisar o landlord de um problema","Entender um aviso do prédio","Contar o que faz no fim de semana"],"Ligar para o landlord e combinar um reparo"],
+["Na cidade","Direções, ônibus, metrô e Uber","imperativo, preposições de lugar, there is / there are, meios de transporte",["Pedir direções na rua","Entender as direções que recebe","Comprar passagem de ônibus ou metrô","Pegar um Uber e confirmar o destino","Perguntar horários do transporte","Achar um lugar no mapa","Pedir ajuda quando se perde"],"Ir de casa até um endereço novo"],
+["Compras e dinheiro","Mercado, preços, trocas e devoluções","how much / how many, this / that, preços e números, can para pedidos",["Perguntar o preço","Achar um produto no mercado","Pagar e pedir sacola","Pedir outro tamanho","Trocar um produto","Devolver com recibo","Entender promoções e cupons"],"Devolver uma compra no caixa"],
+["Comida","Restaurante, fast food e delivery","I'd like, some / any, contáveis e incontáveis, comidas e bebidas",["Pedir no fast food","Pedir mesa e cardápio","Fazer pedido com restrição alimentar","Pedir a conta e deixar gorjeta","Pedir delivery por telefone ou app","Reclamar de um pedido errado","Comprar na padaria e no açougue"],"Do pedido à conta no restaurante"],
+["Saúde e emergência","Farmácia, marcar consulta, ligar para o 911","have / has, partes do corpo, sintomas básicos, can para pedir ajuda",["Comprar remédio na farmácia","Dizer o que está sentindo","Marcar uma consulta","Ligar para o 911","Dar o endereço numa emergência","Entender instruções simples","Pedir um intérprete"],"Ligação simulada para o 911"]]},
+{n:"Faixa 2",t:"Dia a dia",c:"do A1 ao A2",dur:"6 a 7 meses",tag:"Abre já",lead:"Depois resolve a vida",m:[
+["Trabalho","Sua função, ordens do chefe, folga e pagamento","presente contínuo, have to, can / can't, dias e horários",["Explicar a sua função","Entender ordens do chefe","Pedir folga","Avisar que vai atrasar","Conferir o contracheque","Pedir que repitam ou expliquem","Conversar com um colega no intervalo"],"Conversa com o chefe sobre escala e folga"],
+["Médico","Sintomas, receita, pediatra","presente simples, perguntas com do / does, how long, partes do corpo, sintomas, números e horários",["Marcar consulta por telefone","Preencher a ficha na recepção","Explicar onde dói e há quanto tempo","Comprar remédio na farmácia","Entender as instruções do remédio","Avisar o chefe que vai faltar","Acompanhar um filho no pediatra"],"Do telefonema à farmácia",1],
+["Escola dos filhos","Reunião de pais, recados e faltas","passado simples, possessivos, should, datas",["Matricular um filho","Ler um recado da escola","Justificar uma falta","Falar com a enfermeira da escola","Perguntar sobre notas e tarefas","Combinar o horário de buscar","Participar da reunião de pais"],"Reunião com o professor do filho"],
+["Moradia","Aluguel, contas e reparos","passado simples, there was / there were, comparativos, need / want",["Procurar apartamento","Ligar sobre um anúncio","Visitar e fazer perguntas","Entender o básico do contrato","Pagar contas de luz e gás","Pedir um reparo","Reclamar de barulho"],"Ligar e agendar a visita a um apartamento"],
+["Serviços","Banco, celular e atendimento ao cliente","could / would em pedidos, going to, números longos",["Abrir conta no banco","Resolver um cartão bloqueado","Contratar plano de celular","Contestar uma cobrança","Navegar no atendimento automático","Agendar instalação de internet","Enviar um pacote no correio"],"Resolver um problema com o atendimento ao cliente"],
+["Comunidade","Vizinhos, convites e eventos locais","going to, would you like, like / love + -ing, passado simples",["Conhecer os vizinhos","Convidar e aceitar um convite","Recusar com educação","Puxar conversa sobre o tempo","Participar de um evento local","Tirar o cartão da biblioteca","Se oferecer como voluntário"],"Organizar um encontro com os vizinhos"]]},
+{n:"Faixa 3",t:"Autonomia I",c:"do A2 ao B1 inicial",dur:"6 a 8 meses",tag:"Abre conforme a demanda",lead:"Depois cresce no trabalho",m:[
+["Buscar emprego","Vagas, aplicação e entrevista","present perfect, passado simples, adjetivos de qualidades",["Ler um anúncio de vaga","Preencher uma aplicação","Apresentar-se em 1 minuto","Ligar para perguntar sobre a vaga","Falar da experiência na entrevista","Responder perguntas difíceis","Combinar horário e salário inicial"],"Entrevista de emprego simulada"],
+["No trabalho","Reuniões, segurança e feedback","should / must, passado contínuo, discurso indireto simples",["Participar de uma reunião curta","Entender regras de segurança","Relatar um acidente","Receber feedback","Dar uma sugestão","Treinar um colega novo","Resolver um conflito com colega"],"Reportar um incidente ao supervisor"],
+["Resolver por telefone","Cobranças e atendimento automático","could you, would, frases para pedir clareza, datas e valores",["Passar pelo menu automático","Contestar uma cobrança","Remarcar um compromisso","Cancelar um serviço","Deixar recado na caixa postal","Pedir para falar com o supervisor","Confirmar o combinado por e-mail"],"Resolver uma cobrança indevida por telefone"],
+["Carro e trânsito","DMV, oficina e seguro","primeiro condicional, passado, vocabulário do carro e da estrada",["Tirar a carteira no DMV","Entender as perguntas da prova teórica","Levar o carro à oficina","Cotar um seguro","Ser parado pela polícia","Trocar dados após uma batida leve","Pagar ou contestar uma multa"],"Abordagem policial e troca de dados após batida"],
+["Minha história","Experiências e a história de imigração","passado simples e present perfect, used to, conectores",["Contar de onde veio","Explicar por que veio","Contar o primeiro dia nos EUA","Comparar antes e agora","Contar uma conquista","Falar da família que ficou","Falar dos planos para o futuro"],"Contar a própria história em 3 minutos"],
+["Notícias locais","Avisos, clima e eventos da cidade","voz passiva simples, will / might, clima e avisos públicos",["Entender a previsão do tempo","Entender um alerta de emergência","Acompanhar uma notícia local","Ler um aviso da prefeitura","Descobrir eventos da cidade","Comentar uma notícia","Entender aviso de escola fechada"],"Explicar uma notícia local a um colega"]]},
+{n:"Faixa 4",t:"Autonomia II",c:"B1",dur:"6 a 8 meses",tag:"Abre conforme a demanda",lead:"E defende os próprios interesses",m:[
+["Crescer na carreira","Promoção, negociação e e-mail profissional","segundo condicional, registro formal, estrutura de e-mail",["Escrever um e-mail profissional","Falar dos próprios objetivos","Fazer uma autoavaliação","Pedir aumento","Negociar condições","Liderar uma tarefa","Pedir uma carta de referência"],"Conversa de promoção com o gestor"],
+["Documentos e contratos","Entender e pedir esclarecimentos","voz passiva, modais de obrigação, termos legais comuns",["Ler um contrato de aluguel","Ler um contrato de trabalho","Pedir esclarecimento sobre uma cláusula","Preencher formulários do governo","Entender termos de serviço","Entender prazos e multas","Decidir se assina ou não"],"Explicar e questionar as cláusulas de um contrato"],
+["Saúde e seguro","Planos de saúde e contas de hospital","condicionais, comparativos, vocabulário de seguros",["Comparar planos de saúde","Entender deductible e copay","Consultar um especialista","Entender exames e resultados","Contestar uma conta de hospital","Pedir um plano de pagamento","Pedir ajuda para a saúde mental"],"Contestar uma conta de hospital"],
+["Estudar nos EUA","Cursos e community college","present perfect contínuo, perguntas indiretas",["Pesquisar cursos","Falar com um orientador","Fazer a matrícula","Pedir ajuda financeira","Participar da primeira aula","Pedir ajuda ao professor","Entrar num grupo de estudo"],"Entrevista com um orientador acadêmico"],
+["Opinião e cultura","Debater e lidar com diferenças culturais","concordar e discordar, conectores de contraste",["Dar uma opinião","Concordar e discordar com educação","Comparar costumes","Entender feriados americanos","Entender expressões e humor","Resolver um mal-entendido cultural","Participar de um debate"],"Mini-debate em grupo"],
+["Falar em público","Apresentar de 3 a 5 min, reunião de pais","estrutura de apresentação, marcadores de sequência",["Estruturar uma fala","Abrir e fechar bem","Falar com notas ou slides","Responder perguntas","Falar na reunião de pais","Fazer um discurso curto","Apresentar no trabalho"],"Apresentação de 3 a 5 minutos"]]}
+];
+const L=[["Learn It relâmpago",10,"Vocabulário e frases da semana, para quem não preparou"],["Relato do Live It",5,"Cada aluno conta como foi a missão da semana anterior"],["Missão do dia",5,"A situação real e o objetivo “hoje eu consigo…”"],["Link It · prática guiada",15,"Diálogos e pronúncia, em duplas",1],["Link It · simulação",20,"Role-play com três níveis de saída",1],["Fechamento",5,"Missão Live It da semana e registro"]];
+const V=[
+[["name","last name","spell","phone number","email","country","job","married / single"],["wake up","go to work","address","apartment","rent","landlord","leak","broken"],["turn left","turn right","go straight","bus stop","subway","ticket","next to","across from"],["price","receipt","cash","card","size","return","exchange","on sale"],["menu","order","check","tip","to go","side","allergic","delivery"],["pharmacy","medicine","headache","fever","appointment","emergency","ambulance","hurt"]],
+[["shift","schedule","day off","boss","paycheck","overtime","late","break"],["appointment","symptoms","pain","how long","prescription","insurance card","pediatrician","side effects"],["enroll","teacher","grade","homework","absent","note","pick up","parent-teacher conference"],["lease","deposit","utilities","bill","repair","maintenance","noise","neighbor"],["account","balance","fee","charge","plan","customer service","press 1","package"],["neighbor","invite","party","weekend","library card","volunteer","event","weather"]],
+[["job posting","apply","resume","experience","skills","interview","hourly wage","available"],["meeting","safety","injury","report","feedback","suggestion","coworker","supervisor"],["hold","extension","representative","billing","cancel","reschedule","voicemail","confirmation number"],["driver's license","permit","mechanic","insurance","ticket","pull over","accident","registration"],["immigrate","used to","miss","achieve","goal","back home","since","proud"],["forecast","storm","alert","closed","city council","announcement","delay","event"]],
+[["raise","promotion","negotiate","goal","performance review","reference","deadline","lead"],["contract","clause","sign","term","fee","penalty","deadline","clarify"],["deductible","copay","premium","coverage","specialist","bill","payment plan","claim"],["enroll","tuition","financial aid","advisor","credit","semester","transcript","schedule"],["I think","I agree","I disagree","however","on the other hand","custom","holiday","misunderstanding"],["introduction","first of all","next","finally","slide","question","summary","audience"]]];
+const $=id=>document.getElementById(id);
+let fi=0,mi=0;
+$("lesson").innerHTML=L.map(s=>`<div class="seg${s[3]?" hot":""}" style="flex:${s[1]} 1 0"><b>${s[0]}</b><i>${s[1]} min</i><p>${s[2]}</p></div>`).join("");
+function render(){
+const f=F[fi],m=f.m[mi];
+$("tracks").innerHTML=F.map((x,i)=>`<div class="tr"><button class="tb" data-f="${i}" aria-pressed="${i==fi}"><span class="n">${x.n}</span><strong>${x.t}</strong><em>${x.c}</em><span class="tag">${x.tag}</span></button></div>`).join("");
+$("ftitle").textContent=`Dentro da ${f.n}: 6 módulos de 4 semanas, em qualquer ordem`;
+$("fsum").innerHTML=[f.c,f.dur,"96 a 192 h","48 aulas ao vivo","2 a 6 h por semana em casa"].map(t=>`<span>${t}</span>`).join("");
+$("mods").innerHTML=f.m.map((x,i)=>`<button class="mb" data-m="${i}" aria-pressed="${i==mi}"><strong>${x[0]}</strong><span>${x[1]}</span></button>`).join("");
+$("mtitle").textContent=`Módulo ${m[0]}: 7 missões e 1 checkpoint`;
+const lk=(i,h)=>fi==0?`<a href="missoes/f1-m${mi+1}-a${i+1}.html">${h}</a>`:h;
+const a=[...m[3].map((t,i)=>`<p>${lk(i,t+`<small>Aula ${i+1}</small>`)}</p>`),`<p class="ck">${lk(7,m[4]+`<small>Aula 8 · checkpoint</small>`)}</p>`];
+$("flink").href=`faixas/faixa-${fi+1}.html`;$("flink").textContent=fi==0?"Abrir a faixa detalhada →":"Ver a página da faixa →";
+$("mlink").href=fi==0?`modulos/f1-m${mi+1}.html`:`faixas/faixa-${fi+1}.html`;$("mlink").textContent=fi==0?"Abrir o módulo completo →":"Detalhamento em breve";
+$("miss").innerHTML=[0,1,2,3].map(w=>`<div><h4>Semana ${w+1}</h4>${a[w*2]}${a[w*2+1]}</div>`).join("");
+const v=V[fi][mi];
+$("lll").innerHTML=`<div><b>Learn It · amostra do vocabulário</b><div class="chips">${v.map(x=>`<span>${x}</span>`).join("")}</div></div><div><b>Link It · nas aulas</b>Uma missão por aula, praticada em duplas e simulada com três saídas. A aula 8 é o checkpoint.</div><div><b>Live It · esta semana</b>Fazer de verdade: “${m[3][0].toLowerCase()}” e contar em 1 minuto como foi na aula seguinte.</div>`;
+$("core").innerHTML=`<b>Núcleo do módulo:</b> ${m[2]}. Toda aula usa esse núcleo numa situação diferente.`;
+$("mnote").textContent=m[5]?"Missões e núcleo detalhados na proposta de currículo; o vocabulário ainda é rascunho. A lista completa da semana terá de 30 a 40 itens na Faixa 1, crescendo nas seguintes.":"Missões, núcleo e vocabulário deste módulo são um rascunho para a equipe validar; só as missões do módulo Médico foram detalhadas na proposta. A lista completa da semana terá de 30 a 40 itens na Faixa 1, crescendo nas seguintes.";
+const h=`f${fi+1}-m${mi+1}`;if(location.hash.slice(1)!==h)history.replaceState(null,"","#"+h);
+}
+function fromHash(){const r=/^#f([1-4])-m([1-6])$/.exec(location.hash);if(r){fi=r[1]-1;mi=r[2]-1;return 1}}
+fromHash();render();
+addEventListener("hashchange",()=>{if(fromHash())render()});
+$("tracks").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){fi=+b.dataset.f;mi=0;render();$("tracks").querySelector(`[data-f="${fi}"]`).focus()}});
+$("mods").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b){mi=+b.dataset.m;render();$("mods").querySelector(`[data-m="${mi}"]`).focus()}});
+}
+</script>
+</body>
+</html>
