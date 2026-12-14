@@ -11,6 +11,19 @@ def grab(tpl, sid, start, end):
 def index2(tpl):
     from build import head2, header2, footer2
     data = open(os.path.join(HERE, "v2_data.js")).read()
+    import json
+    from build import ALL
+    vv = []
+    for fn in (1, 2, 3, 4):
+        row = []
+        for m in ALL[fn]:
+            seen = []
+            for x in m["missoes"]:
+                for v in x[3][:2]:
+                    if v not in seen: seen.append(v)
+            row.append(seen[:8])
+        vv.append(row)
+    data += "\nV.splice(0, V.length, ..." + json.dumps(vv, ensure_ascii=False) + ");\n"
     layers = re.findall(r'<div class="layer(?: y)?"><h3>(.*?)</h3><p>(.*?)</p></div>', grab(tpl, "filosofia", '<div class="layers">', None))
     princ = "".join(f'<div><h3>{t}</h3><p>{p}</p></div>' for k, (t, p) in enumerate(layers))
     lockers = grab(tpl, "cincops", '<div class="lockers">', None).rstrip()
@@ -27,6 +40,9 @@ def index2(tpl):
     two = grab(tpl, "ritmos", '<div class="two">', None); two = two[:two.rindex("</div>")]
     chap = lambda no, h, p: f'<div class="chap"><div><span class="script">{no.split(" · ")[1]}</span><h2>{h}</h2></div><p>{p}</p></div>'
     SEAL = open(os.path.join(HERE, "seal.svg")).read()
+    import html as _h
+    from ano import html as _ano
+    YEAR = _ano(_h.escape)
     body = f"""
 <main>
 <section class="poster"><div class="wrap">
@@ -42,7 +58,8 @@ def index2(tpl):
 <li><a href="#metodo"><i>1</i><b>Método</b><small>Filosofia e 5 Ps</small></a></li>
 <li><a href="#curriculo"><i>2</i><b>Currículo</b><small>Faixas e módulos</small></a></li>
 <li><a href="#semana"><i>3</i><b>A semana</b><small>Learn, Link, Live</small></a></li>
-<li><a href="#aluno"><i>4</i><b>O aluno</b><small>Jornada e plano</small></a></li>
+<li><a href="#ano"><i>4</i><b>O ano</b><small>48 semanas de aula</small></a></li>
+<li><a href="#aluno"><i>5</i><b>O aluno</b><small>Jornada e plano</small></a></li>
 </ol></nav>
 </div>
 <div class="kpis"><div><b>4</b><span>faixas, do zero ao B1</span></div><div><b>24</b><span>módulos de 4 semanas</span></div><div><b>192</b><span>aulas ao vivo de 60 min</span></div><div><b>384 h+</b><span>na jornada completa</span></div></div>
@@ -79,8 +96,26 @@ def index2(tpl):
 <p class="kit">{kit}</p>
 </div></section>
 
+<section class="s" id="ano"><div class="wrap">
+{chap("05 · O ano", "52 semanas: 48 de aula e 4 de pausa", "As pausas caem nos feriados em que a família americana viaja e a escola das crianças para. Fora delas, a turma tem aula toda semana, e o ano fecha 12 módulos.")}
+<div class="ykey" aria-hidden="true"><span><i class="k0"></i>Módulos ímpares</span><span><i class="k1"></i>Módulos pares</span><span><i class="kp"></i>Semana de pausa</span><span><em>feriado</em>Feriado em semana de aula</span></div>
+{YEAR}
+<p class="xnote">Exemplo com 2027, começando em 4 de janeiro. Passe o mouse numa semana para ver o módulo e o feriado.</p>
+<div class="ysum">
+<div><b>96</b><span>aulas ao vivo no ano, 2 por semana</span></div>
+<div><b>12</b><span>módulos, ou 2 faixas completas por ano</span></div>
+<div><b>2 anos</b><span>para a jornada inteira, do zero ao B1</span></div>
+</div>
+<div class="yrules">
+<div><h3>As 4 pausas</h3><ul><li><b>Semana do 4 de julho</b>, no meio do ano</li><li><b>Semana de Thanksgiving</b>, em novembro</li><li><b>Natal e ano-novo</b>, duas semanas seguidas</li></ul><p>São as semanas com mais faltas: viagens, filhos em casa e escalas de trabalho diferentes. Sem aula, ninguém perde conteúdo.</p></div>
+<div><h3>Na semana de pausa</h3><ul><li>Não há aula ao vivo nem reposição</li><li>Desafio Live It de férias e flashcards para não esfriar</li><li>A equipe fecha resultados, revisa materiais e prepara as turmas novas</li></ul></div>
+<div><h3>Feriados em semana de aula</h3><p>Memorial Day, Labor Day e os outros feriados de segunda-feira não param a semana. Se a aula cai no feriado, ela muda de dia na mesma semana ou vira reposição. Como cada aula se sustenta sozinha, dois módulos do ano têm uma pausa no meio sem prejuízo.</p></div>
+</div>
+<p class="note">Para decidir com a diretoria: se a mensalidade continua igual nos meses com pausa (12 parcelas iguais no ano) e se as férias escolares de primavera, que variam por distrito, entram no calendário.</p>
+</div></section>
+
 <section class="s" id="aluno"><div class="wrap">
-{chap("04 · O aluno", "A aula é em grupo; a atenção é individual", "O aluno sempre sabe onde está, o que falta e quanto estuda por semana. O plano sai do formulário de entrada.")}
+{chap("06 · O aluno", "A aula é em grupo; a atenção é individual", "O aluno sempre sabe onde está, o que falta e quanto estuda por semana. O plano sai do formulário de entrada.")}
 <div class="sublabel">Jornada</div>
 {steps}
 <p class="kit">{jhead[1]}</p>
@@ -93,8 +128,8 @@ def index2(tpl):
 
 <section class="band"><div class="wrap">
 <span class="script" style="color:var(--yel)">Próximo passo</span>
-<h2>Validar a Faixa 1 antes de escalar para as outras</h2>
-<p>A Faixa 1 já está detalhada aula por aula, com Learn It, roteiro do Link It, telas e missão Live It. O resto das faixas segue o mesmo modelo depois da validação.</p>
+<h2>Validar as aulas com a equipe pedagógica</h2>
+<p>As quatro faixas estão detalhadas aula por aula: 192 aulas com Learn It, roteiro do Link It, telas, missão Live It e rubrica do checkpoint. Tudo é rascunho: o próximo passo é a equipe revisar e testar um módulo com duas turmas.</p>
 <div class="acts"><a class="btn solid" style="background:#fff;color:var(--navy);border-color:#fff" href="faixas/faixa-1.html">Abrir a Faixa 1</a><a class="btn light" href="apresentacao.html">Ver a apresentação</a></div>
 </div></section>
 </main>
@@ -116,13 +151,13 @@ $("fdl").innerHTML=[["Nível",f.c],["Duração",f.dur],["Carga","96 a 192 h"],["
 $("mlist").innerHTML=f.m.map((x,i)=>`<li><button data-m="${i}" aria-current="${i==mi}"><span>${i+1}</span><b>${x[0]}</b><small>${x[1]}</small></button></li>`).join("");
 $("mmeta").textContent=`${f.n} · Módulo ${mi+1} de 6 · 4 semanas`;
 $("mname").textContent=m[0];
-$("mlink").href=fi==0?`modulos/f1-m${mi+1}.html`:`faixas/faixa-${fi+1}.html`;$("mlink").textContent=fi==0?"Abrir o módulo":"Ver a faixa";
+$("mlink").href=`modulos/f${fi+1}-m${mi+1}.html`;$("mlink").textContent="Abrir o módulo";
 $("mcore").innerHTML=`<b>Linguagem que mais aparece:</b> ${m[2]}.`;
-const lk=(i,t,s,c)=>fi==0?`<a class="a${c?" ck":""}" href="missoes/f1-m${mi+1}-a${i+1}.html">${t}<small>${s}</small></a>`:`<span class="a${c?" ck":""}">${t}<small>${s}</small></span>`;
+const lk=(i,t,s,c)=>`<a class="a${c?" ck":""}" href="missoes/f${fi+1}-m${mi+1}-a${i+1}.html">${t}<small>${s}</small></a>`;
 const a=[...m[3].map((t,i)=>lk(i,t,`Aula ${i+1}`)),lk(7,m[4],"Aula 8 · checkpoint",1)];
 $("weeks").innerHTML=[0,1,2,3].map(w=>`<div><h4>Semana ${w+1}</h4>${a[w*2]}${a[w*2+1]}</div>`).join("");
-$("trio").innerHTML=`<div><b>Learn It · vocabulário</b><div class="chips">${V[fi][mi].map(x=>`<span>${x}</span>`).join("")}</div></div><div><b>Link It · nas aulas</b>Uma missão por aula, praticada em duplas e simulada com três saídas. A aula 8 é o checkpoint, em forma de conversa.</div><div><b>Live It · na vida real</b>Fazer de verdade: “${m[3][0].toLowerCase()}”, e contar em 1 minuto como foi na aula seguinte.</div>`;
-$("xnote").textContent=fi==0?"Clique numa aula para ver o roteiro completo. Missões e vocabulário são rascunho para a equipe validar.":"Esta faixa será detalhada aula por aula depois que a Faixa 1 for validada. Missões e vocabulário são rascunho.";
+$("trio").innerHTML=`<div><b>Learn It · vocabulário</b><div class="chips">${V[fi][mi].map(x=>`<span>${x}</span>`).join("")}</div></div><div><b>Link It · nas aulas</b>Uma missão por aula, praticada em duplas e simulada com três saídas. A aula 8 é o checkpoint, em forma de conversa.</div><div><b>Live It · na vida real</b>Fazer de verdade: “${m[3][0][0].toLowerCase()+m[3][0].slice(1)}”, e contar em 1 minuto como foi na aula seguinte.</div>`;
+$("xnote").textContent="Clique numa aula para ver o roteiro completo. Missões e vocabulário são rascunho para a equipe validar.";
 const h=`f${fi+1}-m${mi+1}`;if(location.hash.startsWith("#f")&&location.hash.slice(1)!==h||location.hash==="#"+h)history.replaceState(null,"","#"+h);
 if(focus==="f")$("tab"+fi).focus();if(focus==="m")$("mlist").querySelector(`[data-m="${mi}"]`).focus();
 }

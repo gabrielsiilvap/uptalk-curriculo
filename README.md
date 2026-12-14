@@ -1,13 +1,18 @@
 # Currículo da Escola do Imigrante (Uptalk)
 
-Site do currículo: visão geral, uma página por faixa, por módulo e por aula-missão.
+Site do currículo: método, faixas, módulos, as 192 aulas-missão e o calendário do ano.
 
 No ar em https://gabrielsiilvap.github.io/uptalk-curriculo/
 
-As páginas são geradas por `_src/build.py` a partir dos dados em `_src/` (a Faixa 1 está em `_src/f1.py`). Para atualizar: edite os dados e rode `python3 _src/build.py`.
+## Como atualizar
+
+Edite os dados e rode `python3 _src/build_site.py`, que gera o site na raiz do repositório.
+
+- Aulas: `_src/f1.py` a `_src/f4.py` (uma faixa por arquivo, 6 módulos de 7 missões e 1 checkpoint)
+- Calendário do ano: `_src/ano.py`
+- Página inicial: `_src/v2.py`; moldura e páginas internas: `_src/build.py`
+- Visual: `_src/premium/v3.css` (por cima de `v2.css`, `chrome.css`, `content.css`)
+- Ilustrações: `assets/ill/` (geradas no Higgsfield)
+- Apresentação: `_src/build_deck.py` gera `_src/deck_base.html` a partir de `_src/deck/`
 
 O conteúdo das missões ainda é rascunho para validação pedagógica.
-
-## Prévia v2 (premium)
-
-`python3 _src/build_preview.py` gera `preview/` com o redesenho (cabeçalho novo, página inicial em capítulos, menu lateral na Faixa 1). Usa os mesmos dados; não altera o site principal.

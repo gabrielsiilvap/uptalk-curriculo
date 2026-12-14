@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apresentação · Escola do Imigrante</title>
+<meta name="description" content="Apresentação do novo currículo da Escola do Imigrante para a diretoria da Uptalk.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Yellowtail&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=4">
+<style>
+.deck{--w:1920px}
+.deckwrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw) 40px;display:grid;gap:18px}
+.frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px -18px #0005;background:#F2F3F7}
+.stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0}
+.stage section{width:1920px;height:1080px;box-sizing:border-box;margin:0}
+.stage *{box-sizing:border-box}
+.stage h1,.stage h2,.stage h3{line-height:1.1}
+.stage x-shape{background:none!important;display:inline-flex;align-items:center;justify-content:center;color:#4B3BE8;font-size:48px;font-weight:700;line-height:1}
+x-shape[kind=arrow-right]::before{content:"→"}
+x-shape[kind=arrow-down]::before{content:"↓"}
+.dtools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+</style>
+<style>.stage .tag{display:flex;background:none;border-radius:0;padding:0;margin:0;font-size:inherit;color:inherit}
+.stage th,.stage td{font-size:inherit;border-top:0}
+.stage table{background:none;border-radius:0}
+.stage .pill{border:0;margin:0}
+.stage .card{padding:0;border-radius:0;background:none}
+.stage .note{font-size:inherit;margin:0;color:inherit}
+.stage{--cream:#FBF1E1;--prussia:#003049;--red:#C1121F;--yellow:#FFC72C;--sky:#8FB8D3;--ink:#11243A;--muted:#4E5767;--card:#FFFDF8;--tan:#EFE4D2}
+.stage{font-family:'Inter',Arial,sans-serif;color:var(--ink)}
+.stage section{padding:112px 128px 128px;background:var(--cream);color:var(--ink);font-family:'Inter',Arial,sans-serif;display:flex;flex-direction:column;gap:36px;border-top:14px solid var(--red)}
+.stage section.dark{background:var(--prussia);border-top:none}
+.stage section.indigo{background:var(--yellow);border-top:none;border-bottom:28px solid var(--ink)}
+.stage h1{font-family:'Alfa Slab One',Georgia,serif;font-size:100px;line-height:1.05;font-weight:400;margin:0;color:var(--ink)}
+.stage h2{font-family:'Alfa Slab One',Georgia,serif;font-size:56px;line-height:1.12;font-weight:400;margin:0;color:var(--ink);max-width:1600px}
+.stage h3{font-family:'Archivo',Arial,sans-serif;font-size:34px;line-height:1.2;font-weight:800;margin:0;color:var(--ink)}
+.stage p{font-size:28px;line-height:1.4;margin:0;color:var(--muted)}
+.stage b{font-weight:600}
+.stage .head{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.stage .pill{background:var(--prussia);color:#FFFFFF;font-family:'Archivo',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:8px 22px;border-radius:8px;box-shadow:inset 0 0 0 3px var(--prussia),inset 0 0 0 5px #FFFFFF}
+.stage .dark .pill{background:var(--yellow);color:var(--ink);box-shadow:inset 0 0 0 3px var(--yellow),inset 0 0 0 5px var(--ink)}
+.stage .indigo .pill{background:var(--red);color:#FFFFFF;box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 5px #FFFFFF}
+.stage .dark h1,.stage .dark h2,.stage .dark h3{color:var(--cream)}
+.stage .dark p{color:#C7D8E4}
+.stage .indigo h2,.stage .indigo h3{color:var(--ink)}
+.stage .indigo p{color:var(--ink)}
+.stage .lead{font-size:32px;line-height:1.4}
+.stage .note{font-size:24px;color:var(--muted)}
+.stage .cards{display:flex;gap:28px}
+.stage .card{flex:1;background:var(--card);border-radius:20px;padding:40px;display:flex;flex-direction:column;gap:14px;border:3px solid var(--ink)}
+.stage .card.v{background:var(--prussia);border-color:var(--prussia)}
+.stage .card.v h3,.stage .card.v .num{color:var(--cream)}
+.stage .card.v p{color:#C7D8E4}
+.stage .card.v .num{color:var(--yellow)}
+.stage .card.l{background:var(--yellow);border-color:var(--ink)}
+.stage .card.l p,.stage .card.l .num,.stage .card.l h3{color:var(--ink)}
+.stage .num{font-family:'Alfa Slab One',Georgia,serif;font-size:68px;font-weight:400;color:var(--red);line-height:1}
+.stage .indigo .card{background:var(--card);border-color:var(--ink)}
+.stage .indigo .card h3{color:var(--ink)}
+.stage .indigo .card p{color:var(--muted)}
+.stage .indigo .card .num{color:var(--red)}
+.stage .indigo .card.l{background:var(--sky)}
+.stage .indigo .card.l p,.stage .indigo .card.l .num{color:var(--ink)}
+.stage .tblwrap{background:var(--card);border-radius:20px;padding:20px 28px;border:3px solid var(--ink)}
+.stage .tbl{width:100%;font-size:26px;color:var(--ink)}
+.stage .tbl th{text-align:left;font-weight:600;color:var(--muted);padding:14px 18px}
+.stage .tbl td{padding:14px 18px}
+.stage .cover{justify-content:space-between}
+.stage .cover .meta{font-size:26px;color:#C7D8E4}
+.stage .layers{display:flex;flex-direction:column;gap:12px}
+.stage .layer{display:flex;gap:40px;align-items:center;background:var(--card);border-radius:20px;padding:28px 40px;border:3px solid var(--ink)}
+.stage .layer.hl{background:var(--prussia);border-color:var(--prussia)}
+.stage .layer.hl h3{color:var(--yellow)}
+.stage .layer.hl p{color:var(--cream)}
+.stage .layer .tag{width:330px;flex-shrink:0;display:flex;flex-direction:column;gap:4px}
+.stage .layer .tag h3{font-size:40px}
+.stage .layer .tag p{font-size:24px;font-weight:600}
+.stage .layer .desc{flex:1}
+.stage .layer .desc p{font-size:28px;color:var(--ink)}
+.stage .layer.hl .desc p{color:var(--cream)}
+.stage .down{display:flex;padding-left:190px}
+.stage .down x-shape{width:32px;height:36px;background:var(--red)}
+.stage .fcols{display:flex;gap:36px}
+.stage .fcol{flex:1;display:flex;flex-direction:column;gap:16px}
+.stage .ftitle{display:flex;align-items:baseline;gap:16px}
+.stage .ftitle h3{font-size:36px}
+.stage .ftitle p{font-size:24px;color:var(--red);font-weight:600}
+.stage .mods{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stage .mod{background:var(--card);border-radius:16px;padding:22px 26px;display:flex;flex-direction:column;gap:6px;border:2px solid var(--ink)}
+.stage .mod h3{font-size:28px}
+.stage .mod p{font-size:24px;line-height:1.3}
+.stage .rows{display:flex;flex-direction:column;gap:16px;background:var(--card);border-radius:20px;padding:36px 40px;border:3px solid var(--ink)}
+.stage .row{display:flex;align-items:center;gap:28px}
+.stage .row .lab{width:340px;flex-shrink:0}
+.stage .row .lab h3{font-size:28px}
+.stage .row .bar{height:52px;border-radius:10px;background:var(--tan);display:flex;align-items:center;padding:0 18px;flex-shrink:0}
+.stage .row .bar.hl{background:var(--red)}
+.stage .row .bar p{font-size:24px;font-weight:600;color:var(--ink)}
+.stage .row .bar.hl p{color:#FFFFFF}
+.stage .row .what{flex:1}
+.stage .row .what p{font-size:25px;color:var(--ink)}
+.stage .grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:18px}
+.stage .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.stage .grid3 .mod{padding:28px 30px;gap:10px}
+.stage .grid3 .mod h3{font-size:30px}
+.stage .grid3 .mod p{font-size:25px;line-height:1.35}
+.stage .step{background:var(--card);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:10px;border:2px solid var(--ink)}
+.stage .step.hl{background:var(--prussia);border-color:var(--prussia)}
+.stage .step.hl p,.stage .step.hl .n{color:var(--cream)}
+.stage .step.hl .n{color:var(--yellow)}
+.stage .step .n{font-family:'Alfa Slab One',Georgia,serif;font-size:40px;font-weight:400;color:var(--red);line-height:1}
+.stage .step p{font-size:26px;color:var(--ink);line-height:1.3}
+.stage .band{background:var(--sky);border-radius:16px;padding:22px 30px}
+.stage .band p{font-size:26px;color:var(--ink)}
+.stage .two{display:flex;gap:28px}
+.stage .two .col{flex:1;display:flex;flex-direction:column;gap:18px;background:var(--card);border-radius:20px;padding:40px;border:3px solid var(--ink)}
+.stage .two .col.v{background:var(--prussia);border-color:var(--prussia)}
+.stage .two .col.v h3{color:var(--yellow)}
+.stage .bul{margin:0;padding-left:34px;font-size:27px;line-height:1.4;color:var(--ink)}
+.stage .bul li{margin-bottom:12px}
+.stage .bul.w{color:var(--cream)}
+.stage .flow{display:flex;align-items:center;gap:8px}
+.stage .flow .step{width:180px;flex-shrink:0;padding:22px;align-self:stretch}
+.stage .flow .step p{font-size:25px}
+.stage .flow x-shape{width:24px;height:22px;background:var(--red);flex-shrink:0}
+.stage .outs{display:flex;gap:20px}
+.stage .out{flex:1;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:8px;background:var(--card);border:2px solid var(--ink)}
+.stage .out.v{background:var(--prussia);border-color:var(--prussia)}
+.stage .out.v h3{color:var(--yellow)}
+.stage .out.v p{color:var(--cream)}
+.stage .out.l{background:var(--yellow)}
+.stage .out h3{font-size:30px}
+.stage .out p{font-size:25px;color:var(--ink);line-height:1.3}
+.stage .card.sm{padding:28px 32px;gap:10px}
+.stage .card.sm .num{font-size:50px}
+.stage .card.sm p{font-size:24px;line-height:1.35}
+.stage .tbl.tight td,.stage .tbl.tight th{padding:10px 18px}
+.stage .sticker{font-family:'Yellowtail',cursive;font-size:44px;color:var(--ink);background:var(--yellow);padding:6px 30px;border-radius:999px;border:5px solid #FFFFFF}
+.stage .logo-badge{background:var(--cream);border-radius:20px;padding:18px 24px;display:flex;align-items:center;gap:20px}
+.stage .logo-badge p{font-family:'Archivo',Arial,sans-serif;font-size:28px;font-weight:800;color:var(--ink);line-height:1.15}
+.stage .ps{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:18px}
+.stage .locker{border-radius:12px;padding:20px 22px 26px;display:flex;flex-direction:column;gap:12px;background:var(--sky);border:3px solid var(--ink)}
+.stage .locker.b{background:var(--prussia)}
+.stage .locker.r{background:var(--red)}
+.stage .locker.y{background:var(--yellow)}
+.stage .vents{display:flex;flex-direction:column;gap:6px;padding:0 70px}
+.stage .vents div{height:6px;border-radius:3px;background:var(--ink)}
+.stage .locker.b .vents div,.stage .locker.r .vents div{background:#FFFFFF}
+.stage .letter{font-family:'Alfa Slab One',Georgia,serif;font-size:72px;line-height:1;color:var(--ink)}
+.stage .locker h3{font-size:30px}
+.stage .locker p{font-size:24px;line-height:1.3;color:var(--ink)}
+.stage .locker .tag2{font-size:24px;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+.stage .locker.b .letter,.stage .locker.b h3,.stage .locker.b p,.stage .locker.r .letter,.stage .locker.r h3,.stage .locker.r p{color:#FFFFFF}
+.stage .locker.b .letter{color:var(--yellow)}
+.stage .locker hr{border:none;border-top:2px solid var(--ink);margin:0}
+.stage .locker.b hr,.stage .locker.r hr{border-top-color:#FFFFFF}
+.stage .locker .letter{font-family:'Alfa Slab One',Georgia,serif;font-size:72px;line-height:1;color:var(--ink)}
+.stage .locker.b .letter{color:var(--yellow)}
+.stage .locker.r .letter{color:#FFFFFF}
+.stage .dark .sticker{color:var(--ink)}</style>
+<style>.stage section{width:1920px;height:1080px}</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="index.html"><img class="logo" src="assets/logo.png" alt="Uptalk"></a>
+<nav><a href="index.html">Visão geral</a><a href="apresentacao.html" aria-current="page">Apresentação</a><a href="faixas/faixa-1.html">Faixa 1</a><a href="faixas/faixa-2.html">Faixa 2</a><a href="faixas/faixa-3.html">Faixa 3</a><a href="faixas/faixa-4.html">Faixa 4</a></nav>
+</div></header>
+<div class="hero"><div class="wrap">
+<span class="pill">Proposta para a diretoria</span>
+<h1>Escola do Imigrante: novo currículo</h1>
+<p class="lead">22 slides. A mesma apresentação feita para a diretoria, agora no site.</p>
+</div></div>
+<div class="deckwrap"><div class="frame" id="s1"><div class="stage"><section id="cover" class="dark cover" lang="pt-BR">
+<svg aria-label="Ônibus escolar amarelo" viewBox="0 0 300 150" width="300" height="150" style="position:absolute;left:1130px;top:630px;width:640px;height:320px">
+<path d="M12 40 Q12 32 22 32 H244 Q252 32 252 42 V62 H284 Q292 62 292 72 V112 Q292 118 286 118 H12 Z" fill="#FFC72C" stroke="#11243a" stroke-width="3"/>
+<rect x="24" y="42" width="30" height="26" rx="3" fill="#cfe2ee" stroke="#11243a" stroke-width="2"/><rect x="62" y="42" width="30" height="26" rx="3" fill="#cfe2ee" stroke="#11243a" stroke-width="2"/><rect x="100" y="42" width="30" height="26" rx="3" fill="#cfe2ee" stroke="#11243a" stroke-width="2"/><rect x="138" y="42" width="30" height="26" rx="3" fill="#cfe2ee" stroke="#11243a" stroke-width="2"/><rect x="176" y="42" width="30" height="26" rx="3" fill="#cfe2ee" stroke="#11243a" stroke-width="2"/><rect x="214" y="42" width="30" height="58" rx="3" fill="#cfe2ee" stroke="#11243a" stroke-width="2"/>
+<path d="M14 80 H210 M14 94 H210 M252 82 H290" stroke="#11243a" stroke-width="4"/>
+<polygon points="2,60 8,54 16,54 22,60 22,68 16,74 8,74 2,68" fill="#C1121F" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="20" cy="36" r="4" fill="#C1121F"/><circle cx="244" cy="36" r="4" fill="#C1121F"/><circle cx="288" cy="76" r="4" fill="#ffffff" stroke="#11243a"/>
+<circle cx="62" cy="120" r="17" fill="#11243a"/><circle cx="62" cy="120" r="7" fill="#e6d8c2"/><circle cx="240" cy="120" r="17" fill="#11243a"/><circle cx="240" cy="120" r="7" fill="#e6d8c2"/>
+</svg>
+<div class="logo-badge" style="align-self:flex-start"><img src="assets/logo.png" alt="Uptalk" style="width:86px;height:72px;object-fit:contain"><p>Escola do<br>Imigrante</p></div>
+<div class="head" style="max-width:960px">
+<p class="sticker">Learn It · Link It · Live It</p>
+<h1>Um currículo feito para turmas ao vivo de até 6 alunos</h1>
+<p class="lead">Arquitetura em faixas, módulos e aulas-missão, o método por trás e a migração do currículo atual</p>
+</div>
+<p class="meta">Diretoria acadêmica · Dezembro de 2026</p>
+
+</section>
+</div></div><div class="frame" id="s2"><div class="stage"><section id="problema" lang="pt-BR">
+<div class="head">
+<p class="pill">O desafio</p>
+<h2>Turmas ao vivo de adultos imigrantes têm presença irregular por natureza</h2>
+<p>Turnos que mudam, filhos, cansaço. Um currículo em sequência linear quebra nessas três situações.</p>
+</div>
+<div class="cards">
+<div class="card v"><p class="num">01</p><h3>E se um aluno falta?</h3><p>Perde a base da aula seguinte, volta perdido e trava a turma.</p></div>
+<div class="card"><p class="num">02</p><h3>E se um aprende e os outros não?</h3><p>O professor nivela pelo meio: o rápido se entedia e o lento desiste.</p></div>
+<div class="card l"><p class="num">03</p><h3>E se a turma encolhe ou chega aluno novo?</h3><p>Fundir turmas ou receber alguém no meio da sequência vira caos.</p></div>
+</div>
+<p class="note">Hoje: cerca de 35 contratos, 2 aulas ao vivo por semana, sem currículo estruturado e sem registro de como as aulas acontecem.</p>
+</section>
+</div></div><div class="frame" id="s3"><div class="stage"><section id="recomendacao" class="indigo" lang="pt-BR">
+<div class="head">
+<p class="pill">A recomendação</p>
+<h2>Aulas que se sustentam sozinhas e avanço por checkpoint, não por calendário</h2>
+</div>
+<div class="cards">
+<div class="card"><p class="num">1</p><h3>Aulas-missão autocontidas</h3><p>Cada aula resolve uma situação real da vida nos EUA. Nenhuma depende da anterior.</p></div>
+<div class="card"><p class="num">2</p><h3>Entradas e trocas na virada do módulo</h3><p>A cada 4 semanas. Aluno novo, remanejamento e fusão de turmas acontecem só aí.</p></div>
+<div class="card l"><p class="num">3</p><h3>Avanço quando o aluno prova que consegue</h3><p>Checkpoints em forma de conversa, com rubrica comum, decidem quem avança, consolida ou acelera.</p></div>
+</div>
+</section>
+</div></div><div class="frame" id="s4"><div class="stage"><section id="crencas" lang="pt-BR">
+<div class="head">
+<p class="pill">Como a gente acredita que se aprende inglês</p>
+<h2>A gente adquire inglês entendendo mensagens, não decorando regras</h2>
+</div>
+<div class="grid3">
+<div class="mod"><h3>Entender vem primeiro</h3><p>Input compreensível, um pouco acima do nível do aluno, com imagens, gestos e fala mais lenta.</p></div>
+<div class="mod"><h3>Falar vem quando estiver pronto</h3><p>A fala é resultado da aquisição, não a causa. Ninguém é forçado a falar antes da hora.</p></div>
+<div class="mod"><h3>Sem medo de errar</h3><p>Ansiedade bloqueia o aprendizado. O erro é corrigido reformulando, sem interromper nem expor.</p></div>
+<div class="mod"><h3>Gramática para reconhecer</h3><p>A regra ajuda a revisar o que se escreve, mas pouco ajuda na conversa. O foco é reconhecer, não decorar.</p></div>
+<div class="mod"><h3>Histórias que prendem</h3><p>Uma boa história faz o aluno esquecer que está em outra língua. É a base do TPRS e do Story-Listening.</p></div>
+<div class="mod"><h3>Ouvir e ler muito</h3><p>Fora da aula, vídeos e leituras graduadas que o aluno escolhe levam à independência.</p></div>
+</div>
+<p class="note">Base: a teoria de aquisição de Stephen Krashen, o TPRS de Blaine Ray e o Story-Listening de Beniko Mason, que guiam a pesquisa da Giulia.</p>
+</section>
+</div></div><div class="frame" id="s5"><div class="stage"><section id="cinco-ps" lang="pt-BR">
+<div class="head">
+<p class="pill">Nosso método · Os 5 Ps</p>
+<h2>A Giulia explica como se adquire inglês; os 5 Ps, o que faz alguém chegar lá</h2>
+</div>
+<div class="ps">
+<div class="locker"><div class="vents"><div></div><div></div><div></div></div><p class="letter">P</p><h3>Propósito</h3><p>Saber por que está aprendendo.</p><hr><p class="tag2">No currículo</p><p>Formulário de entrada e missões da vida real</p></div>
+<div class="locker b"><div class="vents"><div></div><div></div><div></div></div><p class="letter">P</p><h3>Planning</h3><p>Saber quando e quanto vai estudar.</p><hr><p class="tag2">No currículo</p><p>Compromisso de horas, pacotes e plano individual</p></div>
+<div class="locker y"><div class="vents"><div></div><div></div><div></div></div><p class="letter">P</p><h3>Periodicidade</h3><p>Um pouco toda semana vence muito de vez em quando.</p><hr><p class="tag2">No currículo</p><p>Ciclo semanal, 2 aulas e repetição espaçada</p></div>
+<div class="locker r"><div class="vents"><div></div><div></div><div></div></div><p class="letter">P</p><h3>Practice</h3><p>Usar o inglês de verdade.</p><hr><p class="tag2">No currículo</p><p>Link It na aula e Live It na vida real</p></div>
+<div class="locker"><div class="vents"><div></div><div></div><div></div></div><p class="letter">P</p><h3>Pleasure</h3><p>Gostar do processo para não parar.</p><hr><p class="tag2">No currículo</p><p>Histórias, zero medo de errar e visual divertido</p></div>
+</div>
+</section>
+</div></div><div class="frame" id="s6"><div class="stage"><section id="referencias" lang="pt-BR">
+<div class="head">
+<p class="pill">Referências de mercado</p>
+<h2>Quem resolve bem isso combina aulas independentes com janelas de entrada</h2>
+</div>
+<div class="tblwrap">
+<table class="tbl">
+<tr><th style="width:24%">Referência</th><th style="width:42%">Como funciona</th><th>O que levamos</th></tr>
+<tr><td><b>Wall Street English</b></td><td>Estudo digital no ritmo do aluno e sessões ao vivo com grupos de 3 a 4 alunos, no horário que ele escolhe</td><td>Grupo pequeno funciona quando o conteúdo também existe fora da aula</td></tr>
+<tr><td><b>ESL para adultos nos EUA (CAL)</b></td><td>Entrada gerenciada em datas fixas; adultos preferem início, fim e critério de conclusão claros</td><td>Entrada a cada 4 semanas</td></tr>
+<tr><td><b>Guia do USCIS</b></td><td>Aluno novo no meio do conteúdo se perde e tira tempo do professor</td><td>Kit de boas-vindas enquanto espera</td></tr>
+<tr><td><b>Cambridge English</b></td><td>Cerca de 90 a 100 horas guiadas até o A1, 180 a 200 até o A2 e 350 a 400 até o B1</td><td>Faixas longas e avanço por checkpoint</td></tr>
+</table>
+</div>
+<p class="note">Fontes: wallstreetenglish.com, cal.org/caela, uscis.gov, support.cambridgeenglish.org (guided learning hours).</p>
+</section>
+</div></div><div class="frame" id="s7"><div class="stage"><section id="arquitetura" lang="pt-BR">
+<div class="head">
+<p class="pill">Arquitetura</p>
+<h2>Três camadas, e só a primeira tem ordem obrigatória</h2>
+</div>
+<div class="layers">
+<div class="layer"><div class="tag"><h3>Faixa</h3><p>4 faixas · ~6 meses cada</p></div><div class="desc"><p>Um salto de nível no CEFR. Ordem obrigatória: muda de faixa quem passa no checkpoint de faixa.</p></div></div>
+<div class="down"><x-shape kind="arrow-down"></x-shape></div>
+<div class="layer"><div class="tag"><h3>Módulo</h3><p>6 por faixa · 4 semanas</p></div><div class="desc"><p>Um tema da vida nos EUA com um núcleo de linguagem que volta em todas as histórias. Qualquer ordem: as turmas giram e o aluno novo entra no início de qualquer módulo.</p></div></div>
+<div class="down"><x-shape kind="arrow-down"></x-shape></div>
+<div class="layer hl"><div class="tag"><h3>Aula-missão</h3><p>8 por módulo · 60 min</p></div><div class="desc"><p>Sete missões autocontidas e um checkpoint em forma de conversa. O núcleo do módulo se repete em todas, então quem falta perde uma situação, não a base.</p></div></div>
+</div>
+</section>
+</div></div><div class="frame" id="s8"><div class="stage"><section id="ciclo" lang="pt-BR">
+<div class="head">
+<p class="pill">Learn It · Link It · Live It</p>
+<h2>Cada semana tem três tempos: aprender, conectar e viver</h2>
+</div>
+<div class="cards">
+<div class="card"><p class="num">Learn It</p><h3>Antes da aula, em casa</h3><p>Vídeo com input compreensível, leitura graduada, lista de vocabulário da semana, flashcards com repetição espaçada e uma tarefa curta de preparação.</p></div>
+<div class="card v"><p class="num">Link It</p><h3>Na aula ao vivo</h3><p>O professor conta a história da missão e a constrói com a turma por meio de perguntas. Depois o grupo vive a situação, e cada um fala quando estiver pronto.</p></div>
+<div class="card l"><p class="num">Live It</p><h3>Depois, na vida real</h3><p>Uma missão fora da sala, como ligar para marcar uma consulta, e um relato de 1 minuto na aula seguinte.</p></div>
+</div>
+<div class="band"><p><b>Quem não fez o Learn It em casa não fica para trás:</b> toda aula abre com 10 minutos de Learn It relâmpago com o vocabulário e as frases-chave da semana.</p></div>
+</section>
+</div></div><div class="frame" id="s9"><div class="stage"><section id="faixas" lang="pt-BR">
+<div class="head">
+<p class="pill">Faixas expandidas</p>
+<h2>Quatro faixas de seis módulos, com horas suficientes para cada nível</h2>
+</div>
+<div class="tblwrap">
+<table class="tbl tight">
+<tr><th style="width:26%">Faixa</th><th style="width:20%">Meta (CEFR)</th><th style="width:14%">Módulos</th><th style="width:20%">Duração típica</th><th>Horas por faixa</th></tr>
+<tr><td><b>1. Primeiros passos</b></td><td>do zero ao A1</td><td>6</td><td>6 a 7 meses</td><td>96 a 192 h</td></tr>
+<tr><td><b>2. Dia a dia</b></td><td>A1 ao A2</td><td>6</td><td>6 a 7 meses</td><td>96 a 192 h</td></tr>
+<tr><td><b>3. Autonomia I</b></td><td>A2 ao B1 inicial</td><td>6</td><td>6 a 8 meses</td><td>96 a 192 h</td></tr>
+<tr><td><b>4. Autonomia II</b></td><td>B1</td><td>6</td><td>6 a 8 meses</td><td>96 a 192 h</td></tr>
+</table>
+</div>
+<div class="cards">
+<div class="card v sm"><p class="num">96 a 192 h</p><p>por faixa: 48 aulas ao vivo e de 2 a 6 h semanais em casa, conforme o pacote</p></div>
+<div class="card sm"><p class="num">384 h ou mais</p><p>na jornada completa, já no pacote de 2 h; a Cambridge estima 350 a 400 h até o B1</p></div>
+<div class="card l sm"><p class="num">+1 módulo</p><p>para quem não passa no checkpoint de faixa: tema novo, mesmo nível, sem repetir conteúdo</p></div>
+</div>
+</section>
+</div></div><div class="frame" id="s10"><div class="stage"><section id="modulos-1-2" lang="pt-BR">
+<div class="head">
+<p class="pill">Módulos · Faixas 1 e 2</p>
+<h2>Primeiro o aluno se vira na cidade, depois resolve a vida</h2>
+</div>
+<div class="fcols">
+<div class="fcol">
+<div class="ftitle"><h3>Faixa 1 · Primeiros passos</h3><p>até A1</p></div>
+<div class="mods">
+<div class="mod"><h3>Quem sou eu</h3><p>Apresentar-se, família, soletrar, formulários</p></div>
+<div class="mod"><h3>Casa e rotina</h3><p>Rotina, horários, endereço, falar com o landlord</p></div>
+<div class="mod"><h3>Na cidade</h3><p>Direções, ônibus, metrô e Uber</p></div>
+<div class="mod"><h3>Compras e dinheiro</h3><p>Mercado, preços, trocas e devoluções</p></div>
+<div class="mod"><h3>Comida</h3><p>Restaurante, fast food e delivery</p></div>
+<div class="mod"><h3>Saúde e emergência</h3><p>Farmácia, marcar consulta, ligar para o 911</p></div>
+</div>
+</div>
+<div class="fcol">
+<div class="ftitle"><h3>Faixa 2 · Dia a dia</h3><p>A1 ao A2</p></div>
+<div class="mods">
+<div class="mod"><h3>Trabalho</h3><p>Sua função, ordens do chefe, folga e pagamento</p></div>
+<div class="mod"><h3>Médico</h3><p>Sintomas, receita, pediatra</p></div>
+<div class="mod"><h3>Escola dos filhos</h3><p>Reunião de pais, recados e faltas</p></div>
+<div class="mod"><h3>Moradia</h3><p>Aluguel, contas e reparos</p></div>
+<div class="mod"><h3>Serviços</h3><p>Banco, celular e atendimento ao cliente</p></div>
+<div class="mod"><h3>Comunidade</h3><p>Vizinhos, convites e eventos locais</p></div>
+</div>
+</div>
+</div>
+</section>
+</div></div><div class="frame" id="s11"><div class="stage"><section id="modulos-3-4" lang="pt-BR">
+<div class="head">
+<p class="pill">Módulos · Faixas 3 e 4</p>
+<h2>Depois ele cresce no trabalho e defende os próprios interesses</h2>
+</div>
+<div class="fcols">
+<div class="fcol">
+<div class="ftitle"><h3>Faixa 3 · Autonomia I</h3><p>A2 ao B1 inicial</p></div>
+<div class="mods">
+<div class="mod"><h3>Buscar emprego</h3><p>Vagas, aplicação e entrevista</p></div>
+<div class="mod"><h3>No trabalho</h3><p>Reuniões, segurança e feedback</p></div>
+<div class="mod"><h3>Resolver por telefone</h3><p>Cobranças e atendimento automático</p></div>
+<div class="mod"><h3>Carro e trânsito</h3><p>DMV, oficina e seguro</p></div>
+<div class="mod"><h3>Minha história</h3><p>Experiências e a história de imigração</p></div>
+<div class="mod"><h3>Notícias locais</h3><p>Avisos, clima e eventos da cidade</p></div>
+</div>
+</div>
+<div class="fcol">
+<div class="ftitle"><h3>Faixa 4 · Autonomia II</h3><p>B1</p></div>
+<div class="mods">
+<div class="mod"><h3>Crescer na carreira</h3><p>Promoção, negociação e e-mail profissional</p></div>
+<div class="mod"><h3>Documentos e contratos</h3><p>Entender e pedir esclarecimentos</p></div>
+<div class="mod"><h3>Saúde e seguro</h3><p>Planos de saúde e contas de hospital</p></div>
+<div class="mod"><h3>Estudar nos EUA</h3><p>Cursos e community college</p></div>
+<div class="mod"><h3>Opinião e cultura</h3><p>Debater e lidar com diferenças culturais</p></div>
+<div class="mod"><h3>Falar em público</h3><p>Apresentar de 3 a 5 min, reunião de pais</p></div>
+</div>
+</div>
+</div>
+</section>
+</div></div><div class="frame" id="s12"><div class="stage"><section id="aula" lang="pt-BR">
+<div class="head">
+<p class="pill">Anatomia da aula</p>
+<h2>A aula começa com uma história e termina na situação real</h2>
+</div>
+<div class="rows">
+<div class="row"><div class="lab"><h3>Learn It relâmpago</h3></div><div class="bar" style="width:150px"><p>5 min</p></div><div class="what"><p>Palavras da semana com imagens e gestos, para quem não preparou</p></div></div>
+<div class="row"><div class="lab"><h3>Relato do Live It</h3></div><div class="bar" style="width:150px"><p>5 min</p></div><div class="what"><p>Quem quiser conta como foi a missão da semana anterior</p></div></div>
+<div class="row"><div class="lab"><h3>A história</h3></div><div class="bar hl" style="width:450px"><p>15 min</p></div><div class="what"><p>O professor conta a história da missão, com imagens e fala lenta</p></div></div>
+<div class="row"><div class="lab"><h3>Perguntas (TPRS)</h3></div><div class="bar hl" style="width:450px"><p>15 min</p></div><div class="what"><p>Sim ou não, escolha, abertas: a turma constrói a história</p></div></div>
+<div class="row"><div class="lab"><h3>Simulação</h3></div><div class="bar" style="width:450px"><p>15 min</p></div><div class="what"><p>A turma vive a situação; cada um no nível em que está</p></div></div>
+<div class="row"><div class="lab"><h3>Fechamento</h3></div><div class="bar" style="width:150px"><p>5 min</p></div><div class="what"><p>Missão Live It da semana e registro</p></div></div>
+</div>
+<div class="band"><p><b>Correção sem interromper:</b> o professor devolve a frase certa na própria resposta (“You overslept? Oh no, you overslept!”) e anota os erros frequentes para as próximas histórias.</p></div>
+</section>
+</div></div><div class="frame" id="s13"><div class="stage"><section id="exemplo" lang="pt-BR">
+<div class="head">
+<p class="pill">Exemplo de módulo</p>
+<h2>Faixa 2, módulo Médico: oito aulas, um núcleo</h2>
+</div>
+<div class="grid4">
+<div class="step"><p class="n">1</p><p>Marcar consulta por telefone</p></div>
+<div class="step"><p class="n">2</p><p>Preencher a ficha na recepção</p></div>
+<div class="step"><p class="n">3</p><p>Explicar onde dói e há quanto tempo</p></div>
+<div class="step"><p class="n">4</p><p>Comprar remédio na farmácia</p></div>
+<div class="step"><p class="n">5</p><p>Entender as instruções do remédio</p></div>
+<div class="step"><p class="n">6</p><p>Avisar o chefe que vai faltar</p></div>
+<div class="step"><p class="n">7</p><p>Acompanhar um filho no pediatra</p></div>
+<div class="step hl"><p class="n">8</p><p>Checkpoint: uma conversa sobre uma ida ao médico</p></div>
+</div>
+<div class="band"><p><b>Linguagem do módulo, para reconhecer e não para decorar:</b> presente simples, perguntas com do/does, “how long”, partes do corpo, sintomas, números e horários. Ela volta em todas as histórias do módulo.</p></div>
+</section>
+</div></div><div class="frame" id="s14"><div class="stage"><section id="plano-individual" lang="pt-BR">
+<div class="head">
+<p class="pill">Plano individual</p>
+<h2>A aula é em grupo, mas o plano de cada aluno é dele</h2>
+<p>Na entrada, o aluno preenche um formulário com objetivos, horários e quantas horas por semana se compromete a estudar em casa. Isso o encaixa num pacote e gera o plano da semana.</p>
+</div>
+<div class="cards">
+<div class="card sm"><p class="num">2 h</p><h3>Essencial</h3><p>Learn It mínimo: o vídeo da semana e 10 minutos de flashcards por dia.</p></div>
+<div class="card v sm"><p class="num">4 h</p><h3>Padrão</h3><p>Learn It completo, exercícios e a missão Live It toda semana.</p></div>
+<div class="card l sm"><p class="num">6 h</p><h3>Intensivo</h3><p>Tudo do Padrão, mais escuta extra e áudios com retorno do professor. Pode acelerar pelos checkpoints.</p></div>
+</div>
+<p class="note">Horas em casa, além das 2 aulas ao vivo. O professor vê no registro da aula quem fez o Learn It, e a coordenação revê o pacote de cada aluno a cada virada de módulo.</p>
+</section>
+</div></div><div class="frame" id="s15"><div class="stage"><section id="materiais" lang="pt-BR">
+<div class="head">
+<p class="pill">Materiais de cada módulo</p>
+<h2>Os vídeos partem do acervo do IDE; o resto é barato de produzir</h2>
+</div>
+<div class="grid4">
+<div class="step hl"><p class="n">1</p><p><b>Vocabulário e flashcards</b></p><p>Lista da semana com áudio, em repetição espaçada. Produzir primeiro.</p></div>
+<div class="step"><p class="n">2</p><p><b>Roteiro da aula</b></p><p>Plano do Link It, missão Live It e rubrica do checkpoint.</p></div>
+<div class="step"><p class="n">3</p><p><b>Exercícios</b></p><p>Curtos e com correção automática, para fazer em casa.</p></div>
+<div class="step"><p class="n">4</p><p><b>Vídeos de input</b></p><p>Base: vídeos do IDE gravados pela Giulia. Gravar só as lacunas.</p></div>
+</div>
+<div class="band"><p><b>Primeiro passo:</b> mapear o acervo de vídeos do IDE contra os 24 módulos, para saber quanto já existe e o que precisa ser gravado, começando pela Faixa 1.</p></div>
+</section>
+</div></div><div class="frame" id="s16"><div class="stage"><section id="regras" lang="pt-BR">
+<div class="head">
+<p class="pill">Regras de operação</p>
+<h2>Regras simples e iguais para todos absorvem a logística</h2>
+</div>
+<div class="tblwrap">
+<table class="tbl tight">
+<tr><th style="width:30%">Situação</th><th>Regra proposta para o piloto</th></tr>
+<tr><td><b>Falta avisada com 24 h</b></td><td>Repõe em outra turma da mesma faixa, até 2 vezes por mês, e faz o Learn It da aula</td></tr>
+<tr><td><b>Falta sem aviso</b></td><td>Learn It da aula e clínica semanal, sem reposição ao vivo</td></tr>
+<tr><td><b>2 faltas seguidas</b></td><td>O sucesso do aluno entra em contato em até 48 h</td></tr>
+<tr><td><b>3 semanas ou mais fora</b></td><td>Conversa de retorno e mini-checkpoint antes de voltar</td></tr>
+<tr><td><b>Troca de turma</b></td><td>Só na virada de módulo, decidida pela coordenação</td></tr>
+<tr><td><b>Aluno novo</b></td><td>Nivelamento oral e entrada na próxima virada (espera de até 4 semanas)</td></tr>
+<tr><td><b>Tamanho da turma</b></td><td>Alvo de 4 a 6; com 2 ou menos por 2 semanas, funde na virada</td></tr>
+</table>
+</div>
+<p class="note">A reposição entre turmas pede pelo menos 2 turmas por faixa. Com cerca de 35 alunos (6 a 8 turmas), as Faixas 3 e 4 abrem quando houver alunos para elas.</p>
+</section>
+</div></div><div class="frame" id="s17"><div class="stage"><section id="ritmos" lang="pt-BR">
+<div class="head">
+<p class="pill">Ritmos diferentes</p>
+<h2>Na aula, cada um participa no nível em que está; entre módulos, o checkpoint decide</h2>
+</div>
+<div class="outs">
+<div class="out"><h3>Básico</h3><p>Mostra que entendeu com gestos, sim ou não, ou uma palavra</p></div>
+<div class="out"><h3>Esperado</h3><p>Responde com frases curtas tiradas da história</p></div>
+<div class="out v"><h3>Desafio</h3><p>Reconta a história ou lida com um imprevisto na simulação</p></div>
+</div>
+<div class="cards">
+<div class="card sm"><h3>Avança</h3><p>Cumpriu as missões do módulo e segue o ciclo normalmente.</p></div>
+<div class="card l sm"><h3>Consolida</h3><p>Não passou no checkpoint de faixa: faz mais um módulo na mesma faixa, com tema novo, mais Learn It e clínica.</p></div>
+<div class="card v sm"><h3>Acelera</h3><p>Nota máxima em 2 checkpoints seguidos: pode fazer o checkpoint de faixa antes e pular um módulo.</p></div>
+</div>
+</section>
+</div></div><div class="frame" id="s18"><div class="stage"><section id="professor" lang="pt-BR">
+<div class="head">
+<p class="pill">Professor e coordenação</p>
+<h2>O professor conduz um roteiro; a coordenação passa a enxergar as aulas</h2>
+</div>
+<div class="two">
+<div class="col"><h3>Em cada aula, o professor</h3>
+<ul class="bul">
+<li>Conta a história da missão e faz as perguntas do roteiro</li>
+<li>Corrige reformulando, sem interromper quem está falando</li>
+<li>Registra em 2 minutos: presença e missão cumprida (sim, parcial, não)</li>
+<li>Conduz o checkpoint da aula 8 como uma conversa, com a rubrica comum</li>
+</ul></div>
+<div class="col v"><h3>Toda semana, a coordenação vê</h3>
+<ul class="bul w">
+<li>Presença por aluno e turma, com alerta de 2 faltas</li>
+<li>Quem está à frente e quem está ficando para trás</li>
+<li>Tamanho das turmas para planejar fusões</li>
+<li>Uma aula observada por professor por mês</li>
+</ul></div>
+</div>
+</section>
+</div></div><div class="frame" id="s19"><div class="stage"><section id="jornada" lang="pt-BR">
+<div class="head">
+<p class="pill">Jornada do aluno</p>
+<h2>O aluno sempre sabe onde está e o que falta para avançar</h2>
+</div>
+<div class="flow">
+<div class="step"><p class="n">1</p><p>Nivelamento e formulário de compromisso</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="step"><p class="n">2</p><p>Kit zero e espera de até 4 semanas</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="step"><p class="n">3</p><p>Entrada na virada do módulo</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="step"><p class="n">4</p><p>Seis módulos com Learn It e checkpoints</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="step hl"><p class="n">5</p><p>Checkpoint de faixa</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="step"><p class="n">6</p><p>Certificado e próxima faixa</p></div>
+</div>
+<div class="band"><p><b>Kit zero:</b> cerca de 2 horas para quem começa do zero (alfabeto, números, verbo to be, frases de sobrevivência). Com ele, qualquer módulo da Faixa 1 fica acessível.</p></div>
+</section>
+</div></div><div class="frame" id="s20"><div class="stage"><section id="migracao" lang="pt-BR">
+<div class="head">
+<p class="pill">Migração do Foundations</p>
+<h2>Do currículo atual fica a estrutura; o conteúdo vira vida nos EUA</h2>
+</div>
+<div class="outs">
+<div class="out"><h3>Fica</h3><p>Níveis alinhados ao CEFR, a ficha tema, gramática, vocabulário e resultado, a gramática como espinha e as metas de vocabulário</p></div>
+<div class="out l"><h3>Sai</h3><p>Fé, ministério e liderança; Travel English; uma gramática nova por semana em sequência; apresentações finais de 5 a 10 min</p></div>
+<div class="out v"><h3>Entra</h3><p>Núcleo por módulo, aulas-missão de vida nos EUA, checkpoints em forma de conversa e o ciclo Learn It, Link It, Live It</p></div>
+</div>
+<div class="cards">
+<div class="card sm"><p class="num">192</p><p>aulas no total: 24 módulos de 8 aulas</p></div>
+<div class="card sm"><p class="num">~33</p><p>aulas-missão adaptadas do Foundations</p></div>
+<div class="card v sm"><p class="num">~135</p><p>aulas-missão novas a produzir</p></div>
+<div class="card l sm"><p class="num">24</p><p>checkpoints com rubrica comum</p></div>
+</div>
+</section>
+</div></div><div class="frame" id="s21"><div class="stage"><section id="plano" lang="pt-BR">
+<div class="head">
+<p class="pill">Próximos 90 dias</p>
+<h2>Começar pequeno: um módulo testado antes de mudar a escola toda</h2>
+</div>
+<div class="cards">
+<div class="card sm"><p class="num">01</p><h3>Semanas 1 a 4</h3><p>Nivelar os 35 alunos, mapear horários, fechar os temas dos módulos e criar o modelo de aula, a rubrica e o formulário de registro.</p></div>
+<div class="card v sm"><p class="num">02</p><h3>Semanas 5 a 8</h3><p>Piloto: um módulo completo da faixa com mais alunos, rodando em 2 turmas, com observação de aulas.</p></div>
+<div class="card l sm"><p class="num">03</p><h3>Semanas 9 a 12</h3><p>Ajustar regras e material com os dados e migrar as demais turmas na virada seguinte.</p></div>
+</div>
+<div class="band"><p><b>Produção contínua:</b> cada módulo só precisa estar pronto antes de a primeira turma chegar nele. Os vídeos partem do acervo do IDE, então o esforço maior é roteiro, vocabulário e exercícios. Meta: 3 módulos por mês, 4 faixas em cerca de 8 meses.</p></div>
+</section>
+</div></div><div class="frame" id="s22"><div class="stage"><section id="decisoes" lang="pt-BR">
+<div class="head">
+<p class="pill">Decisões</p>
+<h2>O que a diretoria precisa decidir</h2>
+</div>
+<div class="tblwrap">
+<table class="tbl tight">
+<tr><th style="width:30%">Decisão</th><th>Recomendação</th></tr>
+<tr><td><b>Estrutura de faixas</b></td><td>4 faixas de 6 módulos; Faixas 3 e 4 abrem quando houver alunos</td></tr>
+<tr><td><b>Entrada de alunos</b></td><td>Janelas a cada 4 semanas, na virada de módulo</td></tr>
+<tr><td><b>Prazo prometido</b></td><td>Avanço por checkpoint, com 6 a 7 meses por faixa como referência</td></tr>
+<tr><td><b>Reposição</b></td><td>Até 2 por mês, com aviso de 24 h</td></tr>
+<tr><td><b>Gravar as aulas</b></td><td>Não gravar; o Learn It da aula cobre quem faltou</td></tr>
+<tr><td><b>Tamanho da turma</b></td><td>Alvo de 4 a 6; fusão com 2 ou menos por 2 semanas</td></tr>
+<tr><td><b>Pacotes de compromisso</b></td><td>3 pacotes: 2, 4 e 6 h por semana em casa, revistos a cada módulo</td></tr>
+<tr><td><b>Lista de vocabulário</b></td><td>30 a 40 itens por semana na Faixa 1, crescendo nas seguintes</td></tr>
+<tr><td><b>Vídeos de input</b></td><td>Partir do acervo do IDE e gravar só as lacunas, começando pela Faixa 1</td></tr>
+<tr><td><b>Produção do material</b></td><td>Material próprio, equipe dedicada, meta de 3 módulos por mês</td></tr>
+<tr><td><b>Piloto</b></td><td>2 turmas da faixa com mais alunos, na próxima virada de mês</td></tr>
+</table>
+</div>
+</section>
+</div></div></div>
+<footer><div class="wrap"><img src="assets/logo.png" alt="Uptalk"><span>Uptalk · Escola do Imigrante · proposta de currículo em construção</span></div></footer>
+<script>
+{const fit=()=>document.querySelectorAll('.frame').forEach(f=>{f.firstElementChild.style.transform=`scale(${f.clientWidth/1920})`});
+const ro=new ResizeObserver(fit);document.querySelectorAll('.frame').forEach(f=>ro.observe(f));fit();}
+</script>
+</body>
+</html>

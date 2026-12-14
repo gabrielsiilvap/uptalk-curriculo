@@ -77,5 +77,5 @@ const ro=new ResizeObserver(fit);document.querySelectorAll('.frame').forEach(f=>
 </body>
 </html>
 """
-open(os.path.join(ROOT, "apresentacao.html"), "w").write(html)
+open(os.path.join(ROOT, "_src/deck_base.html"), "w").write(html)
 print("deck ok", len(slides))
