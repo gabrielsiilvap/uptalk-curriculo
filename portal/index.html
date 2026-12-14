@@ -106,6 +106,7 @@ dialog::backdrop{background:rgba(20,20,30,.45)}
 .dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .dash .stat{grid-row:span 2;display:flex;flex-direction:column}
 .dash .hero{grid-column:span 2;background:var(--cherry)}
+.g3.kit{grid-template-columns:repeat(3,minmax(0,1fr))}
 .hero .g3 .cc{background:var(--card);color:var(--ink);border-radius:20px;padding:16px;text-decoration:none;display:flex;flex-direction:column;gap:8px}
 .cc h3{font-size:16px}.pp{display:flex;gap:6px;flex-wrap:wrap}.pp .pill{font-size:12px;min-height:26px;padding:3px 10px}
 .pc{margin-top:8px;font-size:14px}.who{display:flex;gap:8px;align-items:center;font-size:12px;line-height:1.3;margin-top:4px}
@@ -114,6 +115,7 @@ dialog::backdrop{background:rgba(20,20,30,.45)}
 .hi{text-align:center;font-size:22px;font-weight:600;margin-top:20px}
 .bigrow{display:flex;align-items:center;gap:12px;margin:18px 0 12px}
 .stat .tiles{margin-top:auto}
+.stat .can:first-of-type{border-top:0}
 .chart{height:200px}.col{background:light-dark(#ece6d6,#3a3b40)}.col.hot{background:var(--cherry)}
 .help{background:#a2d5f2;color:#1c1c1c;display:flex;flex-direction:column;gap:10px;min-height:0}
 .seal{flex:1;display:grid;place-items:center;background:repeating-linear-gradient(90deg,transparent 0 14px,rgba(255,255,255,.35) 14px 16px);border-radius:18px;margin:0 -4px}
@@ -121,7 +123,7 @@ dialog::backdrop{background:rgba(20,20,30,.45)}
 .help .ask{margin-top:8px}
 .top .tabs a[aria-current=page]{background:#1c1c1c;color:#fff}
 @media(max-width:980px){.dash{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dash .stat{grid-row:auto;grid-column:span 2}.dash .hero{grid-column:span 2}.dash .stat{order:2}.dash .hero{order:1}.dash .card:not(.stat){order:3}.dash .help{order:4}}
-@media(max-width:600px){.dash{grid-template-columns:minmax(0,1fr)}.dash>*{grid-column:auto!important}.help{min-height:340px}}
+@media(max-width:600px){.g3.kit{grid-template-columns:repeat(2,minmax(0,1fr))}.dash{grid-template-columns:minmax(0,1fr)}.dash>*{grid-column:auto!important}.help{min-height:340px}}
 @media(max-width:980px){.g2,.g2.even,.g2.wide{grid-template-columns:minmax(0,1fr)}.you{order:2}.g3{grid-template-columns:minmax(0,1fr)}.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.app{margin:0;border-radius:0;padding:10px}.top{justify-content:space-between}nav.tabs{order:3;width:100%;margin:0}.me .ib{display:none}.card,.hero,.help{border-radius:22px;padding:16px}.big{font-size:42px}.brand span{display:none}.lvl,.rate{grid-template-columns:minmax(0,1fr)}.flash .w{font-size:38px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -239,108 +241,126 @@ ${S.help.length?`<p class="small mute" style="margin-top:6px">Enviada. A Carol r
 </div>`;
 }
 
+const KS={v1:"A história da semana",v2:"12 palavras",v3:"Aviso do prédio",v4:"Ligação ao maintenance",v5:"Recado ao landlord",v6:"Música da semana"};
+const KT={video:"Vídeo",words:"Vocabulário",read:"Leitura",audio:"Áudio",task:"Exercício",music:"Música"};
 function vSemana(){
- const kd=kitDone(),kn=kitN(),days=[["Seg","14"],["Ter","15"],["Qua","16"],["Qui","17"],["Sex","18"],["Sáb","19"],["Dom","20"]];
- return `<section class="hero" aria-labelledby="h-s">
-<div class="hd"><div><h2 id="h-s">Semana 3 · Casa e rotina</h2><p style="opacity:.9">Missão: avisar o landlord de um problema e entender avisos do prédio</p></div><span class="pill w">Pacote Padrão · 4 h</span></div>
-<div class="days">${days.map(([a,b])=>`<div class="day${b=="16"?" on":""}"><span class="small">${a}</span><b>${b}</b></div>`).join("")}</div>
+ const kd=kitDone(),kn=kitN();
+ return `<div class="dash">
+<section class="card stat" aria-labelledby="h-v">
+<div class="hd"><h2 id="h-v">Live It</h2><span class="pill c">Até dom</span></div>
+<p class="hi" style="margin-top:4px;text-align:left;font-size:20px">Avise o landlord de um problema de verdade</p>
+<div class="bigrow"><span class="big">${S.liveSent?"Feito":LEVELS[S.level][0]}</span></div>
+<div class="lvl" style="grid-template-columns:repeat(3,minmax(0,1fr))">${LEVELS.map((l,i)=>`<button data-act="level" data-i="${i}" aria-pressed="${S.level===i}" class="small"><b>${l[0]}</b></button>`).join("")}</div>
+<p class="mute small" style="margin-top:10px">${LEVELS[S.level][1]}.</p>
+<div class="tiles" style="margin-top:auto"><div><span class="dot" style="background:#a2d5f2;color:#1c1c1c">${ic("cal",18)}</span><b>Dom</b><span class="small mute">Prazo</span></div><div><span class="dot" style="background:#1c1c1c;color:#fff">${ic("clock",18)}</span><b>1 min</b><span class="small mute">Relato na aula</span></div><div><span class="dot" style="background:var(--cherry);color:#fff">${ic("check",18)}</span><b>${S.liveSent?"Sim":"Não"}</b><span class="small mute">Enviado</span></div></div>
+<div style="padding-top:14px">${S.liveSent?`<button class="btn g" style="width:100%" data-act="unlive">Editar relato</button>`:`<button class="btn c" style="width:100%" data-act="live">Contar como foi</button>`}</div>
 </section>
-<div class="g2 wide">
-<section class="card" aria-labelledby="h-l">
-<div class="hd"><h2 id="h-l">Learn It</h2><span class="pill c">${kd} de ${kn} · ~${kitMin()} min</span></div>
-<p class="mute small" style="margin:-6px 0 12px">O kit desta semana, do tamanho do seu pacote. Faça antes da aula de quinta.</p>
-<div class="list">${KIT.map(x=>`<div class="row"><span class="kind" style="color:var(--coral)">${ic(x.k)}</span><div class="t"><b>${esc(x.t)}</b><br><span class="mute small">${esc(x.d)} · ${x.m} min</span></div>${x.id=="v2"?`<a class="pill" href="#praticar">Abrir</a>`:""}<button class="chk" data-act="kit" data-id="${x.id}" aria-pressed="${!!S.kit[x.id]}" aria-label="Marcar como feito: ${esc(x.t)}">${ic("check",18)}</button></div>`).join("")}</div>
+<section class="hero" aria-labelledby="h-l">
+<div class="hd"><h2 id="h-l">Learn It da semana</h2><div style="display:flex;gap:6px"><span class="pill w">${kd}/${kn} feitas</span><span class="pill w">~${kitMin()} min</span></div></div>
+<div class="g3 kit">${KIT.map(x=>`<div class="cc"><div style="display:flex;justify-content:space-between;gap:8px"><span class="kind" style="background:var(--soft);color:var(--cherry);width:38px;height:38px">${ic(x.k,18)}</span><button class="chk" style="width:38px;height:38px" data-act="kit" data-id="${x.id}" aria-pressed="${!!S.kit[x.id]}" aria-label="Marcar como feito: ${esc(KS[x.id])}">${ic("check",16)}</button></div><h3>${KS[x.id]}</h3><div class="pp"><span class="pill c">${KT[x.k]}</span><span class="pill c">${x.m} min</span>${x.extra?`<span class="pill">Extra</span>`:""}</div></div>`).join("")}</div>
 </section>
-<div style="display:grid;gap:14px;align-content:start">
 <section class="card" aria-labelledby="h-k">
-<div class="hd"><h2 id="h-k">Link It</h2><span class="pill">Turma F1 · Ter e Qui</span></div>
+<div class="hd"><h2 id="h-k">Link It</h2><span class="pill">Ter e Qui</span></div>
 <div class="list">
-<div class="row"><div class="t"><b>Ter 15 · Aula 5</b><br><span class="small">Avisar o landlord de um problema</span><br><span class="mute small">Prof. Lucas: “Boa! Agora tente dizer desde quando: <em>It started on Monday</em>.”</span></div><span class="pill c">Feita</span></div>
-<div class="row"><div class="t"><b>Qui 17 · 19:30 · Aula 6</b><br><span class="small">Entender um aviso do prédio</span>${S.skip?`<br><span class="small" style="color:var(--coral-ink)">${S.makeup!=null?"Reposição marcada: "+esc(SLOTS[S.makeup][0]+" · "+SLOTS[S.makeup][1]):"Você vai faltar. Escolha uma reposição."}</span>`:""}</div>${S.skip?`<button class="pill" data-act="skip">${S.makeup!=null?"Trocar":"Repor"}</button>`:`<button class="pill" data-act="skip">Vou faltar</button>`}</div>
-<div class="row"><div class="t"><b>Sáb 19 · 10:00 · Clínica</b><br><span class="mute small">Aberta, para treinar o que travou</span></div><button class="pill${S.clinic?" c":""}" data-act="clinic" aria-pressed="${S.clinic}">${S.clinic?"Vou":"Quero ir"}</button></div>
+<div class="row"><div class="who" style="margin:0">${av("l",36)}</div><div class="t"><b>Aula 5 · Ter</b><br><span class="mute small">Avisar o landlord</span></div><span class="pill c">Feita</span></div>
+<div class="row"><div class="who" style="margin:0">${av("l",36)}</div><div class="t"><b>Aula 6 · Qui 19:30</b><br><span class="mute small">${S.skip?(S.makeup!=null?"Reposição: "+esc(SLOTS[S.makeup][0]):"Escolha a reposição"):"Aviso do prédio"}</span></div><button class="pill" data-act="skip">${S.skip?"Repor":"Vou faltar"}</button></div>
 </div>
 </section>
-<section class="card" id="semana-live" aria-labelledby="h-v">
-<div class="hd"><h2 id="h-v">Live It</h2><span class="pill c">Até domingo</span></div>
-<p style="font-weight:600">Avise o landlord ou o building manager de um problema de verdade na sua casa.</p>
-<p class="mute small" style="margin:4px 0 12px">Sem problema agora? Pergunte sobre um aviso do prédio.</p>
-<div class="lvl">${LEVELS.map((l,i)=>`<button data-act="level" data-i="${i}" aria-pressed="${S.level===i}"><b>${l[0]}</b><br><span class="small">${l[1]}</span></button>`).join("")}</div>
-${S.liveSent?`<div class="row" style="margin-top:12px;background:var(--coral2)">${ic("check")}<div class="t"><b>Relato enviado</b><br><span class="small">Você vai contar em 1 minuto na aula de terça.</span></div><button class="pill" data-act="unlive">Editar</button></div>`:
-`<form data-form="live" style="display:grid;gap:10px;margin-top:12px"><label class="small" for="lvtx"><b>Como foi?</b> Escreva em português ou inglês, ou mande um áudio.</label><textarea id="lvtx" rows="3" placeholder="Mandei mensagem para o landlord sobre a pia...">${esc(S.liveText)}</textarea><div><input type="file" id="aud" accept="audio/*" class="vh"><label for="aud" class="pill" style="cursor:pointer;min-height:44px;padding:0 16px">${ic("audio",16)} <span id="audn">Gravar ou escolher um áudio (opcional)</span></label></div><button class="btn c">Enviar relato</button></form>`}
+<section class="help" aria-labelledby="h-cl">
+<div class="hd" style="justify-content:flex-end;margin:0"><span class="pill w">Sáb 10:00</span></div>
+<div class="seal">${SEAL}</div>
+<div class="card"><h3 id="h-cl">Clínica de sábado</h3><p class="mute small" style="margin:4px 0 10px">Aberta, para treinar o que travou.</p><button class="btn${S.clinic?" g":" c"}" style="width:100%" data-act="clinic">${S.clinic?"Você vai":"Quero ir"}</button></div>
 </section>
-</div>
 </div>`;
 }
-
 let flip=false;
 function vPraticar(){
- const i=S.cards%VOC.length,c=VOC[i],done=S.cards>=VOC.length;
- return `<div class="g2 wide">
-<section class="card" aria-labelledby="h-p">
-<div class="hd"><h2 id="h-p">Flashcards de hoje</h2><span class="pill c">${Math.min(S.cards,VOC.length)} de ${VOC.length}</span></div>
-<div class="bar" style="margin-bottom:14px"><i style="width:${Math.min(100,S.cards/VOC.length*100)}%"></i></div>
-${done?`<div class="flash"><p class="w">Pronto por hoje</p><p>Os cartões voltam amanhã, na hora certa para você não esquecer.</p><button class="btn" style="background:#fff;color:#1c1c1f" data-act="again">Revisar de novo</button></div>`:
-`<div class="flash"><span class="pill w">Ouça, pense, depois vire</span><p class="w">${esc(c[0])}</p><button class="btn" style="background:#fff;color:#1c1c1f" data-act="speak" data-t="${esc(c[0])}">${ic("spk",18)} Ouvir</button>
-${flip?`<p style="font-size:20px">${esc(c[2])}</p><p style="opacity:.9">${esc(c[1])}</p>`:""}</div>
-<div style="margin-top:12px">${flip?`<div class="rate">${["Não lembrei","Quase","Lembrei"].map((t,k)=>`<button data-act="rate" style="${k==2?"background:var(--dark);color:var(--on-dark)":""}">${t}</button>`).join("")}</div>`:`<button class="btn" style="width:100%;min-height:56px" data-act="flip">Mostrar resposta</button>`}</div>`}
+ const i=S.cards%VOC.length,c=VOC[i],done=S.cards>=VOC.length,pp=Math.min(100,Math.round(S.cards/VOC.length*100));
+ return `<div class="dash">
+<section class="card stat" aria-labelledby="h-pp">
+<div class="hd"><h2 id="h-pp">Hoje</h2><span class="pill">9 dias seguidos</span></div>
+<div class="ring" style="background:conic-gradient(var(--cherry) 0 ${pp}%, var(--soft) ${pp}% 100%)"><div class="ph" style="font-size:34px;font-weight:700">${Math.min(S.cards,VOC.length)}/${VOC.length}</div><span class="badge">Cartões</span></div>
+<div class="bigrow"><span class="big">${pp}%</span><span class="mute small">da revisão<br>de hoje</span></div>
+<p class="mute small">Diga a palavra em voz alta antes de virar. Dez minutos por dia rendem mais que uma hora no domingo.</p>
+<div class="tiles"><div><span class="dot" style="background:#a2d5f2;color:#1c1c1c">${ic("clock",18)}</span><b>${Math.max(0,VOC.length-S.cards)}</b><span class="small mute">Faltam</span></div><div><span class="dot" style="background:#1c1c1c;color:#fff">${ic("star",18)}</span><b>6</b><span class="small mute">Novos</span></div><div><span class="dot" style="background:var(--cherry);color:#fff">${ic("check",18)}</span><b>86</b><span class="small mute">Dominados</span></div></div>
 </section>
-<section class="card" aria-labelledby="h-d">
-<div class="hd"><h2 id="h-d">Seus baralhos</h2></div>
-<div class="list">
-<div><div class="hd" style="margin:0 0 6px"><span>Semana 3 · Casa e rotina</span><span class="mute small">12</span></div><div class="bar"><i style="width:${Math.min(100,S.cards/VOC.length*100)}%"></i></div></div>
-<div><div class="hd" style="margin:0 0 6px"><span>Módulo 2 inteiro</span><span class="mute small">36</span></div><div class="bar"><i style="width:64%;background:var(--yel)"></i></div></div>
-<div><div class="hd" style="margin:0 0 6px"><span>Módulo 1 · Quem sou eu</span><span class="mute small">48</span></div><div class="bar"><i style="width:92%;background:var(--lil)"></i></div></div>
+<section class="hero" aria-labelledby="h-fc">
+<div class="hd"><h2 id="h-fc">Flashcards</h2><span class="pill w">Semana 3 · Casa e rotina</span></div>
+<div class="card" style="min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
+${done?`<p style="font-size:36px;font-weight:700">Pronto por hoje</p><p class="mute">Os cartões voltam amanhã, na hora certa.</p><button class="btn" data-act="again">Revisar de novo</button>`:
+`<span class="pill c">Ouça, pense, depois vire</span><p style="font-size:46px;font-weight:700;letter-spacing:-1px">${esc(c[0])}</p><button class="btn g" data-act="speak" data-t="${esc(c[0])}">${ic("spk",18)} Ouvir</button>${flip?`<p style="font-size:19px">${esc(c[2])}</p><p class="mute">${esc(c[1])}</p>`:""}`}
 </div>
-<p class="mute small" style="margin-top:16px">Dica: diga a palavra em voz alta antes de virar. Dez minutos por dia rendem mais que uma hora no domingo.</p>
+${done?"":`<div style="margin-top:12px">${flip?`<div class="rate">${["Não lembrei","Quase","Lembrei"].map((t,k)=>`<button data-act="rate" style="${k==2?"background:#1c1c1c;color:#fff":"background:#fff;color:#1c1c1c"}">${t}</button>`).join("")}</div>`:`<button class="btn" style="width:100%;min-height:52px;background:#fff;color:#1c1c1c" data-act="flip">Mostrar resposta</button>`}</div>`}
+</section>
+<section class="card" aria-labelledby="h-bx">
+<div class="hd"><h2 id="h-bx">Baralhos</h2></div>
+<div class="chart">${[["Semana 3",pp],["Módulo 2",64],["Módulo 1",92]].map(([l,v],k)=>`<div><div class="col${k==2?" hot":""}" style="height:${Math.max(18,v)}%"><span>${v}%</span></div>${l}</div>`).join("")}</div>
+</section>
+<section class="help" aria-labelledby="h-tp">
+<div class="seal">${SEAL}</div>
+<div class="card"><h3 id="h-tp">Travou numa palavra?</h3><p class="mute small" style="margin-top:4px">Leve para a clínica de sábado ou escreva para a escola na aba Hoje.</p></div>
 </section>
 </div>`;
 }
-
 function vJornada(){
- const F=[["Faixa 1","Primeiros passos","do zero ao A1",30],["Faixa 2","Dia a dia","do A1 ao A2",0],["Faixa 3","Autonomia I","do A2 ao B1",0],["Faixa 4","Autonomia II","B1",0]];
- return `<section class="hero" aria-labelledby="h-j"><div class="hd"><h2 id="h-j">Sua jornada: 4 faixas, do zero ao B1</h2><span class="pill w">~2 anos</span></div>
-<div class="road">${F.map((f,i)=>`<div class="card" style="padding:16px"><span class="mute small">${f[0]} · ${f[2]}</span><h3 style="margin:4px 0 10px">${f[1]}</h3><div class="bar"><i style="width:${f[3]}%"></i></div><span class="small">${i?"Depois":"Você está aqui · "+f[3]+"%"}</span></div>`).join("")}</div></section>
-<div class="g2 wide">
-<div style="display:grid;gap:14px;align-content:start">
-<section class="card" aria-labelledby="h-m"><div class="hd"><h2 id="h-m">Faixa 1: os 6 módulos</h2><span class="pill">Ordem livre</span></div>
-<div class="mods">${MODS.map((m,i)=>`<div class="mod${m[2]==1?" now":""}"><span class="small" style="opacity:.8">Módulo ${i+1}</span><h3 style="margin:2px 0 6px">${m[0]}</h3><span class="small">${m[1]||"A seguir"}</span>${m[2]==2?` <span class="pill c" style="margin-top:6px">Checkpoint: esperado</span>`:""}</div>`).join("")}</div></section>
-<section class="card" aria-labelledby="h-c"><div class="hd"><h2 id="h-c">Próximo checkpoint</h2><span class="pill c">Qui, 7 jan</span></div>
-<p style="font-weight:600">Ligar para o landlord e combinar um reparo</p>
-<p class="mute small" style="margin-top:4px">É uma conversa, não uma prova. O professor observa se você entende, se resolve a situação e se pede para repetir quando precisa. Depois dele você avança, consolida com mais um módulo ou acelera.</p></section>
-</div>
-<section class="card" aria-labelledby="h-can"><div class="hd"><h2 id="h-can">Já consigo</h2><span class="pill c">${canCount()} situações</span></div>
-<p class="mute small" style="margin:-6px 0 6px">O que você já resolve sozinha em inglês. Cada missão cumprida entra aqui.</p>
-${CAN.map(c=>{const st=c[1]==2&&S.liveSent?1:c[1];return `<div class="can"><i style="background:${st==1?"var(--grn);color:#fff":st==2?"var(--yel)":"var(--soft)"}">${st==1?"✓":st==2?"…":""}</i><span style="flex:1">${c[0]}</span><span class="mute small">${st==1?"Consigo":st==2?"Em treino":"Em breve"}</span></div>`}).join("")}
-</section></div>`;
-}
-
-function vConta(){
- return `<div class="g2">
-<section class="card" aria-labelledby="h-pl"><div class="hd"><h2 id="h-pl">Meu plano</h2><span class="pill c">Padrão</span></div>
-<p class="big" style="margin:6px 0">4 h</p><p class="mute small">de estudo em casa por semana, além das 2 aulas ao vivo</p>
-<div class="list" style="margin-top:16px">
-<div class="row"><div class="t"><span class="mute small">Por que você está aqui</span><br><b>Resolver sozinha as coisas da casa e falar com o médico dos filhos</b></div></div>
-<div class="row"><div class="t"><span class="mute small">Melhor hora para estudar</span><br><b>Manhã cedo e domingo à tarde</b></div></div>
-<div class="row"><div class="t"><span class="mute small">Compromisso assinado em</span><br><b>2 de setembro</b></div></div>
-</div>
-<button class="btn g" style="margin-top:14px" data-act="plan">Conversar sobre o meu plano</button>
+ const F=[["Faixa 1","Primeiros passos","zero ao A1",30],["Faixa 2","Dia a dia","A1 ao A2",0],["Faixa 3","Autonomia I","A2 ao B1",0]];
+ return `<div class="dash">
+<section class="card stat" aria-labelledby="h-can">
+<div class="hd"><h2 id="h-can">Já consigo</h2><span class="pill c">${canCount()}</span></div>
+${CAN.map(c=>{const st=c[1]==2&&S.liveSent?1:c[1];return `<div class="can"><i style="background:${st==1?"#1c1c1c;color:#fff":st==2?"#a2d5f2":"var(--soft)"}">${st==1?"✓":st==2?"…":""}</i><span style="flex:1" class="small">${c[0]}</span></div>`}).join("")}
 </section>
-<div style="display:grid;gap:14px;align-content:start">
-<section class="card" aria-labelledby="h-ag"><div class="hd"><h2 id="h-ag">Agenda e pausas</h2></div>
+<section class="hero" aria-labelledby="h-j">
+<div class="hd"><h2 id="h-j">Minha jornada</h2><span class="pill w">4 faixas · ~2 anos</span></div>
+<div class="g3">${F.map((f,i)=>`<div class="cc"><h3>${f[1]}</h3><div class="pp"><span class="pill c">${f[0]}</span><span class="pill c">${f[2]}</span></div><p class="pc"><b>${f[3]}%</b> <span class="mute">${i?"depois":"você está aqui"}</span></p><div class="bar"><i style="width:${f[3]}%"></i></div></div>`).join("")}</div>
+</section>
+<section class="card" aria-labelledby="h-m">
+<div class="hd"><h2 id="h-m">Módulos da Faixa 1</h2><span class="pill">Ordem livre</span></div>
+<div class="list">${MODS.map((m,i)=>`<div class="row" style="padding:9px 12px;${m[2]==1?"background:var(--coral2)":""}"><div class="t"><b class="small">${i+1}. ${m[0]}</b></div><span class="mute small">${m[2]==2?"Concluído":m[2]==1?"Semana 3":m[1]||"A seguir"}</span></div>`).join("")}</div>
+</section>
+<section class="help" aria-labelledby="h-c">
+<div class="hd" style="justify-content:flex-end;margin:0"><span class="pill w">Qui, 7 jan</span></div>
+<div class="seal">${SEAL}</div>
+<div class="card"><h3 id="h-c">Próximo checkpoint</h3><p class="small" style="margin-top:4px">Ligar para o landlord e combinar um reparo. É uma conversa, não uma prova.</p></div>
+</section>
+</div>`;
+}
+function vConta(){
+ return `<div class="dash">
+<section class="card stat" aria-labelledby="h-pl">
+<div class="hd"><h2 id="h-pl">Meu plano</h2><span class="pill c">Padrão</span></div>
+<div class="bigrow"><span class="big">4 h</span><span class="mute small">por semana em casa,<br>além das 2 aulas</span></div>
 <div class="list">
-<div class="row">${ic("cal")}<div class="t"><b>Aulas: terças e quintas, 19:30</b><br><span class="mute small">Turma F1 · Prof. Lucas · horário de Orlando</span></div></div>
-<div class="row" style="background:var(--coral2)">${ic("star")}<div class="t"><b>Pausa de fim de ano: 21 dez a 3 jan</b><br><span class="small">Sem aula. Você recebe um desafio Live It de férias e os flashcards da pausa.</span></div></div>
-<div class="row">${ic("clock")}<div class="t"><b>Reposições em dezembro: ${S.makeup!=null?1:2} de 2</b><br><span class="mute small">Em qualquer turma da Faixa 1, com 24 h de aviso</span></div></div>
-</div></section>
-<section class="card" aria-labelledby="h-pg"><div class="hd"><h2 id="h-pg">Pagamento</h2><span class="pill">Em dia</span></div>
-<div class="row"><div class="t"><b>Próxima mensalidade: 5 de janeiro</b><br><span class="mute small">Cartão final 4821</span></div><button class="pill" data-act="pay">Ver recibos</button></div></section>
-</div></div>`;
+<div class="row"><div class="t"><span class="mute small">Por que estou aqui</span><br><b class="small">Resolver as coisas da casa e falar com o médico dos filhos</b></div></div>
+<div class="row"><div class="t"><span class="mute small">Melhor hora</span><br><b class="small">Manhã cedo e domingo à tarde</b></div></div>
+<div class="row"><div class="t"><span class="mute small">Compromisso assinado</span><br><b class="small">2 de setembro</b></div></div>
+</div>
+<div style="margin-top:auto;padding-top:16px"><button class="btn g" style="width:100%" data-act="plan">Conversar sobre o plano</button></div>
+</section>
+<section class="hero" aria-labelledby="h-ag">
+<div class="hd"><h2 id="h-ag">Agenda</h2></div>
+<div class="g3">
+<div class="cc"><h3>Aulas</h3><div class="pp"><span class="pill c">Ter e Qui</span><span class="pill c">19:30</span></div><div class="who">${av("l",30)}<span><span class="mute">Professor</span><br>Lucas Moreira</span></div></div>
+<div class="cc"><h3>Pausa de fim de ano</h3><div class="pp"><span class="pill c">21 dez</span><span class="pill c">3 jan</span></div><p class="mute small">Sem aula. Desafio Live It de férias.</p></div>
+<div class="cc"><h3>Reposições</h3><div class="pp"><span class="pill c">${S.makeup!=null?1:2} de 2</span><span class="pill c">Dezembro</span></div><p class="mute small">Qualquer turma da Faixa 1, com 24 h de aviso.</p></div>
+</div>
+</section>
+<section class="card" aria-labelledby="h-pg">
+<div class="hd"><h2 id="h-pg">Pagamento</h2><span class="pill">Em dia</span></div>
+<div class="bigrow" style="margin-top:0"><span class="big" style="font-size:40px">5 jan</span><span class="mute small">próxima<br>mensalidade</span></div>
+<button class="btn g" data-act="pay">Ver recibos</button>
+</section>
+<section class="help" aria-labelledby="h-cs">
+<div class="hd" style="justify-content:flex-end;margin:0"><span class="pill w">Sucesso do aluno</span></div>
+<div class="seal">${SEAL}</div>
+<div class="card"><h3 id="h-cs">Carol responde em até 1 dia útil</h3><a class="btn c" style="width:100%;margin-top:10px" href="#hoje">Escrever para a escola</a></div>
+</section>
+</div>`;
 }
 
 const VIEWS={hoje:vHoje,semana:vSemana,praticar:vPraticar,jornada:vJornada,conta:vConta};
 function route(){
  let h=location.hash.slice(1)||"hoje",anchor=null;
- if(h=="semana-live"){h="semana";anchor="semana-live"}
+ if(h=="semana-live"){h="semana";anchor="h-v"}
  if(!VIEWS[h])h="hoje";
  $("#view").innerHTML=VIEWS[h]();
  document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.getAttribute("href")=="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -364,6 +384,7 @@ document.addEventListener("click",e=>{
  if(a=="kit"){e.preventDefault();S.kit[b.dataset.id]=!S.kit[b.dataset.id];save();rerender();if(S.kit[b.dataset.id])toast("Feito. Faltam "+(kitN()-kitDone())+" atividades.");}
  else if(a=="level"){S.level=i;save();rerender()}
  else if(a=="unlive"){S.liveSent=false;save();rerender()}
+ else if(a=="live"){dialog(`<h2>Como foi a missão?</h2><form data-form="live" style="display:grid;gap:10px;margin-top:12px"><label class="small" for="lvtx">Escreva em português ou inglês, ou mande um áudio.</label><textarea id="lvtx" rows="4" placeholder="Mandei mensagem para o landlord sobre a pia...">${esc(S.liveText)}</textarea><div><input type="file" id="aud" accept="audio/*" class="vh"><label for="aud" class="pill" style="cursor:pointer;min-height:44px;padding:0 16px">${ic("audio",16)} <span id="audn">Gravar ou escolher um áudio</span></label></div><button class="btn c">Enviar relato</button></form>`)}
  else if(a=="skip"){e.preventDefault();S.skip=true;save();rerender();makeupDlg()}
  else if(a=="unskip"){S.skip=false;S.makeup=null;save();rerender();toast("Combinado, te vemos na quinta.")}
  else if(a=="book"){S.makeup=S.makeup===i?null:i;save();rerender();makeupDlg();if(S.makeup!=null)toast("Reposição marcada: "+SLOTS[i][0])}
@@ -385,7 +406,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("submit",e=>{
  const f=e.target.dataset.form;if(!f)return;e.preventDefault();
  if(f=="help"){const v=$("#helpin").value.trim();if(!v){toast("Escreva sua mensagem antes de enviar.");return}S.help.push(v);save();rerender();toast("Mensagem enviada para a Carol.")}
- if(f=="live"){S.liveText=$("#lvtx").value;S.liveSent=true;save();rerender();toast("Relato enviado.")}
+ if(f=="live"){S.liveText=$("#lvtx").value;S.liveSent=true;save();closeDlg();rerender();toast("Relato enviado.")}
 });
 document.addEventListener("change",e=>{if(e.target.id=="aud"&&e.target.files[0]){$("#audn").textContent="Áudio: "+e.target.files[0].name}});
 document.addEventListener("input",e=>{if(e.target.id=="lvtx"){S.liveText=e.target.value;save()}});
