@@ -221,9 +221,9 @@ const ini=(s,z=36)=>{const p=PAL[s.c%4];return `<span class="ini" style="width:$
 
 const PAC={E:["Essencial","2 h"],P:["Padrão","4 h"],I:["Intensivo","6 h"]};
 const TURMAS=[
-{id:"F1-B",f:"Faixa 1",mod:"Casa e rotina",sem:"Semana 3 de 4",dias:"Ter e Sex",hora:"12:00",next:"Sex 18 · 12:00",aula:"Aula 6",tit:"Entender um aviso do prédio",live:"Avisar o landlord",ckd:"Sex 8 jan"},
-{id:"F1-C",f:"Faixa 1",mod:"Casa e rotina",sem:"Semana 3 de 4",dias:"Qua e Sáb",hora:"09:00",next:"Sáb 19 · 09:00",aula:"Aula 6",tit:"Entender um aviso do prédio",live:"Avisar o landlord",ckd:"Sáb 9 jan"},
-{id:"F2-A",f:"Faixa 2",mod:"Trabalho",sem:"Semana 4 de 4",dias:"Seg e Qui",hora:"20:00",next:"Qui 17 · 20:00",aula:"Checkpoint",tit:"Conversa com o chefe sobre escala e folga",live:"Pedir uma folga",ckd:"Qui 17 dez"}];
+{id:"F1-B",f:"Track 1",mod:"Casa e rotina",sem:"Semana 3 de 4",dias:"Ter e Sex",hora:"12:00",next:"Sex 18 · 12:00",aula:"Aula 6",tit:"Entender um aviso do prédio",live:"Avisar o landlord",ckd:"Sex 8 jan"},
+{id:"F1-C",f:"Track 1",mod:"Casa e rotina",sem:"Semana 3 de 4",dias:"Qua e Sáb",hora:"09:00",next:"Sáb 19 · 09:00",aula:"Aula 6",tit:"Entender um aviso do prédio",live:"Avisar o landlord",ckd:"Sáb 9 jan"},
+{id:"F2-A",f:"Track 2",mod:"Trabalho",sem:"Semana 4 de 4",dias:"Seg e Qui",hora:"20:00",next:"Qui 17 · 20:00",aula:"Checkpoint",tit:"Conversa com o chefe sobre escala e folga",live:"Pedir uma folga",ckd:"Qui 17 dez"}];
 // learn: atividades feitas de 5; live: relato da semana; fal: faltas no mês; miss: semanas seguidas sem missão; ck: último checkpoint (de 5)
 const AL=[
 {id:"pat",n:"Patrícia Lima",t:"F1-B",c:2,learn:0,live:null,fal:2,miss:1,ck:4,f:{m:"Passar numa entrevista de emprego",pac:"E",tr:"Faxina em casas",dif:"Ligar para clientes e entender o que pedem",ent:"Iniciante, entende palavras soltas",d:"Desde set"},notes:["Faltou ter e sex. Mandou mensagem dizendo que trocou de turno."]},
@@ -236,11 +236,11 @@ const AL=[
 {id:"lua",n:"Luana Prado",t:"F1-C",c:3,learn:4,live:{l:"Básico",k:"Texto",x:"Mandei as frases prontas por WhatsApp para o landlord."},fal:0,miss:0,ck:4,f:{m:"Fazer o GED",pac:"P",tr:"Manicure",dif:"Falar com clientes no salão",ent:"Básico",d:"Desde set"},notes:[]},
 {id:"eds",n:"Edson Melo",t:"F1-C",c:0,learn:5,live:{l:"Esperado",k:"Áudio",x:"Áudio de 0:48 contando a ligação para o landlord."},fal:0,miss:0,ck:4,f:{m:"Abrir a própria empresa de reformas",pac:"P",tr:"Reformas",dif:"Orçamento com cliente americano",ent:"Básico",d:"Desde set"},notes:[]},
 {id:"fab",n:"Fabiana Cruz",t:"F1-C",c:1,learn:1,live:null,fal:2,miss:1,ck:4,f:{m:"Entender o médico sem intérprete",pac:"E",tr:"Limpeza de escritórios (noite)",dif:"Consultas e farmácia",ent:"Iniciante",d:"Desde out"},notes:[]},
-{id:"rod",n:"Rodrigo Teixeira",t:"F2-A",c:2,learn:5,live:{l:"Desafio",k:"Texto",x:"Pedi folga para o dia 24 e propus trocar com o Mike no dia 26. O gerente aceitou."},fal:0,miss:0,ck:4,f:{m:"Virar gerente da loja",pac:"I",tr:"Supermercado",dif:"Reuniões rápidas com o gerente",ent:"Faixa 2",d:"Desde mar"},notes:[]},
-{id:"cam",n:"Camila Duarte",t:"F2-A",c:0,learn:3,live:{l:"Básico",k:"Texto",x:"Escrevi o pedido de folga, a supervisora respondeu e eu não entendi a resposta."},fal:1,miss:0,ck:3,f:{m:"Trabalhar em hotel na recepção",pac:"P",tr:"Camareira de hotel",dif:"Hóspedes que falam rápido",ent:"Faixa 2",d:"Desde abr"},notes:[]},
-{id:"mar",n:"Marcos Viana",t:"F2-A",c:3,learn:4,live:{l:"Esperado",k:"Áudio",x:"Áudio de 1:30 contando a conversa sobre horas extras."},fal:0,miss:0,ck:5,f:{m:"Conseguir o green card e trazer a família",pac:"P",tr:"Paisagismo",dif:"Telefonemas e formulários",ent:"Faixa 2",d:"Desde mar"},notes:[]},
-{id:"tat",n:"Tatiane Reis",t:"F2-A",c:1,learn:5,live:{l:"Esperado",k:"Texto",x:"Perguntei sobre o pagamento das horas extras e entendi o overtime."},fal:0,miss:0,ck:4,f:{m:"Fazer faculdade de enfermagem",pac:"I",tr:"Cuidadora de idosos",dif:"Vocabulário de saúde",ent:"Faixa 2",d:"Desde fev"},notes:[]},
-{id:"bru",n:"Bruno Farias",t:"F2-A",c:2,learn:0,live:null,fal:2,miss:2,ck:3,f:{m:"Mudar de área, sair da construção",pac:"E",tr:"Construção",dif:"Entrevistas",ent:"Faixa 2",d:"Desde abr"},notes:[]}];
+{id:"rod",n:"Rodrigo Teixeira",t:"F2-A",c:2,learn:5,live:{l:"Desafio",k:"Texto",x:"Pedi folga para o dia 24 e propus trocar com o Mike no dia 26. O gerente aceitou."},fal:0,miss:0,ck:4,f:{m:"Virar gerente da loja",pac:"I",tr:"Supermercado",dif:"Reuniões rápidas com o gerente",ent:"Track 2",d:"Desde mar"},notes:[]},
+{id:"cam",n:"Camila Duarte",t:"F2-A",c:0,learn:3,live:{l:"Básico",k:"Texto",x:"Escrevi o pedido de folga, a supervisora respondeu e eu não entendi a resposta."},fal:1,miss:0,ck:3,f:{m:"Trabalhar em hotel na recepção",pac:"P",tr:"Camareira de hotel",dif:"Hóspedes que falam rápido",ent:"Track 2",d:"Desde abr"},notes:[]},
+{id:"mar",n:"Marcos Viana",t:"F2-A",c:3,learn:4,live:{l:"Esperado",k:"Áudio",x:"Áudio de 1:30 contando a conversa sobre horas extras."},fal:0,miss:0,ck:5,f:{m:"Conseguir o green card e trazer a família",pac:"P",tr:"Paisagismo",dif:"Telefonemas e formulários",ent:"Track 2",d:"Desde mar"},notes:[]},
+{id:"tat",n:"Tatiane Reis",t:"F2-A",c:1,learn:5,live:{l:"Esperado",k:"Texto",x:"Perguntei sobre o pagamento das horas extras e entendi o overtime."},fal:0,miss:0,ck:4,f:{m:"Fazer faculdade de enfermagem",pac:"I",tr:"Cuidadora de idosos",dif:"Vocabulário de saúde",ent:"Track 2",d:"Desde fev"},notes:[]},
+{id:"bru",n:"Bruno Farias",t:"F2-A",c:2,learn:0,live:null,fal:2,miss:2,ck:3,f:{m:"Mudar de área, sair da construção",pac:"E",tr:"Construção",dif:"Entrevistas",ent:"Track 2",d:"Desde abr"},notes:[]}];
 const REP=[
 {id:"r1",n:"Mariana Alves",c:2,de:"F1-A · Prof. Lucas",para:"F1-B",q:"Sex 18 · 12:00",a:"Aula 6",lp:"2 de 5 no Learn It"},
 {id:"r2",n:"Kátia Rocha",c:0,de:"F1-D · Prof. Rafael",para:"F1-C",q:"Sáb 19 · 09:00",a:"Aula 6",lp:"5 de 5 no Learn It",cheia:true}];
@@ -326,7 +326,7 @@ function vTurmas(){
 <section class="help" aria-labelledby="h-rp">
 <div class="hd" style="margin:0"><h2 id="h-rp">Reposições</h2><span class="pill w">${ic("swap",14)} Outras turmas</span></div>
 <div class="list">${reps.length?reps.map(r=>`<div class="row" style="padding:10px 12px;flex-wrap:wrap">${ini(r,34)}<div class="t"><b>${r.n}</b><br><span class="small mute">${r.de} → ${r.q} · ${r.lp}</span></div>${r.cheia&&S.repos[r.id]!="ok"?`<span class="tag r">Turma cheia</span>`:""}${S.repos[r.id]=="ok"?`<span class="tag k">Confirmada</span>`:S.repos[r.id]=="no"?`<span class="tag">Recusada</span>`:`<button class="att" data-act="rep" data-id="${r.id}" data-v="ok">Aceitar</button><button class="att" aria-pressed="false" data-act="rep" data-id="${r.id}" data-v="no">Sem vaga</button>`}</div>`).join(""):`<div class="row">Nenhuma reposição nesta turma.</div>`}</div>
-<div class="blk small">Reposição: mesma faixa, mesma missão, até 2 por mês, aviso de 24 h.</div>
+<div class="blk small">Reposição: mesmo track, mesma missão, até 2 por mês, aviso de 24 h.</div>
 </section>
 </div>`;
 }
