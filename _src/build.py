@@ -50,7 +50,7 @@ def page(title, depth, body, desc):
 
 AC = ' aria-current="page"'
 NAV2 = [("Método","index.html#metodo"),("Currículo","index.html#curriculo"),("A semana","index.html#semana"),("O aluno","index.html#aluno"),("Faixa 1","faixas/faixa-1.html")]
-FONT2 = '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">'
+FONT2 = '<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Mr+Dafoe&display=swap" rel="stylesheet">'
 def head2(title, desc, up):
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -62,7 +62,7 @@ def head2(title, desc, up):
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {FONT2}
-<link rel="stylesheet" href="{up}assets/site.css?v=5"><link rel="stylesheet" href="{up}assets/v2-base.css?v=1"><link rel="stylesheet" href="{up}assets/p-chrome.css?v=2"><link rel="stylesheet" href="{up}assets/p-content.css?v=2"><link rel="stylesheet" href="{up}assets/v2.css?v=1">
+<link rel="stylesheet" href="{up}assets/site.css?v=5"><link rel="stylesheet" href="{up}assets/v2-base.css?v=1"><link rel="stylesheet" href="{up}assets/p-chrome.css?v=2"><link rel="stylesheet" href="{up}assets/p-content.css?v=2"><link rel="stylesheet" href="{up}assets/v2.css?v=1"><link rel="stylesheet" href="{up}assets/v3.css?v=1">
 </head>"""
 def header2(up, here=""):
     links = "".join(f'<a href="{up}{h}"{AC if h==here else ""}>{t}</a>' for t, h in NAV2)

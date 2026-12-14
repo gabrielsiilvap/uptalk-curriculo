@@ -10,12 +10,21 @@ for n in ("chrome", "content"):
     shutil.copy(os.path.join(ROOT, f"_src/premium/{n}.css"), os.path.join(OUT, f"assets/p-{n}.css"))
 for n in ("v2", "v2-base"):
     shutil.copy(os.path.join(ROOT, f"_src/premium/{n}.css"), os.path.join(OUT, f"assets/{n}.css"))
+shutil.copy(os.path.join(ROOT, "_src/premium/v3.css"), os.path.join(OUT, "assets/v3.css"))
+shutil.copytree(os.path.join(ROOT, "assets/ill"), os.path.join(OUT, "assets/ill"))
+# v3: a fonte de texto vem de uma variável, não do Inter fixo
+for f in os.listdir(os.path.join(OUT, "assets")):
+    if f.endswith(".css") and f != "site.css":
+        q = os.path.join(OUT, "assets", f); c = open(q).read()
+        for a in ("Inter,system-ui,sans-serif", "Inter,sans-serif", "'Inter',sans-serif"): c = c.replace(a, "var(--sans)")
+        open(q, "w").write(c)
 env = dict(os.environ, SITE_OUT=OUT)
 subprocess.run([sys.executable, os.path.join(ROOT, "_src/build.py")], check=True, env=env, cwd=ROOT)
 # apresentação: mesma página do site principal, com cabeçalho e rodapé novos
 s = open(os.path.join(ROOT, "apresentacao.html")).read()
-FONT = '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&display=swap" rel="stylesheet">'
-s = s.replace("</head>", f'<meta name="robots" content="noindex">{FONT}<link rel="stylesheet" href="assets/p-chrome.css?v=2"><link rel="stylesheet" href="assets/v2.css?v=1">\n</head>', 1)
+sys.path.insert(0, os.path.join(ROOT, "_src")); os.environ["SITE_OUT"] = OUT
+from build import FONT2 as FONT
+s = s.replace("</head>", f'<meta name="robots" content="noindex">{FONT}<link rel="stylesheet" href="assets/p-chrome.css?v=2"><link rel="stylesheet" href="assets/v2.css?v=1"><link rel="stylesheet" href="assets/v3.css?v=1">\n</head>', 1)
 sys.path.insert(0, os.path.join(ROOT, "_src")); os.environ["SITE_OUT"] = OUT
 import re
 from build import header2

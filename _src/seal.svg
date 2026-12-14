@@ -1,0 +1,11 @@
+<svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Selo: turmas de até 6 alunos">
+<defs><path id="sealp" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+<circle cx="100" cy="100" r="98" fill="#b3282d"/>
+<circle cx="100" cy="100" r="91" fill="none" stroke="#f3ead8" stroke-width="2"/>
+<circle cx="100" cy="100" r="56" fill="#14284b"/>
+<circle cx="100" cy="100" r="51" fill="none" stroke="#e3a92b" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text class="ring"><textPath href="#sealp" startOffset="0">ESCOLA DO IMIGRANTE ★ UPTALK ENGLISH ★</textPath></text>
+<text class="sm" x="100" y="78" text-anchor="middle">TURMAS DE ATÉ</text>
+<text class="big" x="100" y="128" text-anchor="middle">6</text>
+<text class="sm" x="100" y="142" text-anchor="middle">ALUNOS</text>
+</svg>
