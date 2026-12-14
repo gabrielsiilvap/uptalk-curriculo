@@ -181,7 +181,7 @@ const KIT=[
 {id:"v6",k:"music",t:"Música da semana",d:"Extra do pacote Intensivo, se quiser",m:4,extra:true}];
 const VOC=[["landlord","proprietário","I need to call my landlord."],["leak","vazamento","There's a leak under the sink."],["broken","quebrado","The heater is broken."],["sink","pia","The kitchen sink is clogged."],["heater","aquecedor","The heater doesn't work."],["fix","consertar","When can you fix it?"],["repair","reparo","I need a repair in my apartment."],["notice","aviso","Did you read the notice?"],["maintenance","manutenção","Maintenance is coming on Friday."],["laundry room","lavanderia","The laundry room is closed."],["shut-off","corte (de água, luz)","There's a water shut-off tomorrow."],["building manager","administrador do prédio","Talk to the building manager."]];
 const LEVELS=[["Básico","Mandar uma mensagem com as frases prontas"],["Esperado","Ligar ou falar pessoalmente: o problema e desde quando"],["Desafio","E ainda combinar dia e horário do reparo"]];
-const SLOTS=[["Seg 21","Sem aula: pausa de fim de ano",0],["Sex 18, 12:00","Turma F1-B · Prof. Ana · 2 vagas",1],["Sex 18, 20:00","Turma F1-D · Prof. Rafael · 1 vaga",1],["Sáb 19, 09:00","Turma F1-C · Prof. Ana · turma cheia",0]];
+const SLOTS=[["Seg 21","Sem aula: pausa de fim de ano",0],["Sex 18, 12:00","Turma F1-B · Teacher Ana · 2 vagas",1],["Sex 18, 20:00","Turma F1-D · Teacher Rafael · 1 vaga",1],["Sáb 19, 09:00","Turma F1-C · Teacher Ana · turma cheia",0]];
 const MODS=[["Quem sou eu","Concluído",2],["Casa e rotina","Semana 3 de 4",1],["Na cidade","Começa em 4 jan",0],["Compras e dinheiro","",0],["Comida","",0],["Saúde e emergência","",0]];
 const CAN=[["Apresentar-me e soletrar meu nome",1],["Passar telefone e e-mail",1],["Preencher um formulário simples",1],["Dizer meu endereço",1],["Contar minha rotina",1],["Combinar um horário",1],["Descrever minha casa",1],["Avisar o landlord de um problema",2],["Entender um aviso do prédio",0],["Contar o que faço no fim de semana",0]];
 
@@ -227,7 +227,7 @@ function vHoje(){
 </section>
 <section class="hero" aria-labelledby="h-week">
 <div class="hd"><h2 id="h-week">Minha semana</h2><div style="display:flex;gap:6px"><button class="ib w" aria-label="Semana anterior" data-act="wk">‹</button><button class="ib w" aria-label="Próxima semana" data-act="wk">›</button><a class="pill w" href="#semana">Ver tudo</a></div></div>
-<div class="g3">${card("Learn It","Em casa",`${kd}/${kn} atividades`,lp,"a","Ana Souza","Preparado por","#semana")}${card("Link It","Aula 6",cls,S.skip&&S.makeup==null?0:50,"l","Lucas Moreira","Professor","#semana")}${card("Live It",LEVELS[S.level][0],"Até dom",vp,"l","Lucas Moreira","Acompanha","#semana-live")}</div>
+<div class="g3">${card("Learn It","Em casa",`${kd}/${kn} atividades`,lp,"a","Ana Souza","Preparado por","#semana")}${card("Link It","Aula 6",cls,S.skip&&S.makeup==null?0:50,"l","Lucas Moreira","Teacher","#semana")}${card("Live It",LEVELS[S.level][0],"Até dom",vp,"l","Lucas Moreira","Acompanha","#semana-live")}</div>
 </section>
 <section class="card" aria-labelledby="h-st">
 <div class="hd"><h2 id="h-st">Meu estudo</h2><button class="pill" data-act="chart" aria-label="Trocar período">${chartMode=="semana"?"Semana":"Mês"} ⌄</button></div>
@@ -341,7 +341,7 @@ function vConta(){
 <section class="hero" aria-labelledby="h-ag">
 <div class="hd"><h2 id="h-ag">Agenda</h2></div>
 <div class="g3">
-<div class="cc"><h3>Aulas</h3><div class="pp"><span class="pill c">Ter e Qui</span><span class="pill c">19:30</span></div><div class="who">${av("l",30)}<span><span class="mute">Professor</span><br>Lucas Moreira</span></div></div>
+<div class="cc"><h3>Aulas</h3><div class="pp"><span class="pill c">Ter e Qui</span><span class="pill c">19:30</span></div><div class="who">${av("l",30)}<span><span class="mute">Teacher</span><br>Lucas Moreira</span></div></div>
 <div class="cc"><h3>Pausa de fim de ano</h3><div class="pp"><span class="pill c">21 dez</span><span class="pill c">3 jan</span></div><p class="mute small">Sem aula. Desafio Live It de férias.</p></div>
 <div class="cc"><h3>Reposições</h3><div class="pp"><span class="pill c">${S.makeup!=null?1:2} de 2</span><span class="pill c">Dezembro</span></div><p class="mute small">Qualquer turma da Faixa 1, com 24 h de aviso.</p></div>
 </div>

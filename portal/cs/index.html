@@ -254,7 +254,7 @@ const RISK=[
 {id:"thi",n:"Thiago Rocha",c:3,t:"F1-A",p:"Lucas",r:"2 faltas no mês",x:"Viagem a trabalho; volta dia 5",s:"ok",d:"sex"}];
 const STN={novo:"Novo",contato:"Em contato",ok:"Resolvido"};
 const TPL={
-"Checkpoint":n=>`Oi, ${n}! Aqui é a Carol, da Uptalk. A prof. Ana me contou do checkpoint. Isso é normal no começo e não muda nada no seu módulo. Quer marcar 15 min comigo para montar um plano de reforço?`,
+"Checkpoint":n=>`Oi, ${n}! Aqui é a Carol, da Uptalk. A teacher Ana me contou do checkpoint. Isso é normal no começo e não muda nada no seu módulo. Quer marcar 15 min comigo para montar um plano de reforço?`,
 "missão":n=>`Oi, ${n}! Aqui é a Carol, da Uptalk. Vi que a missão da semana ficou para trás. Quer que eu te mande um exemplo de como outros alunos fizeram? Pode ser só uma mensagem de WhatsApp em inglês.`,
 "Learn It":n=>`Oi, ${n}! Aqui é a Carol, da Uptalk. Sei que a rotina aperta. O Learn It desta semana leva uns 40 min. Quer ajustar o seu pacote de horas para caber melhor?`,
 "falta":n=>`Oi, ${n}! Aqui é a Carol, da Uptalk. Sentimos a sua falta nas últimas aulas. Mudou alguma coisa no trabalho? Posso achar uma turma em outro horário.`};
@@ -322,7 +322,7 @@ function vRisco(){
 <div class="hd"><h2 id="h-rs">Alunos em risco</h2><span class="pill c">Dezembro</span></div>
 <div class="bigrow"><span class="big">${open.length}</span><span class="mute small">em risco<br>${Math.round(open.length/35*100)}% da base</span></div>
 <div class="segs"><div><div class="bar"><i style="width:100%;background:var(--cherry)"></i></div><span class="small">Novos · ${col("novo").length}</span></div><div><div class="bar"><i style="width:100%;background:#1c1c1c"></i></div><span class="small">Contato · ${col("contato").length}</span></div><div><div class="bar"><i style="width:100%;background:#a2d5f2"></i></div><span class="small">Ok · ${col("ok").length}</span></div></div>
-<div class="list" style="gap:6px;margin:16px 0"><div class="row small" style="padding:10px 14px">O alerta chega sozinho, das professoras e do portal: 2 faltas, Learn It ou missão não feitos, checkpoint abaixo de 3.</div></div>
+<div class="list" style="gap:6px;margin:16px 0"><div class="row small" style="padding:10px 14px">O alerta chega sozinho, dos teachers e do portal: 2 faltas, Learn It ou missão não feitos, checkpoint abaixo de 3.</div></div>
 <div class="tiles" style="margin-top:auto"><div><span class="dot" style="background:#a2d5f2;color:#1c1c1c">${ic("cal",18)}</span><b>1,4</b><span class="small mute">Dias até contato</span></div><div><span class="dot" style="background:#1c1c1c;color:#fff">${ic("check",18)}</span><b>78%</b><span class="small mute">Voltam ao ritmo</span></div><div><span class="dot" style="background:var(--cherry);color:#fff">${ic("alert",18)}</span><b>1</b><span class="small mute">Cancelou em nov</span></div></div>
 </section>
 <section class="hero" aria-labelledby="h-pp">
@@ -331,14 +331,14 @@ function vRisco(){
 <div class="acts">${k!="ok"?`<button class="wa" data-act="warisk" data-id="${r.id}">${ic("wa",14)} Mensagem</button>`:""}${k=="contato"?`<button class="wa l" data-act="adv" data-id="${r.id}" data-to="ok">Resolver</button>`:k=="ok"?`<button class="wa l" data-act="adv" data-id="${r.id}" data-to="novo">Reabrir</button>`:""}</div></div>`).join("")||`<span class="small" style="color:#fff;opacity:.8;padding:4px">Ninguém aqui.</span>`}</div>`).join("")}</div>
 </section>
 <section class="card" aria-labelledby="h-mt">
-<div class="hd"><h2 id="h-mt">Por professora</h2><span class="pill">Alertas abertos</span></div>
+<div class="hd"><h2 id="h-mt">Por teacher</h2><span class="pill">Alertas abertos</span></div>
 <div class="chart">${["Ana","Lucas","Rafael"].map(p=>[p,open.filter(r=>r.p==p).length]).map((x,i,a)=>`<div><div class="col${x[1]==Math.max(...a.map(y=>y[1]))?" hot":""}" style="height:${Math.max(18,x[1]*18)}%"><span>${x[1]}</span></div>${x[0]}</div>`).join("")}</div>
 </section>
 <section class="help" aria-labelledby="h-tp">
 <div class="hd" style="margin:0"><h2 id="h-tp">Como falar</h2><span class="pill w">Combinado</span></div>
 <div class="blk small"><b>Acolher antes de cobrar.</b> Perguntar o que mudou na vida, não por que faltou.</div>
 <div class="blk small"><b>Sempre uma saída.</b> Outro horário, outro pacote, reposição ou plano de reforço.</div>
-<div class="blk small"><b>Avisar a professora.</b> Ela vê o resultado no painel dela.</div>
+<div class="blk small"><b>Avisar o teacher.</b> Ele vê o resultado no painel dela.</div>
 </section>
 </div>`;
 }
@@ -352,7 +352,7 @@ function vAlunos(){
 <div class="hd"><h2 id="h-a">Aluno</h2><span class="pill c">Track ${a.tk} · ${a.t}</span></div>
 <div style="display:grid;place-items:center">${ini(a,124)}</div>
 <p class="hi">${a.n}</p>
-<p class="mute small" style="text-align:center">Prof. ${a.p} · desde ${a.desde}</p>
+<p class="mute small" style="text-align:center">Teacher ${a.p} · desde ${a.desde}</p>
 <div class="list" style="gap:6px;margin:16px 0">${[["Pacote",PAC[a.pac]],["Pagamento",a.pg],["Próximo vencimento",a.venc],["Humor no último check-in",`${a.mood} de 5`]].map(x=>`<div class="row" style="padding:10px 14px;justify-content:space-between"><span class="small mute">${x[0]}</span><b class="small">${x[1]}</b></div>`).join("")}</div>
 <div style="display:flex;gap:8px;margin-top:auto;flex-wrap:wrap"><button class="btn c" style="flex:1" data-act="waal">${ic("wa",18)} WhatsApp</button><button class="btn g" style="flex:1" data-act="call">${ic("phone",18)} Ligar</button></div>
 </section>
@@ -365,7 +365,7 @@ function vAlunos(){
 <div class="chart">${a.c2.map(([l,v])=>`<div><div class="col${v==hi?" hot":""}" style="height:${Math.max(18,v)}%"><span>${v}%</span></div>${l}</div>`).join("")}</div>
 </section>
 <section class="help" aria-labelledby="h-nt">
-<div class="hd" style="margin:0"><h2 id="h-nt">Anotar contato</h2><span class="pill w">A professora vê</span></div>
+<div class="hd" style="margin:0"><h2 id="h-nt">Anotar contato</h2><span class="pill w">O teacher vê</span></div>
 <div class="blk small">Registre cada conversa. Na virada de módulo, isso vira o resumo do aluno.</div>
 <form class="ask" data-form="log" style="background:#fff"><label class="vh" for="lgin">Anotação</label><input id="lgin" placeholder="O que vocês conversaram?" autocomplete="off"><button class="send" aria-label="Salvar">${ic("send",16)}</button></form>
 </section>
@@ -446,7 +446,7 @@ document.addEventListener("click",e=>{
   const txt=r?tpl(r):t.k=="Mensagem"?`Oi, ${f}! Não tem aula no dia 24: a pausa de fim de ano vai de 21 dez a 3 jan. Voltamos dia 5. Boas festas!`:t.k=="Pagamento"?`Oi, ${f}! Aqui é a Carol, da Uptalk. A mensalidade de 5 dez ficou em aberto. Aconteceu alguma coisa? Podemos combinar uma data que funcione para você.`:`Oi, ${f}! Aqui é a Carol, da Uptalk. Como está indo o inglês este mês? De 1 a 5, como você está se sentindo nas aulas?`;
   wa(t.n,txt,"t:"+id)}
  else if(a=="warisk"){const r=RISK.find(x=>x.id==id);wa(r.n,tpl(r),"r:"+id)}
- else if(a=="adv"){S.st[id]=b.dataset.to;save();rerender();toast(b.dataset.to=="ok"?"Resolvido. A professora vê no painel dela.":"Alerta reaberto.")}
+ else if(a=="adv"){S.st[id]=b.dataset.to;save();rerender();toast(b.dataset.to=="ok"?"Resolvido. O teacher vê no painel.":"Alerta reaberto.")}
  else if(a=="al"){S.al=id;save();rerender()}
  else if(a=="waal"){const x=A(S.al);wa(x.n,`Oi, ${x.n.split(" ")[0]}! Aqui é a Carol, da Uptalk. `,"a:"+x.id)}
  else if(a=="call"){toast("No portal de verdade, liga pelo número do aluno.")}
