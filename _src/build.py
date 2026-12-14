@@ -4,6 +4,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 from f1 import F1
 E = html.escape
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.environ.get("SITE_OUT", ROOT)
+V2 = OUT != ROOT
+CUR = {}
 
 FAIXAS = [
  dict(n=1,t="Primeiros passos",c="do zero ao A1",dur="6 a 7 meses",abre="Abre já",lead="O aluno se apresenta, se vira na cidade, faz compras, come fora e resolve o básico de saúde.",
@@ -22,6 +25,7 @@ FAIXAS[0]["mods"] = [(m["nome"], m["sub"]) for m in F1]
 
 def page(title, depth, body, desc):
     up = "../" * depth
+    if V2: return page2(title, depth, body, desc)
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -44,8 +48,71 @@ def page(title, depth, body, desc):
 </html>
 """
 
+AC = ' aria-current="page"'
+NAV2 = [("Método","index.html#metodo"),("Currículo","index.html#curriculo"),("A semana","index.html#semana"),("O aluno","index.html#aluno"),("Faixa 1","faixas/faixa-1.html")]
+FONT2 = '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">'
+def head2(title, desc, up):
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{FONT2}
+<link rel="stylesheet" href="{up}assets/site.css?v=5"><link rel="stylesheet" href="{up}assets/v2-base.css?v=1"><link rel="stylesheet" href="{up}assets/p-chrome.css?v=2"><link rel="stylesheet" href="{up}assets/p-content.css?v=2"><link rel="stylesheet" href="{up}assets/v2.css?v=1">
+</head>"""
+def header2(up, here=""):
+    links = "".join(f'<a href="{up}{h}"{AC if h==here else ""}>{t}</a>' for t, h in NAV2)
+    return f'<header><div class="wrap"><a href="{up}index.html" aria-label="Uptalk, início"><img class="logo" src="{up}assets/logo.png" alt="Uptalk"></a><nav aria-label="Principal">{links}<a class="cta" href="{up}apresentacao.html">Apresentação</a></nav></div></header>'
+def footer2(up):
+    return f'<footer><div class="wrap"><img src="{up}assets/logo.png" alt="Uptalk"><span>Uptalk · Escola do Imigrante · proposta de currículo em construção</span></div></footer>'
+def side2(up):
+    if CUR.get("f") != 1: return ""
+    items = []
+    for i, m in enumerate(F1):
+        on = CUR.get("m") == i
+        sub = ""
+        if on:
+            aulas = [x[0] for x in m["missoes"]] + ["Checkpoint"]
+            sub = "<ol>" + "".join(f'<li><a href="{up}missoes/{mid(i,k)}.html"{AC if CUR.get("a")==k else ""}>{k+1}. {E(t)}</a></li>' for k, t in enumerate(aulas)) + "</ol>"
+        items.append(f'<li class="{"on" if on else ""}"><a href="{up}modulos/f1-m{i+1}.html"{AC if on and "a" not in CUR else ""}><span>{i+1}</span>{E(m["nome"])}</a>{sub}</li>')
+    return f'<aside class="side" aria-label="Módulos da Faixa 1"><a class="sh" href="{up}faixas/faixa-1.html">Faixa 1 · Primeiros passos</a><ol>{"".join(items)}</ol></aside>'
+import re as _re
+def enhance(body):
+    # ids nas seções e índice "nesta página" para as aulas
+    ids = []
+    def sid(m):
+        t = _re.sub(r"<[^>]+>", "", m.group(2)); k = _re.sub(r"[^a-z0-9]+", "-", t.lower().split(" · ")[0].encode("ascii","ignore").decode()).strip("-")
+        ids.append((k, t.split(" · ")[0])); return f'<section id="{k}">{m.group(1)}<h2>{m.group(2)}</h2>'
+    body = _re.sub(r'<section>(<div class="wrap">(?:<div class="grid g2">)?)\s*<h2>(.*?)</h2>', sid, body)
+    if '<div class="card navy"><span class="tag">Live It' in body:
+        body = body.replace('<section><div class="wrap"><div class="grid g2">\n<div class="card navy"><span class="tag">Live It', '<section id="live-it"><div class="wrap"><div class="grid g2">\n<div class="card navy"><span class="tag">Live It', 1); ids.append(("live-it", "Live It"))
+    if "a" in CUR and ids:
+        a = CUR["a"]
+        prog = '<div class="prog" aria-label="Aula ' + str(a+1) + ' de 8">' + "".join(f'<i class="{"c" if k==a else ("d" if k<a else "")}"></i>' for k in range(8)) + '</div>'
+        otp = '<nav class="otp" aria-label="Nesta página"><b>Nesta página</b>' + "".join(f'<a href="#{k}">{E(t)}</a>' for k, t in ids) + '</nav>'
+        body = body.replace('<span class="pill">', prog + '<span class="pill">', 1)
+        body = body.replace('</div></div>\n<section', otp + '</div></div>\n<section', 1)
+    return body
+def page2(title, depth, body, desc):
+    up = "../" * depth
+    side = side2(up); body = enhance(body)
+    here = "faixas/faixa-1.html" if CUR.get("f") == 1 else ""
+    main = f'<div class="layout">{side}<main>{body}</main></div>' if side else f"<main>{body}</main>"
+    return f"""{head2(title, desc, up)}
+<body>
+{header2(up, here)}
+{main}
+{footer2(up)}
+</body>
+</html>
+"""
+
 def write(rel, s):
-    p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
+    p = os.path.join(OUT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w").write(s)
 
 def mid(m, a): return f"f1-m{m+1}-a{a+1}"
@@ -74,6 +141,7 @@ for f in FAIXAS:
 <div class="card navy"><h3>Ao fim da faixa, o aluno consegue</h3><ul class="l">{''.join(f'<li>{E(x)}</li>' for x in f['cando'])}</ul></div>
 <div class="card"><h3>Checkpoint de faixa</h3><p class="m">Depois dos seis módulos, o aluno faz o checkpoint de faixa: uma conversa simulada que junta situações de vários módulos. Quem passa recebe o certificado e segue para a próxima faixa. Quem não passa faz mais um módulo na mesma faixa, com tema novo, mais Learn It e clínica.</p></div>
 </div></div></section>"""
+    CUR.clear(); CUR.update(f=n)
     write(f"faixas/faixa-{n}.html", page(f"Faixa {n}: {f['t']}", 1, body, f"Faixa {n} do currículo da Escola do Imigrante: {f['t']}, {f['c']}."))
 
 # ---------- Módulos e missões da Faixa 1 ----------
@@ -111,9 +179,11 @@ for mi, m in enumerate(F1):
 <div class="card"><span class="tag">4</span><h3>Vídeos de input</h3><p class="m">Base: vídeos do IDE gravados pela Giulia. Gravar só as lacunas.</p></div>
 </div>{RASCUNHO}
 </div></section>"""
+    CUR.clear(); CUR.update(f=1, m=mi)
     write(f"modulos/f1-m{mi+1}.html", page(f"{m['nome']} · Faixa 1", 1, body, f"Módulo {m['nome']} da Faixa 1: núcleo, semanas, vocabulário e checkpoint."))
 
     for ai in range(8):
+        CUR.clear(); CUR.update(f=1, m=mi, a=ai)
         prev = f'<a href="{mid(mi,ai-1)}.html"><small>← Aula {ai}</small>{E(aulas[ai-1][1])}</a>' if ai > 0 else f'<a href="../modulos/f1-m{mi+1}.html"><small>← Módulo</small>{E(m["nome"])}</a>'
         nxt = f'<a href="{mid(mi,ai+1)}.html" style="text-align:right"><small>Aula {ai+2} →</small>{E(aulas[ai+1][1])}</a>' if ai < 7 else f'<a href="../modulos/f1-m{mi+1}.html" style="text-align:right"><small>Módulo →</small>{E(m["nome"])}</a>'
         crumb = f'<div class="crumb"><a href="../index.html">Visão geral</a><span>›</span><a href="../faixas/faixa-1.html">Faixa 1</a><span>›</span><a href="../modulos/f1-m{mi+1}.html">{E(m["nome"])}</a><span>›</span><span>Aula {ai+1}</span></div>'
@@ -197,5 +267,9 @@ for mi, m in enumerate(F1):
 
 # ---------- Página inicial ----------
 logo = base64.b64encode(open(os.path.join(ROOT, "assets/logo.png"), "rb").read()).decode()
-write("index.html", open(os.path.join(ROOT, "_src/index.tpl.html")).read().replace("LOGO", logo))
+if not V2:
+    write("index.html", open(os.path.join(ROOT, "_src/index.tpl.html")).read().replace("LOGO", logo))
+else:
+    from v2 import index2
+    write("index.html", index2(open(os.path.join(ROOT, "_src/index.tpl.html")).read()))
 print("ok")

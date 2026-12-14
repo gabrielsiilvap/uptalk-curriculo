@@ -1,5 +1,5 @@
-"""Gera a prévia premium em preview/ a partir das páginas já construídas. Rode depois de build.py e build_deck.py."""
-import os, shutil, glob
+"""Gera a prévia premium (v2) em preview/. Rode: python3 _src/build_preview.py"""
+import os, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "preview")
 shutil.rmtree(OUT, ignore_errors=True)
@@ -8,15 +8,17 @@ shutil.copy(os.path.join(ROOT, "assets/logo.png"), os.path.join(OUT, "assets/log
 shutil.copy(os.path.join(ROOT, "assets/site.css"), os.path.join(OUT, "assets/site.css"))
 for n in ("chrome", "content"):
     shutil.copy(os.path.join(ROOT, f"_src/premium/{n}.css"), os.path.join(OUT, f"assets/p-{n}.css"))
+for n in ("v2", "v2-base"):
+    shutil.copy(os.path.join(ROOT, f"_src/premium/{n}.css"), os.path.join(OUT, f"assets/{n}.css"))
+env = dict(os.environ, SITE_OUT=OUT)
+subprocess.run([sys.executable, os.path.join(ROOT, "_src/build.py")], check=True, env=env, cwd=ROOT)
+# apresentação: mesma página do site principal, com cabeçalho e rodapé novos
+s = open(os.path.join(ROOT, "apresentacao.html")).read()
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&display=swap" rel="stylesheet">'
-pages = ["index.html", "apresentacao.html"] + sorted(glob.glob("faixas/*.html", root_dir=ROOT) + glob.glob("modulos/*.html", root_dir=ROOT) + glob.glob("missoes/*.html", root_dir=ROOT))
-for rel in pages:
-    s = open(os.path.join(ROOT, rel)).read()
-    up = "../" * rel.count("/")
-    css = f'<link rel="stylesheet" href="{up}assets/p-chrome.css?v=1">'
-    if rel != "apresentacao.html":
-        css += f'<link rel="stylesheet" href="{up}assets/p-content.css?v=1">'
-    s = s.replace("</head>", f'<meta name="robots" content="noindex">{FONT}{css}\n</head>', 1)
-    p = os.path.join(OUT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
-    open(p, "w").write(s)
-print("preview ok", len(pages))
+s = s.replace("</head>", f'<meta name="robots" content="noindex">{FONT}<link rel="stylesheet" href="assets/p-chrome.css?v=2"><link rel="stylesheet" href="assets/v2.css?v=1">\n</head>', 1)
+sys.path.insert(0, os.path.join(ROOT, "_src")); os.environ["SITE_OUT"] = OUT
+import re
+from build import header2
+s = re.sub(r"<header>.*?</header>", header2("").replace('<a class="cta" href="apresentacao.html">', '<a class="cta" aria-current="page" href="apresentacao.html">'), s, count=1, flags=re.S)
+open(os.path.join(OUT, "apresentacao.html"), "w").write(s)
+print("preview v2 ok")
