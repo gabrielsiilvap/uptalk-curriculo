@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aula 1 · Apresentar-se a um vizinho · Uptalk</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mr+Dafoe&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0b1528;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage section{position:absolute;inset:0;box-sizing:border-box;display:none;overflow:hidden}
+#stage section.on{display:flex}
+#stage aside{display:none}
+:root{--paper:#f3ead8;--card:#fbf6ea;--navy:#14284b;--red:#b3282d;--mus:#e3a92b;--sky:#9cc3d9;--soft:#4a5670}
+section{padding:128px;background:var(--paper);color:var(--navy);font-family:'Libre Franklin',Arial,sans-serif;display:flex;flex-direction:column}
+section.dark{background:var(--navy);color:#f3ead8}
+section.redbg{background:var(--red);color:#f3ead8}
+h1,h2,h3{font-family:'Big Shoulders Display',Impact,sans-serif;margin:0;line-height:1.02;font-weight:900}
+h1{font-size:150px}
+h2{font-size:84px;margin-bottom:40px}
+h3{font-size:48px;font-weight:800}
+p{font-size:32px;line-height:1.4;margin:0}
+.eye{font-family:'Mr Dafoe','Brush Script MT',cursive;font-size:64px;color:var(--red);line-height:1;margin-bottom:8px}
+.dark .eye,.redbg .eye{color:var(--mus)}
+.lead{font-size:40px;line-height:1.35}
+.soft{color:var(--soft)}
+.dark .soft{color:#c9d2e3}
+.tag{font-size:24px;font-weight:700;letter-spacing:0;color:var(--mus)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.card{background:var(--card);border:3px solid var(--navy);border-radius:18px;padding:44px 40px}
+.card .w{font-size:66px;font-weight:700;line-height:1.1}
+.card .pt{font-size:32px;color:var(--soft);margin-top:6px}
+.big{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:260px;line-height:.9}
+.num{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:120px;color:var(--mus);line-height:1}
+.story{font-size:56px;line-height:1.45}
+.story b{color:var(--red)}
+.q{font-size:50px;line-height:1.55;margin:0;padding-left:56px}
+.q li{margin-bottom:18px}
+.ans{color:var(--red);font-weight:700}
+.dark .ans{color:var(--mus)}
+.fragment{opacity:0}
+.fragment.visible{opacity:1}
+table.t{border-collapse:collapse;width:100%;font-size:44px}
+table.t th{background:var(--navy);color:#f3ead8;text-align:left;padding:18px 24px;font-size:28px}
+table.t td{padding:28px 28px;border-bottom:3px solid #d8ccb2;background:var(--card)}
+.watch{background:var(--card);border-left:14px solid var(--red);padding:28px 36px;font-size:38px;margin-top:36px}
+.role{background:var(--card);border:4px dashed var(--navy);border-radius:18px;padding:48px}
+.role p{font-size:40px}
+.role .k{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:110px;color:var(--red);line-height:1}
+.pill{display:inline-block;background:var(--mus);color:var(--navy);border-radius:60px;padding:14px 34px;font-size:36px;font-weight:700}
+.chunk{font-size:72px;font-weight:700;line-height:1.3}
+.chunk span{color:var(--red)}
+.dark .chunk span{color:var(--mus)}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:var(--soft)}
+.dark .foot,.redbg .foot{color:#c9d2e3}
+.stage1{animation:rise .5s ease-out both}
+.stage2{animation:rise .5s ease-out .2s both}
+.stage3{animation:rise .5s ease-out .4s both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;justify-content:center;padding:10px;font:14px 'Libre Franklin',Arial,sans-serif;color:#c9d2e3;opacity:.25;transition:opacity .2s}
+#bar:hover{opacity:1}
+#bar button{background:#14284b;color:#f3ead8;border:1px solid #4a5670;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+#notes{position:fixed;left:16px;right:16px;bottom:64px;max-height:35vh;overflow:auto;background:#fbf6ea;color:#14284b;border-radius:12px;padding:18px 22px;font:18px/1.5 'Libre Franklin',Arial,sans-serif;box-shadow:0 8px 30px #0008;display:none}
+#notes.show{display:block}
+</style></head><body>
+<div id="stage"><section id="cover" class="dark" style="justify-content:center">
+<svg aria-label="Corredor de prédio com as portas 3A e 3B" style="position:absolute;right:120px;top:150px" width="640" height="780" viewBox="0 0 640 780"><rect x="0" y="700" width="640" height="80" fill="#0e1d38"/><rect x="40" y="120" width="250" height="580" rx="10" fill="#9cc3d9"/><rect x="350" y="120" width="250" height="580" rx="10" fill="#e3a92b"/><circle cx="250" cy="420" r="16" fill="#14284b"/><circle cx="390" cy="420" r="16" fill="#14284b"/><rect x="95" y="190" width="140" height="80" rx="8" fill="#f3ead8"/><rect x="405" y="190" width="140" height="80" rx="8" fill="#f3ead8"/><text x="165" y="250" text-anchor="middle" font-family="Big Shoulders Display, Impact" font-weight="900" font-size="64" fill="#14284b">3A</text><text x="475" y="250" text-anchor="middle" font-family="Big Shoulders Display, Impact" font-weight="900" font-size="64" fill="#b3282d">3B</text><rect x="370" y="640" width="210" height="40" rx="6" fill="#b3282d"/><text x="475" y="669" text-anchor="middle" font-family="Libre Franklin, Arial" font-weight="700" font-size="24" fill="#f3ead8">WELCOME</text></svg>
+<p class="tag stage1">TRACK 1 · MÓDULO 1 · AULA 1</p>
+<p class="eye stage1" style="margin-top:24px">The new neighbor</p>
+<h1 class="stage2" style="width:1000px">Hi, I’m Ana.</h1>
+<p class="lead soft stage3" style="width:900px;margin-top:32px">Apresentar-se a um vizinho</p>
+<p class="foot">Uptalk · Escola do Imigrante · 60 minutos</p>
+<aside>AQUECIMENTO (3 min). Abra a câmera, sorria e cumprimente cada aluno pelo nome: “Hi, Ana!” “Hi, Paulo!”. Os alunos só respondem “Hi!”. Ninguém precisa falar mais que isso agora. Esta aula tem 6 etapas, sempre na mesma ordem: vocabulário, história, o bloco, prática controlada, prática livre e produção.</aside>
+</section>
+<section id="today">
+<p class="eye">Today I can…</p>
+<h2>Hoje eu consigo me apresentar e perguntar o nome de alguém</h2>
+<div class="grid3" style="margin-top:40px">
+<div class="card stage1"><p class="w">Hi, I’m ___.</p><p class="pt">meu nome</p></div>
+<div class="card stage2"><p class="w">I’m from ___.</p><p class="pt">de onde eu sou</p></div>
+<div class="card stage3"><p class="w">I live in ___.</p><p class="pt">onde eu moro</p></div>
+</div>
+<aside>Mostre o objetivo em 30 segundos, em português: “Hoje, no fim da aula, você vai conseguir se apresentar para um vizinho.” Leia as três frases devagar, apontando. Ainda não peça para repetirem: primeiro eles vão ouvir muito.</aside>
+</section>
+<section id="s-words" class="redbg" style="justify-content:center">
+<p class="num" style="color:#f3ead8">1</p>
+<h1>Words</h1>
+<p class="lead" style="margin-top:20px">12 palavras para hoje · 8 minutos</p>
+<aside>ETAPA 1 · VOCABULÁRIO (8 min). Primeiro as palavras, depois a história com elas, depois a estrutura. Em cada palavra: você diz, a turma repete duas vezes, com gesto.</aside>
+</section>
+<section id="words1">
+<p class="eye">Meeting someone</p>
+<h2>Conhecer alguém</h2>
+<div class="grid3">
+<div class="card"><p class="w">hi / hello</p><p class="pt">oi / olá · aceno com a mão</p></div>
+<div class="card"><p class="w">name</p><p class="pt">nome · mão no peito</p></div>
+<div class="card"><p class="w">nice to meet you</p><p class="pt">prazer em conhecer · aperto de mão</p></div>
+<div class="card"><p class="w">welcome</p><p class="pt">bem-vindo(a) · braços abertos</p></div>
+<div class="card"><p class="w">neighbor</p><p class="pt">vizinho(a) · aponte para o lado</p></div>
+<div class="card"><p class="w">new</p><p class="pt">novo(a)</p></div>
+</div>
+<aside>Diga cada palavra com o gesto; a turma repete duas vezes. Depois faça o gesto sem falar e a turma diz a palavra. Pronúncia: neighbor = “nêi-bor” (o gh é mudo). Nice to meet you soa como “nais-tu-mí-tchu”.</aside>
+</section>
+<section id="words2">
+<p class="eye">Where?</p>
+<h2>De onde e onde</h2>
+<div class="grid3">
+<div class="card"><p class="w">from</p><p class="pt">de (origem)</p></div>
+<div class="card"><p class="w">country</p><p class="pt">país · Brazil, Mexico</p></div>
+<div class="card"><p class="w">city</p><p class="pt">cidade · Boston, Goiânia</p></div>
+<div class="card"><p class="w">live</p><p class="pt">morar · mãos fazendo um telhado</p></div>
+<div class="card"><p class="w">apartment</p><p class="pt">apartamento · 3B</p></div>
+<div class="card"><p class="w">here</p><p class="pt">aqui · aponte para o chão</p></div>
+</div>
+<aside>Mesmo processo: você diz com gesto, a turma repete duas vezes. Use exemplos reais da turma: “Country: Brazil. City: Goiânia.” Pergunte a cidade de um ou dois alunos só com a palavra: “City?” e devolva a frase: “Oh, Goiânia!”.</aside>
+</section>
+<section id="quiz">
+<p class="eye">Quick!</p>
+<h2>Como se diz em inglês?</h2>
+<div class="grid3">
+<div class="card"><p class="pt">vizinho</p><p class="w ans fragment">neighbor</p></div>
+<div class="card"><p class="pt">morar</p><p class="w ans fragment">live</p></div>
+<div class="card"><p class="pt">prazer em conhecer</p><p class="w ans fragment">nice to meet you</p></div>
+<div class="card"><p class="pt">país</p><p class="w ans fragment">country</p></div>
+<div class="card"><p class="pt">novo</p><p class="w ans fragment">new</p></div>
+<div class="card"><p class="pt">bem-vindo</p><p class="w ans fragment">welcome</p></div>
+</div>
+<aside>Rápido e divertido: você lê em português, a turma fala em inglês junto, e só então você clica para mostrar a resposta. Se a turma travar numa palavra, faça o gesto dela.</aside>
+</section>
+<section id="s-story" class="redbg" style="justify-content:center">
+<p class="num" style="color:#f3ead8">2</p>
+<h1>The story</h1>
+<p class="lead" style="margin-top:20px">As palavras numa situação · 10 minutos</p>
+<aside>ETAPA 2 · INPUT (10 min). Os alunos só ouvem e respondem com uma palavra. Conte devagar, apontando para as portas e as palavras em vermelho. Não traduza a história; use gesto e desenho.</aside>
+</section>
+<section id="story1">
+<p class="eye">The new neighbor · 1</p>
+<div class="grid2" style="align-items:center;flex:1">
+<p class="story">This is <b>Ana</b>.<br>Ana is <b>from</b> Brazil.<br>Ana is <b>new</b>.<br>She <b>lives</b> in <b>apartment</b> 3B.</p>
+<svg aria-label="Porta do apartamento 3B" width="560" height="640" viewBox="0 0 560 640"><rect x="130" y="40" width="300" height="580" rx="12" fill="#e3a92b"/><rect x="200" y="110" width="160" height="90" rx="8" fill="#fbf6ea"/><text x="280" y="178" text-anchor="middle" font-family="Big Shoulders Display, Impact" font-weight="900" font-size="72" fill="#b3282d">3B</text><circle cx="390" cy="350" r="18" fill="#14284b"/><rect x="0" y="620" width="560" height="20" fill="#14284b"/></svg>
+</div>
+<aside>Leia devagar, uma frase por vez, apontando para a porta 3B. Depois de cada frase, faça uma pergunta de sim ou não: “Is Ana new? Yes!” “Is Ana from Mexico? No! Brazil.”</aside>
+</section>
+<section id="story2">
+<p class="eye">The new neighbor · 2</p>
+<div class="grid2" style="align-items:center;flex:1">
+<p class="story">A man opens the door of 3A.<br>“Hi! I’m <b>Mike</b>. I <b>live</b> in 3A.”<br>“Hi, Mike. I’m Ana.<br><b>Nice to meet you</b>.”<br>“<b>Nice to meet you</b> too!”</p>
+<svg aria-label="Portas 3A e 3B lado a lado" width="620" height="640" viewBox="0 0 620 640"><rect x="20" y="40" width="260" height="580" rx="12" fill="#9cc3d9"/><rect x="340" y="40" width="260" height="580" rx="12" fill="#e3a92b"/><rect x="80" y="110" width="140" height="84" rx="8" fill="#fbf6ea"/><rect x="400" y="110" width="140" height="84" rx="8" fill="#fbf6ea"/><text x="150" y="174" text-anchor="middle" font-family="Big Shoulders Display, Impact" font-weight="900" font-size="64" fill="#14284b">3A</text><text x="470" y="174" text-anchor="middle" font-family="Big Shoulders Display, Impact" font-weight="900" font-size="64" fill="#b3282d">3B</text><circle cx="245" cy="350" r="16" fill="#14284b"/><circle cx="375" cy="350" r="16" fill="#14284b"/><rect x="0" y="620" width="620" height="20" fill="#14284b"/></svg>
+</div>
+<aside>Faça as duas vozes (mude o tom para Mike). Pergunte: “Who lives in 3A? Mike or Ana?” “Mike!” “Is Mike new? No.” Repita “Nice to meet you” e “Nice to meet you too” com aperto de mão no ar.</aside>
+</section>
+<section id="story3">
+<p class="eye">The new neighbor · 3</p>
+<div class="grid2" style="align-items:center;flex:1">
+<p class="story">“<b>Welcome</b>! Where are you <b>from</b>?”<br>“I’m <b>from</b> Brazil.”<br>“Cool! This is my dog, Max.”<br>Max is very big…<br>but Max is very friendly.</p>
+<svg aria-label="Um cachorro grande e simpático" width="600" height="560" viewBox="0 0 600 560"><ellipse cx="300" cy="380" rx="200" ry="120" fill="#b3282d"/><circle cx="440" cy="250" r="95" fill="#b3282d"/><ellipse cx="500" cy="200" rx="34" ry="62" fill="#14284b"/><ellipse cx="385" cy="195" rx="30" ry="58" fill="#14284b"/><circle cx="455" cy="240" r="12" fill="#f3ead8"/><circle cx="515" cy="268" r="16" fill="#14284b"/><rect x="150" y="460" width="44" height="90" rx="14" fill="#b3282d"/><rect x="390" y="460" width="44" height="90" rx="14" fill="#b3282d"/><path d="M105 330 Q60 260 90 220" stroke="#b3282d" stroke-width="30" fill="none" stroke-linecap="round"/><rect x="0" y="540" width="600" height="20" fill="#14284b"/></svg>
+</div>
+<aside>Ponto alto da história: Ana tem um pouco de medo do cachorro. Faça cara de medo e depois de alívio. Pergunte: “Is Max big or small?” “Big!” “Is Max friendly?” “Yes!”. Depois faça a pergunta que mais importa: “Where is Ana from?” “Brazil!”</aside>
+</section>
+<section id="circle">
+<p class="eye">Questions</p>
+<h2>Responda com uma palavra</h2>
+<ol class="q">
+<li>Is Ana new? <span class="ans fragment">Yes.</span></li>
+<li>Is Ana from Brazil or from Mexico? <span class="ans fragment">Brazil.</span></li>
+<li>Who lives in 3A? <span class="ans fragment">Mike.</span></li>
+<li>Is Max big or small? <span class="ans fragment">Big.</span></li>
+<li>And you? What’s your name? Where are you from? <span class="ans fragment">I’m ___. Brazil.</span></li>
+</ol>
+<aside>O aluno responde com uma palavra e você devolve a frase inteira: aluno diz “Brazil”, você diz “Yes! Ana is from Brazil.” Assim eles ouvem a frase certa muitas vezes antes de falar. Na última pergunta, faça a cada aluno.</aside>
+</section>
+<section id="s-chunk" class="redbg" style="justify-content:center">
+<p class="num" style="color:#f3ead8">3</p>
+<h1>How it works</h1>
+<p class="lead" style="margin-top:20px">O bloco da aula · 7 minutos</p>
+<aside>ETAPA 3 · O BLOCO (7 min). Agora, sim, a explicação. Um quadro só, 1 a 2 minutos em português, e muita repetição.</aside>
+</section>
+<section id="chunk">
+<p class="eye">The chunk</p>
+<h2>Me apresentar</h2>
+<table class="t">
+<tr><th>Pergunta</th><th>Resposta</th></tr>
+<tr><td>What’s your name?</td><td><b>I’m</b> Ana. / <b>My name is</b> Ana.</td></tr>
+<tr><td>Where are you from?</td><td><b>I’m from</b> Brazil.</td></tr>
+<tr><td>Where do you live?</td><td><b>I live in</b> apartment 3B.</td></tr>
+<tr><td>Nice to meet you.</td><td><b>Nice to meet you too.</b></td></tr>
+</table>
+<p class="watch">I’m = I am (eu sou). Diga <b>I’m from Brazil</b>, nunca “I am of Brazil”. E <b>I live in 3B</b>, sem “the”.</p>
+<aside>Explique em português, em no máximo 2 minutos: “I’m é a forma curta de I am, eu sou. É assim que se fala no dia a dia.” Leia cada linha e a turma repete. Depois cada aluno lê uma linha trocando pelos próprios dados: “I’m Paulo. I’m from Goiás. I live in Framingham.”</aside>
+</section>
+<section id="pron" class="dark">
+<p class="eye">Say it like this</p>
+<h2>Pronúncia</h2>
+<div class="grid2">
+<div><p class="chunk"><span>I’m</span></p><p class="lead soft">Uma sílaba só: “áim”.<br>Não diga “ai-em”.</p></div>
+<div><p class="chunk"><span>Nice to meet you</span></p><p class="lead soft">Tudo junto:<br>“nais-tu-mí-tchu”.</p></div>
+</div>
+<aside>Exagere a ligação das palavras e peça para a turma repetir três vezes, primeiro devagar, depois na velocidade normal. Bata palma na sílaba forte de “meet”.</aside>
+</section>
+<section id="s-practice" class="redbg" style="justify-content:center">
+<p class="num" style="color:#f3ead8">4</p>
+<h1>Practice</h1>
+<p class="lead" style="margin-top:20px">Prática controlada · 12 minutos · cada aluno fala pelo menos 6 vezes</p>
+<aside>ETAPA 4 · PRÁTICA CONTROLADA (12 min). Três rodadas rápidas, cada uma com uma só resposta certa. Chame os alunos pelo nome, em ordem, para todo mundo falar várias vezes.</aside>
+</section>
+<section id="swap">
+<p class="eye">Round 1</p>
+<h2>Troca rápida: faça a frase</h2>
+<div class="grid3">
+<div class="card"><p class="w">Mexico</p><p class="pt ans fragment">I’m from Mexico.</p></div>
+<div class="card"><p class="w">Carlos</p><p class="pt ans fragment">I’m Carlos.</p></div>
+<div class="card"><p class="w">apartment 2C</p><p class="pt ans fragment">I live in apartment 2C.</p></div>
+<div class="card"><p class="w">Minas Gerais</p><p class="pt ans fragment">I’m from Minas Gerais.</p></div>
+<div class="card"><p class="w">Boston</p><p class="pt ans fragment">I live in Boston.</p></div>
+<div class="card"><p class="w">Kate</p><p class="pt ans fragment">I’m Kate.</p></div>
+</div>
+<aside>Aponte para uma palavra e chame um aluno: ele faz a frase inteira. Depois clique para mostrar. Dê uma segunda volta mais rápida, sem mostrar as respostas.</aside>
+</section>
+<section id="chain">
+<p class="eye">Round 2</p>
+<h2>Corrente: pergunte ao próximo</h2>
+<div style="display:flex;gap:24px;align-items:center;margin-bottom:48px">
+<p class="pill">Aluno A</p><x-shape kind="arrow-right" style="background:#b3282d;width:90px;height:44px"></x-shape><p class="pill">Aluno B</p><x-shape kind="arrow-right" style="background:#b3282d;width:90px;height:44px"></x-shape><p class="pill">Aluno C</p><x-shape kind="arrow-right" style="background:#b3282d;width:90px;height:44px"></x-shape><p class="pill">…</p>
+</div>
+<table class="t">
+<tr><th>A pergunta</th><th>B responde e pergunta ao C</th></tr>
+<tr><td>What’s your name?</td><td>I’m ___.</td></tr>
+<tr><td>Where are you from?</td><td>I’m from ___.</td></tr>
+<tr><td>Where do you live?</td><td>I live in ___.</td></tr>
+</table>
+<aside>A faz a pergunta 1 para B; B responde e faz a mesma pergunta para C, e assim por diante até voltar ao A. Depois a pergunta 2, depois a 3. Corrija só repetindo a frase certa.</aside>
+</section>
+<section id="complete">
+<p class="eye">Round 3</p>
+<h2>Complete</h2>
+<ol class="q">
+<li>Hi! ___ Ana. <span class="ans fragment">I’m</span></li>
+<li>I’m ___ Brazil. <span class="ans fragment">from</span></li>
+<li>I ___ in apartment 3B. <span class="ans fragment">live</span></li>
+<li>What’s ___ name? <span class="ans fragment">your</span></li>
+<li>Nice to ___ you. <span class="ans fragment">meet</span></li>
+<li>Nice to meet you ___. <span class="ans fragment">too</span></li>
+</ol>
+<aside>Cada aluno lê uma frase completa em voz alta. Clique para mostrar a resposta só depois que ele falar. Peça sempre a frase inteira, não só a palavra que falta.</aside>
+</section>
+<section id="free" class="dark">
+<p class="num">5</p>
+<h2>Roda de nomes</h2>
+<p class="chunk">Hi, I’m <span>___</span>. I’m from <span>___</span>.<br>I live in <span>___</span>.</p>
+<p class="lead soft" style="margin-top:40px">E apresente o colega anterior: <b style="color:#e3a92b">“She’s Ana! He’s Paulo!”</b></p>
+<aside>ETAPA 5 · PRÁTICA LIVRE (8 min). Cada aluno se apresenta e antes apresenta o colega anterior (“She’s Ana. I’m Paulo. I’m from Goiás…”). Segunda volta: sem roteiro, os alunos fazem perguntas uns aos outros. Agora você corrige menos e deixa a conversa andar.</aside>
+</section>
+<section id="roles">
+<p class="eye">6 · Your turn</p>
+<h2>A missão: o vizinho novo</h2>
+<div class="grid2">
+<div class="role"><p class="k">A</p><p class="lead">Você acabou de se mudar. Bata na porta do vizinho, diga seu nome, o número do seu apartamento e de onde é.</p></div>
+<div class="role"><p class="k">B</p><p class="lead">Você mora no prédio há anos. Receba o vizinho novo, pergunte o nome e de onde ele é. Fale um pouco rápido.</p></div>
+</div>
+<aside>ETAPA 6 · PRODUÇÃO (10 min). Duplas em salas do Zoom por 6 minutos: fazem a cena, trocam os papéis e fazem de novo. Passe nas salas ouvindo; anote erros para o fechamento, sem interromper.</aside>
+</section>
+<section id="twist" class="redbg">
+<p class="eye">The twist</p>
+<h2>E se o vizinho falar rápido?</h2>
+<p class="chunk" style="color:#f3ead8">“How long have you lived here?”</p>
+<div class="grid2" style="margin-top:56px">
+<div class="card" style="color:#14284b"><p class="w">Sorry, slowly please.</p><p class="pt">desculpe, devagar, por favor</p></div>
+<div class="card" style="color:#14284b"><p class="w">One week.</p><p class="pt">uma semana (só a resposta curta)</p></div>
+</div>
+<aside>Na sala principal, você faz o vizinho. Fale rápido e pergunte “How long have you lived here?”. Ninguém precisa entender a estrutura: ensine as duas saídas. Cada aluno faz a cena com você em 1 minuto.</aside>
+</section>
+<section id="exit">
+<p class="eye">Exit ticket</p>
+<h2>Responda no chat</h2>
+<ol class="q">
+<li>Diga o seu nome. <span class="ans fragment">I’m ___. / My name is ___.</span></li>
+<li>Diga de onde você é. <span class="ans fragment">I’m from ___.</span></li>
+<li>Pergunte o nome de alguém. <span class="ans fragment">What’s your name?</span></li>
+<li>Responda: Nice to meet you! <span class="ans fragment">Nice to meet you too.</span></li>
+</ol>
+<aside>FECHAMENTO (2 min). Todos escrevem no chat ao mesmo tempo. Veja quem errou o quê e anote para a próxima aula. Depois clique para mostrar as respostas.</aside>
+</section>
+<section id="liveit" class="dark" style="justify-content:center">
+<p class="eye">Live it!</p>
+<h1 style="font-size:110px;width:1500px">Cumprimente um vizinho ou um colega em inglês</h1>
+<p class="lead soft" style="margin-top:36px;width:1400px">Diga seu nome. Na próxima aula, conte: quem era, o que você disse e o que a pessoa respondeu.</p>
+<p class="foot">Em casa: ouvir a história de novo, 12 flashcards e 3 exercícios no portal (~30 min)</p>
+<aside>Apresente a missão e o Learn It de casa. Reforce que a próxima aula começa com o relato do Live It, então todo mundo vai contar como foi.</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><button id="prev">◀</button><span id="pos"></span><button id="next">▶</button><button id="nb">Notas do teacher (N)</button><button id="fs">Tela cheia (F)</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage'),nt=document.getElementById('notes');
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`;st.style.transform=`translate(-50%,-50%) scale(${k})`;st.style.transformOrigin='center center';st.style.left='50%';st.style.top='50%';st.style.marginLeft='0';}
+function show(){S.forEach((s,j)=>s.classList.toggle('on',j===i));const a=S[i].querySelector('aside');nt.textContent=a?a.textContent:'';document.getElementById('pos').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
+function frags(){return [...S[i].querySelectorAll('.fragment')]}
+function next(){const f=frags().find(x=>!x.classList.contains('visible'));if(f){f.classList.add('visible');return}if(i<S.length-1){i++;show()}}
+function prev(){const v=frags().filter(x=>x.classList.contains('visible'));if(v.length){v.pop().classList.remove('visible');return}if(i>0){i--;frags().forEach(x=>x.classList.add('visible'));show()}}
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}else if(e.key==='n'||e.key==='N')nt.classList.toggle('show');else if(e.key==='f'||e.key==='F')tfs()});
+function tfs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+st.addEventListener('click',next);
+document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
+document.getElementById('nb').onclick=()=>nt.classList.toggle('show');document.getElementById('fs').onclick=tfs;
+addEventListener('resize',fit);fit();show();
+</script></body></html>
