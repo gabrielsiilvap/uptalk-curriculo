@@ -54,7 +54,7 @@ def page(title, depth, body, desc):
 """
 
 AC = ' aria-current="page"'
-NAV2 = [("Método","index.html#metodo"),("Currículo","index.html#curriculo"),("A semana","index.html#semana"),("O ano","index.html#ano"),("O aluno","index.html#aluno"),("As faixas","faixas/faixa-1.html")]
+NAV2 = [("Método","index.html#metodo"),("Currículo","index.html#curriculo"),("A semana","index.html#semana"),("O ano","index.html#ano"),("O aluno","index.html#aluno"),("As faixas","faixas/faixa-1.html"),("Aulas","aulas/index.html")]
 FONT2 = '<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Mr+Dafoe&display=swap" rel="stylesheet">'
 def head2(title, desc, up):
     return f"""<!DOCTYPE html>
@@ -283,4 +283,21 @@ if not V2:
 else:
     from v2 import index2
     write("index.html", index2(open(os.path.join(ROOT, "_src/index.tpl.html")).read()))
+# ---------- Aulas (material de aula) ----------
+CUR = {}
+AUL = [("t1-m1/index.html","Track 1 · Módulo 1","Quem sou eu: as 8 aulas completas","Cada aula com vocabulário, história, o bloco de gramática com pronúncia, prática com gabarito, role-play A/B, bilhete de saída e tarefa de casa. É o piloto do formato."),
+       ("t1-m1-a1/index.html","Track 1 · Módulo 1 · Aula 1","Slides da Aula 1: Hi, I'm Ana","Os 23 slides para o teacher projetar no Zoom. Setas ou clique para avançar, N mostra as notas do teacher, F põe em tela cheia."),
+       ("cobertura/index.html","Tracks 1 e 2 · A1 e A2","As 84 aulas e o que cada uma cobre","Bloco, gramática e can-do de cada aula, as 1.792 palavras da lista A1–A2 distribuídas aula por aula, e o checklist do CEFR conferido item por item.")]
+cards = "".join(f'<a class="card" href="{h}"><span class="tag">{E(t)}</span><h3>{E(n)}</h3><p class="m">{E(d)}</p><p class="m" style="margin-top:10px"><b>Abrir →</b></p></a>' for h,t,n,d in AUL)
+body = f"""<div class="hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">Visão geral</a><span>›</span><span>Aulas</span></div>
+<span class="pill">Material de aula · em produção</span>
+<h1>As aulas</h1>
+<p class="lead">O material das aulas, começando pelo Track 1. A sequência de toda aula: palavras, história, o bloco, prática, produção e bilhete de saída.</p>
+<div class="chips"><span>84 aulas mapeadas (A1 e A2)</span><span>1.792 palavras</span><span>Módulo 1 pronto como piloto</span></div>
+</div></div>
+<section><div class="wrap"><div class="grid g3">{cards}</div>
+<p class="note">Rascunho para a equipe pedagógica validar. Os outros módulos seguem o formato do Módulo 1 depois da validação.</p>
+</div></section>"""
+write("aulas/index.html", page("Aulas · Escola do Imigrante", 1, body, "Material das aulas da Escola do Imigrante: aulas completas, slides e cobertura do vocabulário A1–A2."))
 print("ok")

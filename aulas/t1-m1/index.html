@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aulas · Track 1 · Quem sou eu</title>
+<meta name="claude:search" content="Material completo de um módulo piloto de inglês para iniciantes (A1): oito aulas com história para ouvir em casa, roteiro minuto a minuto para o teacher, cartões de simulação, missão da semana, rubrica de checkpoint e vocabulário semanal com flashcards. Inclui um mapa pesquisável de cerca de 1.900 palavras A1 e A2 distribuídas pelos módulos. Visual de pôster americano vintage em papel creme, azul-marinho e vermelho.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Libre+Franklin:wght@400;500;600;700&family=Mr+Dafoe&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3ead8,#0f1c33);--paper:light-dark(#fbf6ea,#16264a);--ink:light-dark(#14284b,#f3ead8);--soft:light-dark(#4a5670,#b9c3d6);
+--red:light-dark(#b3282d,#e0545a);--mus:#e3a92b;--sky:light-dark(#9cc3d9,#3d6f8f);--line:light-dark(#d8ccb2,#2c3f66);--navy:#14284b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0 0 .4em;letter-spacing:.01em}
+h1{font-size:clamp(40px,7vw,76px);font-weight:900}h2{font-size:clamp(30px,4vw,44px);font-weight:800}h3{font-size:24px;font-weight:800}
+p{margin:0 0 .8em}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{background:var(--navy);color:#f3ead8}
+header.top .wrap{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.brand{font-family:"Big Shoulders Display";font-weight:900;font-size:26px;letter-spacing:.02em}
+.brand span{font-family:"Mr Dafoe";font-weight:400;color:var(--mus);font-size:30px;margin-left:6px}
+.tag{font-size:13px;opacity:.85}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--red);color:#fff}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;padding-block:0}
+nav.tabs a{flex:none;text-decoration:none;padding:12px 14px;font-weight:600;font-size:15px;white-space:nowrap;border-bottom:4px solid transparent}
+nav.tabs a[aria-current]{border-bottom-color:var(--mus);background:rgba(0,0,0,.15)}
+main{padding-bottom:60px}
+section.view{display:none}section.view.on{display:block}
+.hero{background:var(--navy);color:#f3ead8;padding:36px 0 40px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero .kick{font-family:"Mr Dafoe";font-size:34px;color:var(--mus);line-height:1}
+.hero p{color:#d9dfeb;max-width:60ch}
+.seal{aspect-ratio:1;max-width:340px;margin:auto;border-radius:50%;border:6px double var(--mus);display:grid;place-items:center;text-align:center;padding:30px;background:radial-gradient(circle at 50% 40%,#1f3a6b,#14284b)}
+.seal b{display:block;font-family:"Big Shoulders Display";font-size:84px;line-height:.9;color:#fff}
+.seal small{display:block;font-size:14px;letter-spacing:.06em;color:#f3ead8}
+.seal i{font-family:"Mr Dafoe";font-style:normal;font-size:34px;color:var(--mus)}
+.band{padding:34px 0}.band.alt{background:var(--paper)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px}
+.band.alt .card{background:var(--bg)}
+ul.can{list-style:none;padding:0;margin:0}ul.can li{padding:8px 0 8px 30px;border-bottom:1px dashed var(--line);position:relative}
+ul.can li::before{content:"✓";position:absolute;left:4px;color:var(--red);font-weight:700}
+.flow{display:flex;border-radius:8px;overflow:hidden;margin:14px 0;border:2px solid var(--ink)}
+.flow div{padding:10px 6px;font-size:12px;hyphens:auto;font-weight:600;border-right:2px solid var(--ink);overflow:hidden}
+.flow div:last-child{border-right:0}.flow div b{display:block;font-family:"Big Shoulders Display";font-size:22px}
+.flow div:nth-child(1){background:var(--mus);color:var(--navy)}.flow div:nth-child(2){background:var(--sky);color:var(--navy)}
+.flow div:nth-child(3){background:var(--paper)}.flow div:nth-child(4){background:var(--sky);color:var(--navy)}
+.flow div:nth-child(5){background:var(--red);color:#fff}.flow div:nth-child(6){background:var(--mus);color:var(--navy)}
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:800px){.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .grid{grid-template-columns:1fr}.seal{max-width:240px}}
+.wk{border-top:6px solid var(--navy);background:var(--paper);padding:14px;border-radius:0 0 10px 10px}
+.wk h3{font-size:20px}.wk a{display:block;text-decoration:none;padding:8px 0;border-top:1px solid var(--line);font-weight:600}
+.wk a small{display:block;font-weight:400;color:var(--soft)}
+.wk a.cp{color:var(--red)}
+.lhead{background:var(--navy);color:#f3ead8;padding:28px 0}
+.lhead .meta{font-size:14px;color:var(--mus);font-weight:700}
+.lhead .goal{font-size:20px;margin-top:6px}.lhead .goal b{font-family:"Mr Dafoe";font-weight:400;font-size:28px;color:var(--mus)}
+.phr{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.phr button{background:#f3ead8;color:var(--navy);border:0;border-radius:30px;padding:8px 14px;font:600 15px "Libre Franklin";cursor:pointer;min-height:44px}
+.sub{display:flex;gap:8px;margin:20px 0 6px;flex-wrap:wrap}
+.sub a{text-decoration:none;font-weight:700;padding:8px 16px;border:2px solid var(--ink);border-radius:30px}
+.part{padding-top:26px}
+.part>h2 span{font-family:"Mr Dafoe";font-weight:400;color:var(--red);font-size:.8em;margin-left:8px}
+.story{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px}
+@media(max-width:800px){.story{grid-template-columns:1fr}}
+.text{background:var(--paper);border:1px solid var(--line);border-left:8px solid var(--mus);padding:22px;border-radius:6px;white-space:pre-line;font-size:17px;line-height:1.7}
+.text .fmt{display:block;font-size:13px;font-weight:700;color:var(--red);white-space:normal;margin-bottom:4px}
+.text h3{white-space:normal}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:30px;padding:10px 18px;font:700 15px "Libre Franklin";cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:focus-visible,.phr button:focus-visible,.fc:focus-visible,nav a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+ol.q{padding-left:22px}ol.q li{padding:4px 0}
+.fcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.fc{position:relative;min-height:96px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);font:700 17px "Libre Franklin";cursor:pointer;padding:12px;text-align:center}
+.fc .b{display:none;font-weight:500;color:var(--red)}.fc.on .a{display:none}.fc.on .b{display:block}
+.fc small{position:absolute;bottom:4px;right:8px;font-size:11px;color:var(--soft);font-weight:500}
+.timeline{display:grid;gap:12px;margin-top:10px}
+.blk{display:grid;grid-template-columns:110px minmax(0,1fr);background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.blk .t{background:var(--navy);color:#f3ead8;padding:14px;font-family:"Big Shoulders Display";font-weight:800}
+.blk .t b{display:block;font-size:34px;color:var(--mus);line-height:1}
+.blk .c{padding:14px 18px}.blk .c h3{font-size:22px;margin-bottom:4px}.blk .c .why{font-size:14px;color:var(--soft)}
+@media(max-width:600px){.blk{grid-template-columns:1fr}.blk .t{display:flex;gap:10px;align-items:baseline}}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:10px 0}
+.role{border:2px dashed var(--ink);border-radius:10px;padding:14px;background:var(--bg)}
+.role b{font-family:"Big Shoulders Display";font-size:26px;color:var(--red)}
+.twist{background:var(--mus);color:var(--navy);border-radius:10px;padding:12px 16px;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft)}
+td.err{color:var(--red);text-decoration:line-through;text-decoration-thickness:1px}
+.live{background:var(--navy);color:#f3ead8;border-radius:14px;padding:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.live .stamp{font-family:"Mr Dafoe";color:var(--mus);font-size:46px;transform:rotate(-8deg)}
+.live p{font-size:19px;margin:0}
+.rub th:nth-child(2),.rub td:nth-child(2){background:color-mix(in srgb,var(--red) 8%,transparent)}
+.rub th:nth-child(4),.rub td:nth-child(4){background:color-mix(in srgb,var(--sky) 25%,transparent)}
+.vw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.vl{list-style:none;margin:0;padding:0}
+.vl li{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.vl li span{flex:1}.vl li em{font-style:normal;color:var(--soft);font-size:14px;text-align:right}
+.vl li.rec span{opacity:.75}.vl li.rec span::after{content:" · reconhecer";font-size:11px;color:var(--soft)}
+.say{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-size:14px}
+.bars{display:grid;gap:6px;margin:12px 0}
+.bar{display:grid;grid-template-columns:170px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:18px;background:var(--navy);border-radius:3px}.bar i.t2{background:var(--red)}
+:root[data-theme=dark] .bar i,.bar i{outline:1px solid var(--line)}
+@media(max-width:600px){.bar{grid-template-columns:110px minmax(0,1fr) 40px}}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+input,select{font:16px "Libre Franklin";padding:10px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);min-height:44px}
+.scroll{overflow-x:auto}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--sky);color:var(--navy)}
+.pill.fora{background:var(--red);color:#fff}.pill.repetida{background:var(--line);color:var(--ink)}.pill.adicionada{background:var(--mus);color:var(--navy)}
+.note{font-size:13px;color:var(--soft)}
+.more{margin-top:10px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+.gram{margin:14px 0 22px}.gram h3{font-size:22px;color:var(--red)}
+.gram .ex{font-size:15px;margin-bottom:8px}
+.gram table{background:var(--bg);border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.gram th{background:var(--navy);color:#f3ead8;font-size:13px}
+.watch{border-left:5px solid var(--red);padding:6px 12px;margin-top:8px;font-size:15px;background:color-mix(in srgb,var(--red) 7%,transparent)}
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.vg .card{padding:12px 14px}.vg h4{margin:0 0 4px;font-size:14px;color:var(--red)}
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.exs .card h4{margin:0 0 8px;font-size:16px}
+.exs ol{margin:0;padding-left:22px}.exs li{padding:3px 0}
+details{margin-top:8px}summary{cursor:pointer;font-weight:700;color:var(--red);min-height:32px}
+details ol li{color:var(--soft)}
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:6px}
+.pr div{background:var(--bg);border:1px dashed var(--ink);border-radius:8px;padding:10px}
+@media print{nav.tabs,header.top,.btn,.say,.sub{display:none}section.view{display:block!important;break-after:page}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand">UPTALK<span>aulas</span></div><div class="tag">Escola do Imigrante · Track 1 · Módulo 1 · rascunho para validar</div></div></header>
+<nav class="tabs" aria-label="Seções"><div class="wrap" id="nav"></div></nav>
+<main id="app"><p class="wrap" style="padding:40px 20px">Carregando as aulas…</p></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D,MAP=null;
+const voice=()=>{try{const v=speechSynthesis.getVoices();return v.find(x=>/en-US/i.test(x.lang)&&/female|samantha|aria|jenny|google us/i.test(x.name))||v.find(x=>/en-US/i.test(x.lang))}catch(e){return null}};
+function say(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate||0.85;const v=voice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const MODS=[['T1-M1','Quem sou eu'],['T1-M2','Casa e rotina'],['T1-M3','Na cidade'],['T1-M4','Compras e dinheiro'],['T1-M5','Comida'],['T1-M6','Saúde e emergência'],['T2-M1','Trabalho'],['T2-M2','Médico'],['T2-M3','Escola dos filhos'],['T2-M4','Moradia'],['T2-M5','Serviços'],['T2-M6','Comunidade']];
+const views=()=>[['modulo','Módulo'],...D.lessons.map(l=>['aula-'+l.n,'Aula '+l.n]),['checkpoint','Checkpoint'],['vocabulario','Vocabulário'],['mapa','Mapa A1–A2']];
+
+function nav(cur){$('#nav').innerHTML=views().map(([id,t])=>`<a href="#${id}" ${id===cur?'aria-current="page"':''}>${t}</a>`).join('')}
+
+function vModulo(){
+ const M=D.module,L=D.lessons,C=D.checkpoint;
+ const wk=[1,2,3,4].map(w=>`<div class="wk"><h3>Semana ${w}</h3>${L.filter(l=>l.week===w).map(l=>`<a href="#aula-${l.n}">Aula ${l.n} · ${esc(l.title)}<small>${esc(l.learn.format)}</small></a>`).join('')}${w===4?`<a class="cp" href="#checkpoint">Aula 8 · Checkpoint<small>${esc(C.title)}</small></a>`:''}</div>`).join('');
+ return `<div class="hero"><div class="wrap grid"><div><div class="kick">Track 1 · Módulo 1</div><h1>Quem sou eu</h1><p>${esc(M.theme)}. Oito aulas ao vivo de 60 minutos em 4 semanas, cada uma com Learn It em casa, roteiro de Link It para o teacher e uma missão real de Live It.</p><p><b style="color:#fff">Núcleo de linguagem:</b> ${esc(M.core)}.</p><a class="btn" href="#aula-1">Abrir a aula 1</a></div><div class="seal"><div><small>NO FIM DO MÓDULO</small><b>5</b><i>coisas que eu consigo</i></div></div></div></div>
+ <div class="band"><div class="wrap cols"><div><h2>No fim, o aluno consegue</h2><ul class="can">${M.can_do.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div><div><h2>Cada aula de 60 minutos</h2><div class="flow">${D.flow.map(([n,m])=>`<div style="flex:${m}"><b>${m}′</b>${esc(n)}</div>`).join('')}</div><p class="note">${D.flow.map(([n,m,d])=>`<b>${esc(n)}:</b> ${esc(d)}`).join('<br>')}</p></div></div></div>
+ <div class="band"><div class="wrap"><h2>O que cada aula ensina</h2><p class="note">Uma estrutura nova por aula, sempre na mesma sequência: vocabulário → input → o bloco → prática controlada → prática livre → produção. As aulas seguintes reciclam o que veio antes.</p><div class="scroll"><table class="stack"><thead><tr><th>Aula</th><th>O bloco</th><th>Frases</th></tr></thead><tbody>${(M.plan||[]).map(([n,b,f])=>`<tr><td><a href="#${n<8?'aula-'+n:'checkpoint'}">Aula ${n}</a></td><td><b>${esc(b)}</b></td><td>${esc(f)}</td></tr>`).join('')}</tbody></table></div></div></div><div class="band alt"><div class="wrap"><h2>As 4 semanas</h2><div class="weeks">${wk}</div><p class="note" style="margin-top:14px">${esc(D.cast)}</p></div></div>`}
+
+function vAula(n){
+ const l=D.lessons.find(x=>x.n===n);if(l.v2)return vAula2(l);const prev=D.lessons.find(x=>x.n===n-1);const k=l.link,le=l.learn;
+ const blocks=[
+  [10,'Learn It relâmpago','Recontar a história com perguntas em círculo. Fale devagar, aponte, desenhe. Quem não fez o Learn It entende pela repetição.',`<p><b>${esc(le.title)}</b>: conte em 3 frases e pergunte:</p><ol class="q">${k.circling.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`],
+  [5,'Relato do Live It',prev?'Dois ou três alunos contam como foi a missão da aula anterior.':'Primeira aula: cada aluno diz em português onde usa inglês hoje. O teacher devolve em inglês curto (At work? At the store?).',prev?`<p>Missão anterior: ${esc(prev.live)}</p>`:''],
+  [5,'A missão de hoje','Mostrar o objetivo e as frases-chave. Repetição em coro, sem explicar gramática.',`<p><b>Hoje eu consigo:</b> ${esc(l.goal)}</p><p>${l.phrases.map(esc).join(' · ')}</p>`],
+  [15,'Prática guiada','',`<p>${esc(k.practice)}</p>`],
+  [20,'Simulação','Duplas ou trios em salas do Zoom (12 min) e depois o desafio com o teacher na sala principal (8 min).',`<div class="roles"><div class="role"><b>A</b><p>${esc(k.roles.A)}</p></div><div class="role"><b>B</b><p>${esc(k.roles.B)}</p></div></div><div class="twist">Desafio: ${esc(k.twist)}</div>`],
+  [5,'Fechamento','Cada aluno diz uma frase que agora consegue usar. Apresentar o Live It.',`<p><b>Live It:</b> ${esc(l.live)}</p>`]];
+ let t=0;
+ const tl=blocks.map(([m,h,why,body])=>{const s=t;t+=m;return `<div class="blk"><div class="t"><b>${m}′</b>${s}–${t} min</div><div class="c"><h3>${h}</h3>${why?`<p class="why">${esc(why)}</p>`:''}${body}</div></div>`}).join('');
+ return `<div class="lhead"><div class="wrap"><div class="meta">Semana ${l.week} · Aula ${l.n} de 8 · ${esc(l.grammar)}</div><h1>${esc(l.title)}</h1><div class="goal"><b>Hoje eu consigo</b>&nbsp; ${esc(l.goal.toLowerCase())}</div><div class="phr">${l.phrases.map(p=>`<button data-say="${esc(p)}" title="Ouvir">▶ ${esc(p)}</button>`).join('')}</div></div></div>
+ <div class="wrap"><div class="sub"><a href="#aula-${n}" data-jump="learn">Learn It · em casa</a><a href="#aula-${n}" data-jump="link">Link It · aula ao vivo</a><a href="#aula-${n}" data-jump="live">Live It · missão</a></div>
+ <div class="part" id="p-learn"><h2>Learn It <span>em casa, ~${le.minutes} min</span></h2><div class="story"><div class="text"><span class="fmt">${esc(le.format)}</span><h3>${esc(le.title)}</h3>${esc(le.text)}<div class="more"><button class="btn" data-say-story="${n}">▶ Ouvir</button> <button class="btn ghost" data-say-story="${n}" data-slow="1">▶ Mais devagar</button></div></div>
+ <div><h3>Perguntas</h3><ol class="q">${le.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol><h3>O kit da semana</h3><ul class="can">${le.tasks.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div></div>
+ <h3 style="margin-top:22px">Flashcards da aula</h3><p class="note">Toque para virar. O ▶ fala a palavra.</p><div class="fcs">${l.vocab.map(([en,pt])=>`<button class="fc" data-en="${esc(en)}"><span class="a">${esc(en)}</span><span class="b">${esc(pt)}</span><small>▶</small></button>`).join('')}</div></div>
+ <div class="part" id="p-link"><h2>Link It <span>roteiro do teacher, 60 min</span></h2><div class="timeline">${tl}</div>
+ <h3 style="margin-top:22px">Erros comuns e como reformular</h3><p class="note">Não diga "errado". Repita a frase do aluno do jeito certo, com naturalidade, e siga a conversa.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>O aluno diz</th><th>O teacher responde</th></tr></thead><tbody>${k.recasts.map(([a,b])=>`<tr><td class="err">${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="part" id="p-live"><h2>Live It <span>a missão real</span></h2><div class="live"><div class="stamp">Live it!</div><p>${esc(l.live)}</p></div></div>
+ <div class="sub" style="margin-top:28px">${n>1?`<a href="#aula-${n-1}">← Aula ${n-1}</a>`:''}<a href="${n<7?'#aula-'+(n+1):'#checkpoint'}">${n<7?'Aula '+(n+1):'Checkpoint'} →</a></div></div>`}
+
+
+function exBlock(list,num){return `<div class="exs">${list.map((e,i)=>`<div class="card"><h4>${num?(i+1)+'. ':''}${esc(e.title)}</h4><ol>${e.items.map(([q])=>`<li>${esc(q)}</li>`).join('')}</ol>${e.items.some(x=>x[1]!=='—')?`<details><summary>Respostas</summary><ol>${e.items.map(([q,a])=>`<li>${esc(a)}</li>`).join('')}</ol></details>`:''}</div>`).join('')}</div>`}
+function vAula2(l){
+ const n=l.n,k=l.link,le=l.learn;
+ const vocab=`<div class="vg">${l.vocab_full.map(([g,ws])=>`<div class="card"><h4>${esc(g)}</h4><ul class="vl">${ws.map(([en,pt])=>`<li><button class="say" data-say="${esc(en)}" aria-label="Ouvir">▶</button><span>${esc(en)}</span><em>${esc(pt)}</em></li>`).join('')}</ul></div>`).join('')}</div>`;
+ const teach=l.teach.map(t=>`<div class="gram"><h3>${esc(t.title)}</h3><p class="ex">${esc(t.explain)}</p><div class="scroll"><table class="stack"><thead><tr>${t.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${t.watch?`<div class="watch">${esc(t.watch)}</div>`:''}</div>`).join('')+`<div class="gram"><h3>Pronúncia</h3><div class="pr">${l.pron.map(([a,b])=>`<div><b>${esc(a)}</b><br><span class="note">${esc(b)}</span> <button class="say" data-say="${esc(a.split(' = ')[0])}" aria-label="Ouvir">▶</button></div>`).join('')}</div></div>`;
+ const body={warm:'',vocab,input:`<p><b>${esc(le.title)}</b> (texto completo na parte Em casa). Perguntas em círculo:</p><ol class="q">${k.circling.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`,teach,drill:exBlock(l.exercises,true),free:'',
+  roles:`<div class="roles"><div class="role"><b>A</b><p>${esc(k.roles.A)}</p></div><div class="role"><b>B</b><p>${esc(k.roles.B)}</p></div></div><div class="twist">Desafio: ${esc(k.twist)}</div>`,
+  exit:`<ol class="q">${l.exit.map(([q])=>`<li>${esc(q)}</li>`).join('')}</ol><details><summary>Respostas</summary><ol>${l.exit.map(([q,a])=>`<li>${esc(a)}</li>`).join('')}</ol></details><p style="margin-top:10px"><b>Live It:</b> ${esc(l.live)}</p>`};
+ let t=0;
+ const tl=l.flow2.map(([m,h,why,kind])=>{const s=t;t+=m;return `<div class="blk"><div class="t"><b>${m}′</b>${s}–${t} min</div><div class="c"><h3>${esc(h)}</h3><p class="why">${esc(why)}</p>${body[kind]||''}</div></div>`}).join('');
+ const seq=l.flow2.filter(f=>/^\d/.test(f[1])).map(f=>esc(f[1].replace(/^\d · /,''))).join(' → ');
+ return `<div class="lhead"><div class="wrap"><div class="meta">Semana ${l.week} · Aula ${n} de 8 · uma conquista por aula</div><h1>${esc(l.title)}</h1><div class="goal"><b>Hoje eu consigo</b>&nbsp; ${esc(l.goal.toLowerCase())}</div><div class="phr">${l.phrases.map(p=>`<button data-say="${esc(p)}" title="Ouvir">▶ ${esc(p)}</button>`).join('')}</div></div></div>
+ <div class="wrap"><div class="sub"><a href="#aula-${n}" data-jump="link">A aula · 60 min</a><a href="#aula-${n}" data-jump="learn">Em casa · Learn It</a><a href="#aula-${n}" data-jump="live">Live It</a></div>
+ <div class="part" id="p-link"><h2>A aula <span>roteiro do teacher, 60 min</span></h2><p class="note" style="max-width:80ch">Sequência: ${seq}. Cada etapa usa o que a anterior ensinou.</p><div class="timeline">${tl}</div>
+ <h3 style="margin-top:22px">Erros comuns e como reformular</h3><div class="scroll"><table class="stack"><thead><tr><th>O aluno diz</th><th>O teacher responde</th></tr></thead><tbody>${k.recasts.map(([a,b])=>`<tr><td class="err">${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="part" id="p-learn"><h2>Em casa <span>Learn It, ~${le.minutes} min</span></h2><div class="story"><div class="text"><span class="fmt">${esc(le.format)}</span><h3>${esc(le.title)}</h3>${esc(le.text)}<div class="more"><button class="btn" data-say-story="${n}">▶ Ouvir</button> <button class="btn ghost" data-say-story="${n}" data-slow="1">▶ Mais devagar</button></div></div>
+ <div><h3>Perguntas</h3><ol class="q">${le.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol><h3>O kit da semana</h3><ul class="can">${le.tasks.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div></div>
+ <h3 style="margin-top:22px">Exercícios de casa</h3>${exBlock(l.homework,true)}
+ <h3 style="margin-top:22px">Flashcards (${l.vocab_full.flatMap(g=>g[1]).length})</h3><div class="fcs">${l.vocab_full.flatMap(g=>g[1]).map(([en,pt])=>`<button class="fc" data-en="${esc(en)}"><span class="a">${esc(en)}</span><span class="b">${esc(pt)}</span><small>▶</small></button>`).join('')}</div></div>
+ <div class="part" id="p-live"><h2>Live It <span>a missão real</span></h2><div class="live"><div class="stamp">Live it!</div><p>${esc(l.live)}</p></div></div>
+ <div class="sub" style="margin-top:28px">${n>1?`<a href="#aula-${n-1}">← Aula ${n-1}</a>`:""}<a href="${n<7?"#aula-"+(n+1):"#checkpoint"}">${n<7?"Aula "+(n+1):"Checkpoint"} →</a></div></div>`}
+
+function vCheck(){
+ const C=D.checkpoint;
+ return `<div class="lhead"><div class="wrap"><div class="meta">Semana 4 · Aula 8 de 8 · Checkpoint</div><h1>${esc(C.title)}</h1><div class="goal"><b>Hoje eu mostro</b>&nbsp; que resolvo a situação do módulo numa conversa</div></div></div>
+ <div class="wrap"><div class="part"><h2>A cena</h2><p style="max-width:75ch">${esc(C.scenario)}</p></div>
+ <div class="part cols"><div><h2>Falas do teacher</h2><ol class="q">${C.script.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div><div><h2>O aluno se avalia</h2><ul class="can">${C.self.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><p class="note">Cada frase com: ainda não · com ajuda · sim, sozinho.</p></div></div>
+ <div class="part"><h2>Rubrica</h2><div class="scroll"><table class="stack rub"><thead><tr><th>Critério</th><th>Ainda não</th><th>Quase lá</th><th>Consegue</th></tr></thead><tbody>${C.rubric.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<td><b>${esc(c)}</b></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <p style="margin-top:14px;max-width:75ch"><b>Depois do checkpoint:</b> ${esc(C.decision)}</p></div></div>`}
+
+function vVoc(){
+ const W=D.weeks,Mi=D.mission;
+ return `<div class="lhead"><div class="wrap"><div class="meta">Track 1 · Módulo 1</div><h1>Vocabulário da semana</h1><div class="goal">As palavras das missões + as palavras A1 da lista que caem neste módulo</div></div></div>
+ <div class="wrap"><p class="part note" style="max-width:80ch">Duas fontes em cada semana: as palavras das missões (o inglês do dia a dia nos EUA, como zip code e area code) e as palavras A1 da lista que mandamos para este módulo. Palavras marcadas como "reconhecer" o aluno só precisa entender quando ouve; não precisa usar.</p>
+ ${[1,2,3,4].map(w=>`<div class="part"><h2>Semana ${w} <span>${Mi[w].length+W[w].length} palavras</span></h2><div class="vw"><div class="card"><h3>Das missões</h3><ul class="vl">${Mi[w].map(o=>`<li><button class="say" data-say="${esc(o.en)}" aria-label="Ouvir ${esc(o.en)}">▶</button><span>${esc(o.en)}</span><em>${esc(o.pt)}</em></li>`).join('')}</ul></div><div class="card"><h3>Da lista A1</h3><ul class="vl">${W[w].map(o=>`<li class="${o.rec?'rec':''}"><button class="say" data-say="${esc(o.en)}" aria-label="Ouvir ${esc(o.en)}">▶</button><span>${esc(o.en)}</span><em>${esc(o.pt)}</em></li>`).join('')}</ul></div></div></div>`).join('')}</div>`}
+
+function vMapa(){
+ if(!MAP){fetch('mapa.json').then(r=>r.json()).then(j=>{MAP=j;route()}).catch(()=>{$('#app').innerHTML='<p class="wrap">Não consegui carregar o mapa.</p>'});return '<p class="wrap" style="padding:40px 20px">Carregando 1.934 palavras…</p>'}
+ const cnt={},st={};MAP.forEach(r=>{if(r[5])cnt[r[5]]=(cnt[r[5]]||0)+1;st[r[6]]=(st[r[6]]||0)+1});
+ const max=Math.max(...Object.values(cnt));
+ return `<div class="lhead"><div class="wrap"><div class="meta">Lista A1 + A2 · ${MAP.length} entradas</div><h1>Onde cada palavra entra</h1><div class="goal">A1 vai para os 6 módulos do Track 1; A2, para os 6 do Track 2</div></div></div>
+ <div class="wrap"><div class="part cols"><div><h2>Palavras por módulo</h2><div class="bars">${MODS.map(([m,n])=>`<div class="bar"><span>${m} · ${n}</span><i class="${m[1]==='2'?'t2':''}" style="width:${(cnt[m]||0)/max*100}%"></i><b>${cnt[m]||0}</b></div>`).join('')}</div></div>
+ <div><h2>O que mudou na lista</h2><ul class="can"><li><b>${st.mantida||0}</b> palavras mantidas, com a forma americana quando a lista usava a britânica (flat → apartment, chips → fries, rubbish → trash).</li><li><b>${st.fora||0}</b> fora: conteúdo de fé e missões, países da Ásia Central e palavras pouco úteis para o imigrante em A1–A2.</li><li><b>${st.adicionada||0}</b> adicionadas: países das Américas e estados com muitos brasileiros.</li><li><b>${st.repetida||0}</b> repetidas na lista original, contadas uma vez só.</li></ul></div></div>
+ <div class="part"><h2>Procurar</h2><div class="filters"><input id="q" type="search" placeholder="Palavra em inglês" aria-label="Procurar palavra"><select id="fm" aria-label="Módulo"><option value="">Todos os módulos</option>${MODS.map(([m,n])=>`<option value="${m}">${m} · ${n}</option>`).join('')}<option value="-">Sem módulo (fora ou repetida)</option></select><select id="fs" aria-label="Situação"><option value="">Todas as situações</option><option>mantida</option><option>adicionada</option><option>fora</option><option>repetida</option></select></div><p class="note" id="cnt"></p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Palavra</th><th>Nos EUA</th><th>Nível</th><th>Tema na lista</th><th>Módulo</th><th>Situação</th></tr></thead><tbody id="tb"></tbody></table></div></div></div>`}
+
+function fillMap(){
+ const q=$('#q'),fm=$('#fm'),fs=$('#fs');if(!q)return;
+ const go=()=>{const s=q.value.trim().toLowerCase(),m=fm.value,f=fs.value;
+  const r=MAP.filter(x=>(!s||x[0].toLowerCase().includes(s)||x[1].toLowerCase().includes(s))&&(!m||(m==='-'?!x[5]:x[5]===m))&&(!f||x[6]===f));
+  $('#cnt').textContent=r.length+' palavras'+(r.length>300?' · mostrando as 300 primeiras':'');
+  $('#tb').innerHTML=r.slice(0,300).map(x=>`<tr><td><b>${esc(x[0])}</b> <span class="note">${esc(x[2])}</span></td><td>${x[1]&&x[1]!==x[0]?esc(x[1]):''}</td><td>${esc(x[3])}</td><td>${esc(x[4])}</td><td>${esc(x[5])}</td><td><span class="pill ${esc(x[6])}">${esc(x[6])}</span>${x[7]?`<div class="note">${esc(x[7])}</div>`:''}</td></tr>`).join('')};
+ q.oninput=go;fm.onchange=go;fs.onchange=go;go()}
+
+function route(){
+ const h=(location.hash||'#modulo').slice(1);let html,cur=h;
+ if(h.startsWith('aula-')&&D.lessons.some(l=>'aula-'+l.n===h))html=vAula(+h.slice(5));
+ else if(h==='checkpoint')html=vCheck();else if(h==='vocabulario')html=vVoc();else if(h==='mapa')html=vMapa();
+ else{cur='modulo';html=vModulo()}
+ nav(cur);$('#app').innerHTML=`<section class="view on">${html}</section>`;
+ if(cur==='mapa'&&MAP)fillMap();
+ window.scrollTo(0,0)}
+
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-say]');if(s){e.preventDefault();say(s.dataset.say);return}
+ const st=e.target.closest('[data-say-story]');if(st){const l=D.lessons.find(x=>x.n===+st.dataset.sayStory);say(l.learn.text.replace(/\n+/g,' '),st.dataset.slow?0.7:0.9);return}
+ const fc=e.target.closest('.fc');if(fc){if(e.target.tagName==='SMALL')say(fc.dataset.en);else fc.classList.toggle('on');return}
+ const j=e.target.closest('[data-jump]');if(j){e.preventDefault();document.getElementById('p-'+j.dataset.jump)?.scrollIntoView({behavior:'smooth'})}
+});
+window.addEventListener('hashchange',route);
+fetch('aulas.json').then(r=>r.json()).then(j=>{D=j;route()}).catch(()=>{$('#app').innerHTML='<p class="wrap">Não consegui carregar as aulas.</p>'});
+}
+</script>
+</body>
+</html>

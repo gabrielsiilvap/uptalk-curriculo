@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cobertura A1–A2 aula por aula</title>
+<meta name="claude:search" content="Mapa de cobertura de um currículo de inglês A1 e A2: cada ponto de gramática, cada habilidade do nível e cada uma das cerca de 1.800 palavras aparece ligado à aula em que é ensinado, com as lacunas apontadas. Cartões por aula com estrutura, vocabulário ativo e palavras da lista. Visual de pôster americano vintage em creme, azul-marinho e vermelho.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Libre+Franklin:wght@400;500;600;700&family=Mr+Dafoe&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3ead8,#0f1c33);--paper:light-dark(#fbf6ea,#16264a);--ink:light-dark(#14284b,#f3ead8);--soft:light-dark(#4a5670,#b9c3d6);
+--red:light-dark(#b3282d,#e0545a);--mus:#e3a92b;--sky:light-dark(#9cc3d9,#3d6f8f);--line:light-dark(#d8ccb2,#2c3f66);--navy:#14284b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0 0 .4em;letter-spacing:.01em}
+h1{font-size:clamp(40px,7vw,76px);font-weight:900}h2{font-size:clamp(30px,4vw,44px);font-weight:800}h3{font-size:24px;font-weight:800}
+p{margin:0 0 .8em}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{background:var(--navy);color:#f3ead8}
+header.top .wrap{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.brand{font-family:"Big Shoulders Display";font-weight:900;font-size:26px;letter-spacing:.02em}
+.brand span{font-family:"Mr Dafoe";font-weight:400;color:var(--mus);font-size:30px;margin-left:6px}
+.tag{font-size:13px;opacity:.85}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--red);color:#fff}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;padding-block:0}
+nav.tabs a{flex:none;text-decoration:none;padding:12px 14px;font-weight:600;font-size:15px;white-space:nowrap;border-bottom:4px solid transparent}
+nav.tabs a[aria-current]{border-bottom-color:var(--mus);background:rgba(0,0,0,.15)}
+main{padding-bottom:60px}
+section.view{display:none}section.view.on{display:block}
+.hero{background:var(--navy);color:#f3ead8;padding:36px 0 40px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero .kick{font-family:"Mr Dafoe";font-size:34px;color:var(--mus);line-height:1}
+.hero p{color:#d9dfeb;max-width:60ch}
+.seal{aspect-ratio:1;max-width:340px;margin:auto;border-radius:50%;border:6px double var(--mus);display:grid;place-items:center;text-align:center;padding:30px;background:radial-gradient(circle at 50% 40%,#1f3a6b,#14284b)}
+.seal b{display:block;font-family:"Big Shoulders Display";font-size:84px;line-height:.9;color:#fff}
+.seal small{display:block;font-size:14px;letter-spacing:.06em;color:#f3ead8}
+.seal i{font-family:"Mr Dafoe";font-style:normal;font-size:34px;color:var(--mus)}
+.band{padding:34px 0}.band.alt{background:var(--paper)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px}
+.band.alt .card{background:var(--bg)}
+ul.can{list-style:none;padding:0;margin:0}ul.can li{padding:8px 0 8px 30px;border-bottom:1px dashed var(--line);position:relative}
+ul.can li::before{content:"✓";position:absolute;left:4px;color:var(--red);font-weight:700}
+.flow{display:flex;border-radius:8px;overflow:hidden;margin:14px 0;border:2px solid var(--ink)}
+.flow div{padding:10px 6px;font-size:12px;hyphens:auto;font-weight:600;border-right:2px solid var(--ink);overflow:hidden}
+.flow div:last-child{border-right:0}.flow div b{display:block;font-family:"Big Shoulders Display";font-size:22px}
+.flow div:nth-child(1){background:var(--mus);color:var(--navy)}.flow div:nth-child(2){background:var(--sky);color:var(--navy)}
+.flow div:nth-child(3){background:var(--paper)}.flow div:nth-child(4){background:var(--sky);color:var(--navy)}
+.flow div:nth-child(5){background:var(--red);color:#fff}.flow div:nth-child(6){background:var(--mus);color:var(--navy)}
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:800px){.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .grid{grid-template-columns:1fr}.seal{max-width:240px}}
+.wk{border-top:6px solid var(--navy);background:var(--paper);padding:14px;border-radius:0 0 10px 10px}
+.wk h3{font-size:20px}.wk a{display:block;text-decoration:none;padding:8px 0;border-top:1px solid var(--line);font-weight:600}
+.wk a small{display:block;font-weight:400;color:var(--soft)}
+.wk a.cp{color:var(--red)}
+.lhead{background:var(--navy);color:#f3ead8;padding:28px 0}
+.lhead .meta{font-size:14px;color:var(--mus);font-weight:700}
+.lhead .goal{font-size:20px;margin-top:6px}.lhead .goal b{font-family:"Mr Dafoe";font-weight:400;font-size:28px;color:var(--mus)}
+.phr{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.phr button{background:#f3ead8;color:var(--navy);border:0;border-radius:30px;padding:8px 14px;font:600 15px "Libre Franklin";cursor:pointer;min-height:44px}
+.sub{display:flex;gap:8px;margin:20px 0 6px;flex-wrap:wrap}
+.sub a{text-decoration:none;font-weight:700;padding:8px 16px;border:2px solid var(--ink);border-radius:30px}
+.part{padding-top:26px}
+.part>h2 span{font-family:"Mr Dafoe";font-weight:400;color:var(--red);font-size:.8em;margin-left:8px}
+.story{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px}
+@media(max-width:800px){.story{grid-template-columns:1fr}}
+.text{background:var(--paper);border:1px solid var(--line);border-left:8px solid var(--mus);padding:22px;border-radius:6px;white-space:pre-line;font-size:17px;line-height:1.7}
+.text .fmt{display:block;font-size:13px;font-weight:700;color:var(--red);white-space:normal;margin-bottom:4px}
+.text h3{white-space:normal}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:30px;padding:10px 18px;font:700 15px "Libre Franklin";cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:focus-visible,.phr button:focus-visible,.fc:focus-visible,nav a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+ol.q{padding-left:22px}ol.q li{padding:4px 0}
+.fcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.fc{position:relative;min-height:96px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);font:700 17px "Libre Franklin";cursor:pointer;padding:12px;text-align:center}
+.fc .b{display:none;font-weight:500;color:var(--red)}.fc.on .a{display:none}.fc.on .b{display:block}
+.fc small{position:absolute;bottom:4px;right:8px;font-size:11px;color:var(--soft);font-weight:500}
+.timeline{display:grid;gap:12px;margin-top:10px}
+.blk{display:grid;grid-template-columns:110px minmax(0,1fr);background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.blk .t{background:var(--navy);color:#f3ead8;padding:14px;font-family:"Big Shoulders Display";font-weight:800}
+.blk .t b{display:block;font-size:34px;color:var(--mus);line-height:1}
+.blk .c{padding:14px 18px}.blk .c h3{font-size:22px;margin-bottom:4px}.blk .c .why{font-size:14px;color:var(--soft)}
+@media(max-width:600px){.blk{grid-template-columns:1fr}.blk .t{display:flex;gap:10px;align-items:baseline}}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:10px 0}
+.role{border:2px dashed var(--ink);border-radius:10px;padding:14px;background:var(--bg)}
+.role b{font-family:"Big Shoulders Display";font-size:26px;color:var(--red)}
+.twist{background:var(--mus);color:var(--navy);border-radius:10px;padding:12px 16px;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft)}
+td.err{color:var(--red);text-decoration:line-through;text-decoration-thickness:1px}
+.live{background:var(--navy);color:#f3ead8;border-radius:14px;padding:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.live .stamp{font-family:"Mr Dafoe";color:var(--mus);font-size:46px;transform:rotate(-8deg)}
+.live p{font-size:19px;margin:0}
+.rub th:nth-child(2),.rub td:nth-child(2){background:color-mix(in srgb,var(--red) 8%,transparent)}
+.rub th:nth-child(4),.rub td:nth-child(4){background:color-mix(in srgb,var(--sky) 25%,transparent)}
+.vw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.vl{list-style:none;margin:0;padding:0}
+.vl li{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.vl li span{flex:1}.vl li em{font-style:normal;color:var(--soft);font-size:14px;text-align:right}
+.vl li.rec span{opacity:.75}.vl li.rec span::after{content:" · reconhecer";font-size:11px;color:var(--soft)}
+.say{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-size:14px}
+.bars{display:grid;gap:6px;margin:12px 0}
+.bar{display:grid;grid-template-columns:170px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:18px;background:var(--navy);border-radius:3px}.bar i.t2{background:var(--red)}
+:root[data-theme=dark] .bar i,.bar i{outline:1px solid var(--line)}
+@media(max-width:600px){.bar{grid-template-columns:110px minmax(0,1fr) 40px}}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+input,select{font:16px "Libre Franklin";padding:10px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);min-height:44px}
+.scroll{overflow-x:auto}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--sky);color:var(--navy)}
+.pill.fora{background:var(--red);color:#fff}.pill.repetida{background:var(--line);color:var(--ink)}.pill.adicionada{background:var(--mus);color:var(--navy)}
+.note{font-size:13px;color:var(--soft)}
+.more{margin-top:10px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+.gram{margin:14px 0 22px}.gram h3{font-size:22px;color:var(--red)}
+.gram .ex{font-size:15px;margin-bottom:8px}
+.gram table{background:var(--bg);border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.gram th{background:var(--navy);color:#f3ead8;font-size:13px}
+.watch{border-left:5px solid var(--red);padding:6px 12px;margin-top:8px;font-size:15px;background:color-mix(in srgb,var(--red) 7%,transparent)}
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.vg .card{padding:12px 14px}.vg h4{margin:0 0 4px;font-size:14px;color:var(--red)}
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.exs .card h4{margin:0 0 8px;font-size:16px}
+.exs ol{margin:0;padding-left:22px}.exs li{padding:3px 0}
+details{margin-top:8px}summary{cursor:pointer;font-weight:700;color:var(--red);min-height:32px}
+details ol li{color:var(--soft)}
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:6px}
+.pr div{background:var(--bg);border:1px dashed var(--ink);border-radius:8px;padding:10px}
+@media print{nav.tabs,header.top,.btn,.say,.sub{display:none}section.view{display:block!important;break-after:page}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--sky);color:var(--navy);text-decoration:none}
+.chip.c{background:var(--mus)}.chip.w{background:var(--paper);border:1px solid var(--line);color:var(--ink);font-weight:500}
+.chip.bal{border-style:dashed;color:var(--soft)}.chip.weak{background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+@media(max-width:800px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:2px solid #f3ead8;border-radius:10px;padding:14px}.kpi b{display:block;font-family:"Big Shoulders Display";font-size:44px;color:var(--mus);line-height:1}
+.cls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.cl{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:0 0 10px 10px;padding:16px}
+.cl.cp{border-top-color:var(--red)}
+.cl h3{font-size:22px;margin-bottom:2px}.cl .bl{font-weight:700;color:var(--red);margin:4px 0}
+.cl h4{margin:10px 0 2px;font-size:13px;color:var(--soft);font-weight:700}
+.gap{border-left:6px solid var(--red);background:var(--paper);padding:12px 16px;border-radius:0 8px 8px 0;margin-bottom:10px}
+.gap.ok{border-left-color:var(--sky)}
+.mods{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+.mods a{text-decoration:none;font-weight:700;padding:8px 14px;border:2px solid var(--ink);border-radius:30px;font-size:14px}
+.mods a[aria-current]{background:var(--ink);color:var(--bg)}
+td a{font-size:13px}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand">UPTALK<span>cobertura</span></div><div class="tag">Escola do Imigrante · A1 e A2 · rascunho para validar</div></div></header>
+<nav class="tabs" aria-label="Seções"><div class="wrap" id="nav"></div></nav>
+<main id="app"><p class="wrap" style="padding:40px 20px">Carregando…</p></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D;const CD={};
+const lnk=id=>`<a class="chip" href="#${id.slice(0,5)}" data-cls="${id}">${id.slice(3).replace('-A',' · A')}</a>`;
+function nav(cur){$('#nav').innerHTML=[['resumo','Resumo'],['gramatica','Gramática'],['habilidades','O que o aluno faz'],...D.mods.map(m=>[m.id,m.id])].map(([id,t])=>`<a href="#${id}" ${id===cur?'aria-current="page"':''}>${t}</a>`).join('')}
+function pct(L,k){const a=D[k][L];return [a.filter(x=>x.where.length).length,a.length]}
+function vResumo(){
+ const g1=pct('A1','gram'),g2=pct('A2','gram'),c1=pct('A1','cando'),c2=pct('A2','cando');const S=D.stats;
+ const big=D.classes.filter(c=>c.type!=='Checkpoint').map(c=>[c.list.length+c.mission.length,c]).sort((a,b)=>b[0]-a[0]);
+ return `<div class="hero"><div class="wrap"><div class="kick">A1 e A2, aula por aula</div><h1>Tudo o que o nível pede tem uma aula</h1><p>Cada ponto de gramática e cada habilidade do A1 e do A2 (do PDF de níveis) e cada palavra da sua lista foram ligados à aula em que entram. Abaixo, o que ainda está fraco.</p>
+ <div class="kpis"><div class="kpi"><b>${g1[0]}/${g1[1]}</b>gramática do A1</div><div class="kpi"><b>${g2[0]}/${g2[1]}</b>gramática do A2</div><div class="kpi"><b>${c1[0]+c2[0]}/${c1[1]+c2[1]}</b>habilidades A1 + A2</div><div class="kpi"><b>${S.assigned.toLocaleString('pt-BR')}</b>palavras, cada uma numa aula</div></div></div></div>
+ <div class="band"><div class="wrap"><h2>O que ainda precisa de atenção</h2>
+ <div class="gap ok"><b>Ajustado agora:</b> o A1 pede "falar do tempo e das estações", e nenhuma aula do Track 1 fazia isso. Coloquei o tempo na aula 7 de Casa e rotina (fim de semana: It's sunny, it's raining).</div>
+ ${D.weak.map(w=>`<div class="gap"><b>${esc(w.mod)}:</b> ${esc(w.note)}</div>`).join('')}
+ <div class="gap"><b>Quem sou eu tem palavras demais:</b> 251 palavras da lista em 8 aulas, para quem começa do zero. Sugestão: países, números acima de 20 e pronomes como "whose" ficam só para reconhecer, não para usar.</div>
+ <div class="gap"><b>Duas habilidades do A2 aparecem pouco:</b> descrever pessoas e dar opinião só entram em Escola dos filhos (aulas 5 e 7). Vale uma volta delas em Comunidade.</div>
+ <div class="gap"><b>${S.out} palavras ficaram fora</b> e ${S.rep} estavam repetidas na lista (fé e missões, Ásia Central, britânicas, pouco úteis). Estão no mapa de palavras da página de aulas.</div>
+ <p class="note" style="margin-top:14px">As palavras marcadas com borda tracejada nos cartões foram postas naquela aula para equilibrar o tamanho das aulas do módulo, não porque o tema pede. Ficam para reconhecer.</p></div></div>
+ <div class="band alt"><div class="wrap"><h2>Palavras por aula</h2><p class="note">Palavras da missão (para usar) + palavras da lista (para reconhecer). A média fica perto de 30 por aula.</p><div class="bars">${big.slice(0,6).map(([n,c])=>`<div class="bar"><span>${esc(c.id)}</span><i style="width:${n/big[0][0]*100}%"></i><b>${n}</b></div>`).join('')}<div class="bar"><span>…</span><i style="width:0"></i><b></b></div>${big.slice(-4).map(([n,c])=>`<div class="bar"><span>${esc(c.id)}</span><i class="t2" style="width:${n/big[0][0]*100}%"></i><b>${n}</b></div>`).join('')}</div></div></div>`}
+function vTab(k,title,sub){
+ return `<div class="lhead"><div class="wrap"><h1>${title}</h1><div class="goal">${sub}</div></div></div><div class="wrap">${['A1','A2'].map(L=>`<div class="part"><h2>${L} <span>${L==='A1'?'Track 1':'Track 2'}</span></h2><div class="scroll"><table class="stack"><thead><tr><th>O nível pede</th><th>Onde entra</th></tr></thead><tbody>${D[k][L].map(x=>`<tr><td>${esc(x.name)}</td><td>${x.where.length?`<div class="chips">${x.where.map(lnk).join('')}</div>`:'<b style="color:var(--red)">Nenhuma aula</b>'}</td></tr>`).join('')}</tbody></table></div></div>`).join('')}</div>`}
+function vMod(id){
+ const M=D.mods.find(m=>m.id===id);const cl=D.classes.filter(c=>c.mod===id);
+ const gname={},cname={};['A1','A2'].forEach(L=>{D.gram[L].forEach(x=>gname[x.k]=x.name);D.cando[L].forEach(x=>cname[x.k]=x.name)});
+ return `<div class="lhead"><div class="wrap"><div class="meta">${esc(id.startsWith('T1')?'Track 1 · A1':'Track 2 · A2')}</div><h1>${esc(M.name)}</h1><div class="goal">${esc(M.core)}</div></div></div>
+ <div class="wrap"><div class="cls" style="margin-top:22px">${cl.map(c=>{const byc={};c.list.forEach(w=>(byc[w.cat]=byc[w.cat]||[]).push(w));
+ return `<div class="cl ${c.type==='Checkpoint'?'cp':''}" id="${c.id}"><div class="note">Semana ${c.week} · Aula ${c.n}${c.type==='Checkpoint'?' · Checkpoint':''}</div><h3>${esc(c.title)}</h3>
+ ${c.block?`<div class="bl">${esc(c.block)}</div>`:''}<div>${esc(c.goal)}</div>
+ ${c.gram?`<h4>Gramática do nível</h4><div class="chips">${c.gram.map(g=>`<span class="chip">${esc(gname[g])}</span>`).join('')}</div>`:''}
+ ${c.cando?`<h4>O aluno passa a conseguir</h4><div class="chips">${c.cando.map(g=>`<span class="chip c">${esc(cname[g])}</span>`).join('')}</div>`:''}
+ ${c.phrases.length?`<h4>Frases-chave</h4><div class="note">${c.phrases.map(esc).join(' · ')}</div>`:''}
+ ${c.mission.length?`<h4>Vocabulário da missão (usar)</h4><div class="chips">${c.mission.map(w=>`<span class="chip w">${esc(w)}</span>`).join('')}</div>`:''}
+ ${c.list.length?`<h4>Palavras da lista (${c.list.length})</h4>${Object.entries(byc).map(([k,ws])=>`<div class="note" style="margin-top:4px">${esc(k)}</div><div class="chips">${ws.map(w=>`<span class="chip w ${w.bal?'bal':''} ${c.weak.includes(w.w)?'weak':''}">${esc(w.w)}</span>`).join('')}</div>`).join('')}`:''}
+ ${c.type==='Checkpoint'?`<h4>Cenário</h4><div class="note">${esc(c.live)}</div>`:''}</div>`}).join('')}</div></div>`}
+function route(){const h=(location.hash||'#resumo').slice(1);let html,cur=h;
+ if(h==='gramatica')html=vTab('gram','Gramática','Cada ponto que o nível pede e a aula em que é ensinado');
+ else if(h==='habilidades')html=vTab('cando','O que o aluno faz','Cada habilidade do nível e as aulas que a treinam');
+ else if(D.mods.some(m=>m.id===h))html=vMod(h);else{cur='resumo';html=vResumo()}
+ nav(cur);$('#app').innerHTML=`<section class="view on">${html}</section>`;
+ const t=sessionStorage&&CD.t;if(CD.t){document.getElementById(CD.t)?.scrollIntoView();CD.t=null}else window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-cls]');if(a)CD.t=a.dataset.cls});
+window.addEventListener('hashchange',route);
+fetch('cobertura.json').then(r=>r.json()).then(j=>{D=j;route()}).catch(()=>{$('#app').innerHTML='<p class="wrap">Não consegui carregar os dados.</p>'});
+}
+</script></body></html>
